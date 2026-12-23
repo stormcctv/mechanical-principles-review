@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#075952">
+<meta name="referrer" content="no-referrer">
+<title>机械原理 · 2026 产业学院考前复习</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23086b5d'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='white' stroke-width='4' stroke-dasharray='5 2'/%3E%3Ccircle cx='16' cy='16' r='4' fill='white'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}
+:root{--paper:#fff;--bg:#f5f7f8;--ink:#192e34;--gray:#62757b;--line:#e2e9eb;--mint:#e7f5f0;--green:#086b5d;--red:#aa3e2a;--gold:#a9600b;--radius:16px;color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 "Microsoft YaHei UI","PingFang SC","Noto Sans SC",system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}h1{font-size:1.8rem;line-height:1.4}h2{font-size:1.23rem;letter-spacing:.01em}h3{font-size:1.04rem}p{margin:12px 0}small,.muted{color:var(--gray);font-size:.875rem}small{display:block;font-weight:400}strong{font-weight:650}
+button,input,select,textarea{font:inherit;color:inherit}button{display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;border:0;background:none;padding:0;line-height:1.5;border-radius:10px;transition:background-color .16s,border-color .16s,box-shadow .16s}button,summary,label,select{touch-action:manipulation}
+button:disabled{cursor:default}button:disabled:not(.option){opacity:.45}button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #48b6a4;outline-offset:3px}
+button svg,.ticon{flex:none}button:active:enabled{filter:brightness(.94)}
+.wrap{width:min(1144px,92%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.bar,nav,.row,.head,.qtop,.topline,.controls,.notice,.resume,.entry,.shelf,.legend,.line,.radio,footer{display:flex;align-items:center;gap:12px}
+.bar{height:72px;justify-content:space-between}.brand{font-weight:750;font-size:1.25rem;gap:10px;letter-spacing:.02em}.logo{display:grid;place-items:center;background:var(--green);border-radius:11px;width:36px;height:36px;color:white}
+nav{height:100%;gap:34px}nav button,.save,.link{font-size:.9375rem;font-weight:550;color:var(--gray)}nav button{height:100%;position:relative;border-radius:0}nav .active{color:var(--green);font-weight:bold}nav .active:after{content:"";background:var(--green);height:3px;position:absolute;bottom:0;width:100%;border-radius:5px}
+nav em{font-size:.77rem;min-width:18px;font-style:normal;color:var(--red);background:#ffe9e1;border-radius:40px;padding:0 4px}
+.save{font-size:.875rem;border:1px solid var(--line);padding:8px 13px}.link,.teal{color:var(--green)}.red{color:var(--red)}.gold{color:var(--gold)}
+main.wrap{padding-top:28px;min-height:74vh}.row,.legend{gap:12px}.head,footer,.line{justify-content:space-between}.head{margin-bottom:15px}.sp{flex:1}.block{margin-top:30px}
+.card{border:1px solid var(--line);background:white;border-radius:var(--radius);box-shadow:0 2px 4px #123b4103}
+.main,.soft,.border,.white,.glass{font-size:.95rem;font-weight:600;padding:11px 20px;min-height:44px}
+.main{background:var(--green);color:white}.soft{color:var(--green);background:var(--mint)}.border,.white{background:white;border:1px solid #ccd9da}.white{color:#06584e;border:1px solid white}.glass{color:white;background:#ffffff0b;border:1px solid #ffffff7a}
+.compact{font-size:.9rem;min-height:36px;padding:7px 14px}.full{width:100%;margin-top:20px}.square{height:38px;width:38px;flex:none}.square:not(.gold){color:#6f8088}
+.hero{border-radius:21px;color:white;position:relative;overflow:hidden;background:radial-gradient(ellipse at 74% 3%,#1b756c 0%,transparent 59%),linear-gradient(113deg,#064841,#075952 47%,#083e43);min-height:270px;isolation:isolate}
+.art,.gridBG{position:absolute;z-index:-1;inset:0 0 0 auto;height:100%;width:61%;pointer-events:none}.gridBG{width:100%;background-image:linear-gradient(#93e7d51b 1px,transparent 1px),linear-gradient(90deg,#93e7d51b 1px,transparent 1px);background-size:29px 29px;mask-image:linear-gradient(90deg,transparent 20%,black 65%,#000b)}.art{width:59%;right:1%}
+.heroCopy{width:421px;max-width:45%;padding:33px 0 33px 44px}.kicker{font-size:.91rem;color:#bce6da;letter-spacing:.06em;display:flex;gap:12px;align-items:center}.kicker span{background:#a6e4d695;width:1px;height:13px}.hero h1{font-size:2.8rem;letter-spacing:.04em;margin:4px 0 14px}.hero .row{font-size:.94rem;color:#dbf3ed}.hero .row b{color:white}.track{height:6px;border-radius:10px;overflow:hidden;background:#e8eff0}.track i{height:100%;display:block;background:#199783;border-radius:10px}.hero .track{margin:9px 0 23px;background:#ffffff38}.hero .track i{background:#98efd1}.hero button{padding:11px 23px}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}.tile{gap:13px;padding:21px 12px;justify-content:center;text-align:left}.ticon{width:45px;height:45px;border-radius:13px;display:inline-grid;place-items:center}.tile strong,.pname strong{font-size:1.04rem}.tile small,.pname small{margin-top:3px}.tile small{font-size:.82rem}.c{background:#def5ee;color:#0b7964}.f{background:#e7effe;color:#346dc0}.j{background:#f1ebfb;color:#8051bd}.s{background:#fff0dc;color:#ae630c}.g{background:#e1f3fa;color:#167ba0}.p{background:#fce9e5;color:#bc5238}
+.twocol,.layout{display:grid;gap:26px;grid-template-columns:1.58fr 1fr}.lines{padding:0 23px}.paperline,.ch,.history{width:100%;display:flex;align-items:center;text-align:left;gap:13px;border-radius:0}.paperline{padding:17px 0;justify-content:space-between}.paperline+.paperline,.ch+.ch,.history+.history,.entry+.entry,.note+.note{border-top:1px solid var(--line)}
+.pname{min-width:191px}.pname .tag{margin-left:9px}.pp{width:18%;max-width:116px}.pp small{margin-bottom:6px}.pp .track{height:5px}.ch{min-height:54px;gap:12px;font-size:.96rem;font-weight:500}.ch small{width:48px;text-align:right;white-space:nowrap}.ch .track{width:20%;height:5px}
+.tag{color:#076353;background:#e4f4ee;padding:4px 10px;font-size:.875rem;font-weight:600;border-radius:7px}.tag.warm{font-size:.8rem;padding:3px 7px;color:#956119;background:#fdf1dc;vertical-align:2px}.notice,.resume,#warning{background:#e1f2ec;color:#19574c;border-radius:12px;padding:13px 20px;margin:14px 0;font-size:.94rem}#warning{background:#ffe9d6;color:#833e11;text-align:center;margin:0}
+footer.wrap{margin:25px auto 0;padding:22px 0 34px;border-top:1px solid var(--line);color:var(--gray);font-size:.85rem}
+.lib,.question,aside,.summary,.mock{padding:25px}.filters{display:grid;grid-template-columns:minmax(175px,2fr) repeat(4,minmax(120px,1fr));gap:12px}
+.filters label,select,input[type=date],textarea{border-radius:10px;border:1px solid #d7e1e3;background:#fff;padding:10px 12px;min-width:0;font-size:.95rem}
+.filters label{display:flex;align-items:center;gap:7px;color:var(--gray)}.filters input{border:0;width:100%;min-width:0;padding:0}.filters svg{flex:none}select{appearance:none;padding-right:32px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 8L10 13L15 8' stroke='%2352666b' fill='none' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center/18px;cursor:pointer}input[type=checkbox],input[type=radio]{accent-color:var(--green);width:18px;height:18px;flex:none;margin:0}
+.shelf{margin-top:18px;padding:12px 0 18px;border-bottom:1px solid var(--line)}.shelf .row{width:100%}
+.entry{width:100%;border-radius:0;gap:16px}.listing,.entrytitle{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:left;flex:1;padding:15px 0}.entrytitle{flex:0 1 auto}.entry small{margin-bottom:4px}.entry strong{white-space:nowrap;font-size:.95rem}.empty{text-align:center;padding:40px 0;color:var(--gray)}
+.topline{margin-bottom:18px;flex-wrap:wrap}.topline b{border-left:1px solid #cddbdc;padding-left:16px}.time{font-weight:700;color:var(--green);font-variant-numeric:tabular-nums}
+.layout{grid-template-columns:minmax(0,1fr) 310px;align-items:start}.question{padding:27px 32px;overflow-wrap:anywhere}.stem{font-size:1.22rem;line-height:1.8;margin:15px 0 22px;font-weight:550;white-space:pre-line}.qtop{gap:10px;min-height:38px}.figure{display:block;position:relative;cursor:zoom-in;border:1px solid var(--line);width:100%;padding:12px;background:white;margin:14px auto 18px}.figure img{display:block;margin:auto;max-width:100%;max-height:400px;object-fit:contain}.figure span{display:grid;place-items:center;position:absolute;bottom:5px;right:5px;background:#eff6f5;color:var(--green);padding:6px;border-radius:6px}
+.choices{display:grid;gap:12px;margin:15px 0}.option{justify-content:flex-start;gap:14px;border:1px solid #dbe4e7;padding:13px 18px;text-align:left;font-size:1.05rem;line-height:1.7}.option b,.idx{min-width:30px;min-height:30px;border:1px solid #dae5e6;border-radius:8px;display:grid;place-items:center;background:#f5f8f8;color:#46616a;font-size:.94rem}.picked,.written{background:#e9f2ff!important;border-color:#76aae0!important;color:#28578b!important}.good{background:#e3f5ec!important;border-color:#7fc5ad!important;color:#095f4d!important}.miss{color:#a03522!important;background:#fff0eb!important;border-color:#f0aa99!important}.option.good b{background:var(--green);border-color:var(--green);color:white}.option.miss b{background:var(--red);color:white}.write{display:block;margin:14px 0}.write span{font-weight:600}.write textarea{display:block;resize:vertical;width:100%;margin-top:7px;font-size:1rem}
+.paperCheck,.radio{display:flex;gap:8px;align-items:center;font-size:.95rem;cursor:pointer;color:var(--gray)}.radio{color:var(--ink);padding:15px;border:1px solid var(--line);border-radius:12px;margin:12px 0}.resultLine{font-weight:600}
+.answer,.mine{border-radius:13px;padding:20px 22px;background:#f2f9f6;margin-top:17px}.mine{background:#f5f7f9}.mine div{margin-top:6px;white-space:pre-wrap}.answer h3,.note strong{color:var(--green)}.answer .head{margin-bottom:8px}.answer h3:not(.head h3),.grades{margin:20px 0 7px}.answer,.note,.mine{line-height:1.85}.why{white-space:pre-line}.caution{margin-top:14px;border-left:3px solid #e9b454;background:#fef5e3;color:#7a4b16;padding:10px 14px;font-size:.93rem}.grades small{display:inline-block;margin-left:4px}.wrapline{flex-wrap:wrap}.grades .row{gap:7px;margin:10px 0}.grades button{padding:7px 12px}summary{color:var(--green);font-weight:600;cursor:pointer}details{margin-top:16px}
+.controls{padding-top:20px;margin-top:22px;border-top:1px solid var(--line)}.mobile{display:none}
+aside{position:sticky;top:20px}.sheet{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;position:relative;max-height:50vh;overflow:auto;padding:5px 4px}.sheet button{aspect-ratio:1;min-height:34px;background:#f6f8f9;border:1px solid var(--line);font-size:.93rem;position:relative;border-radius:8px}.sheetLabel{grid-column:1/-1;color:var(--gray);font-size:.875rem;margin-top:4px}.sheet .here{outline:2px solid var(--green);outline-offset:1px;color:var(--green);font-weight:700}.legend{color:var(--gray);font-size:.82rem;gap:6px;margin:17px 0 13px}.legend i{width:12px;height:12px;border:1px solid var(--line);border-radius:4px}.legend i:not(:first-child){margin-left:5px}.flagged:after{content:"";position:absolute;top:3px;right:3px;background:#e69822;width:7px;height:7px;border-radius:50%}.legend i.flagged{position:relative;background:#e69822}
+.summary{text-align:center;padding:40px 24px}.summary h1{margin-top:10px}.summary p{color:var(--gray)}.summary .row{justify-content:center;margin-top:20px}.numbers{display:flex;justify-content:center;gap:50px;margin:30px auto}.numbers strong{display:block;font-size:2rem;color:var(--green)}.mockgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.mock .head{margin-bottom:4px}.distribution{display:flex;gap:5px 15px;flex-wrap:wrap;padding:17px 0;border-block:1px solid var(--line);margin:17px 0;font-size:.92rem;color:#445c62}.history{padding:16px 0}
+dialog{border:none;box-shadow:0 25px 90px #042a3033;padding:25px 28px;border-radius:18px;width:min(92%,490px);max-width:94vw;max-height:88dvh;color:inherit}dialog.wide{width:min(94%,880px)}dialog::backdrop{background:#0b242b70}body:has(dialog[open]){overflow:hidden}.note{padding:18px 0 20px}.note h3{margin-bottom:8px}.line{flex-wrap:wrap}.zoom{max-height:65vh;overflow:auto;text-align:center}.zoom img{display:block;margin:auto;max-width:100%;max-height:64vh;object-fit:contain}.zoom.actual img{max-width:none;max-height:none}#toast{position:fixed;bottom:36px;left:50%;transform:translateX(-50%);background:#153e3b;color:white;padding:11px 20px;opacity:0;border-radius:12px;pointer-events:none;transition:opacity .18s;max-width:95vw;width:max-content}#toast.show{opacity:1}
+@media(hover:hover){.tile:hover,.option:enabled:hover,.border:enabled:hover,.save:hover{background:#f9fdfc;border-color:#7bbbab;box-shadow:0 5px 14px #1649430a}.link:hover,.ch:hover,.listing:hover,.history:hover,.entry.review:hover,nav button:hover{color:#008571}.main:hover{background:#00554b}.glass:hover{background:#ffffff22}.soft:hover,.square:hover,.white:hover{background:#d8f1e9}}
+
+@media(max-width:1100px){
+ nav{gap:22px}.tiles{gap:11px}.tile{gap:9px;padding:17px 6px}.ticon{width:39px;height:39px;border-radius:10px}.tile strong{font-size:1rem}.lines{padding:0 18px}.ch{gap:8px}.twocol{gap:18px}.pp{width:13%}.pname{min-width:170px}.mockgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:minmax(0,1fr) 276px;gap:16px}.question,aside{padding:21px}.heroCopy{padding-left:34px}
+}
+@media(max-width:960px){
+ .wrap{width:94%}.bar{height:66px}.brand{font-size:1.1rem}nav{gap:16px}nav button{font-size:.9rem;gap:4px}.save{padding:7px 10px}.tiles{grid-template-columns:repeat(3,1fr)}.tile{gap:15px}.tile strong{font-size:1.06rem}.ticon{width:44px;height:44px}.hero .row{gap:10px}.hero button{padding:11px 16px}.heroCopy{padding-left:27px;width:38%;min-width:323px}.twocol{grid-template-columns:1.4fr 1fr}.pp{display:none}.ch .track{width:13%}.paperline{gap:4px}.paperline .link{font-size:.89rem}.filters{grid-template-columns:repeat(4,minmax(0,1fr))}.filters label{grid-column:1/-1}.layout{display:block}.mobile{display:inline-flex}aside{display:none}.question{padding:26px}.sheet{grid-template-columns:repeat(6,minmax(0,1fr))}.art{width:58%;right:-2%}
+}
+@media(max-width:790px){
+ .wrap{width:92%}.bar{height:auto;flex-wrap:wrap;padding:13px 0 0;gap:7px}nav{width:100%;order:3;height:46px;justify-content:space-between;gap:4px}nav button{font-size:.93rem}.hero{min-height:0}.kicker{font-size:.83rem;gap:8px;white-space:nowrap}.heroCopy{padding:24px 0 24px 24px;width:46%;min-width:285px}.hero h1{font-size:2.25rem}.hero button{padding:9px 12px;font-size:.9rem}.art{right:-7%;width:60%}.twocol{display:block}.pp{display:block;width:20%}.ch .track{width:24%}.ch{gap:17px}.block{margin-top:22px}.head{margin-bottom:12px}main.wrap{padding-top:18px}.mock{padding:18px}.summary{padding:22px 17px}.summary h1{font-size:1.6rem}.entry{gap:10px}
+}
+@media(max-width:620px){
+ .logo{width:32px;height:32px}.save{font-size:.82rem}.brand{font-size:1.08rem}nav button{font-size:.89rem}nav button svg{display:none}nav em{font-size:.72rem;padding:0 3px;min-width:15px}.tiles{gap:9px}.tile{display:flex;flex-direction:column;gap:8px;padding:14px 2px;text-align:center;border-radius:13px}.tile small{font-size:.81rem}.tile strong{font-size:1rem}.tile .ticon{width:37px;height:37px}.ticon svg{width:21px;height:21px}
+ .hero{border-radius:16px}.heroCopy{padding:22px 0 22px 21px;min-width:0;max-width:60%;width:53%}.kicker{font-size:.78rem;letter-spacing:0}.hero h1{font-size:2rem;margin:5px 0 11px}.hero .row{font-size:.86rem}.hero .row:last-child{width:82vw;gap:11px;white-space:nowrap}.hero .track{margin:7px 0 18px}.hero button{min-height:41px;font-size:.89rem;padding:9px 15px}.glass{background:#084f4ae6}.art{width:68%;right:-14%;top:-6%}.heroCopy .row:nth-child(3){gap:3px}.heroCopy .track{height:5px}.pp{display:none}.paperline .row{gap:9px}.pname strong{font-size:1rem}.pname small{font-size:.81rem}.pname{min-width:0}.pname .tag{font-size:.75rem;margin-left:5px}.lines{padding:0 15px}.ch{gap:9px}.ch .track{width:16%}.paperline{padding:14px 0}
+ .head h2{font-size:1.12rem}h1{font-size:1.5rem}.link{font-size:.89rem}.mockgrid{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr;gap:9px}select{font-size:.88rem}.lib,.question,dialog{padding:17px 15px}.topline{gap:8px;font-size:.88rem;margin-bottom:13px}.topline b{padding-left:9px}.topline .time{order:4;color:var(--green);font-size:.89rem}.qtop small{font-size:.82rem}.tag{padding:3px 7px;font-size:.8rem}.qtop{gap:6px}.stem{font-size:1.1rem;margin-top:10px}.option{padding:12px;font-size:1rem;gap:10px}.controls{gap:7px;flex-wrap:wrap}.controls .sp{display:none}.controls{justify-content:space-between}.main,.soft,.border{padding:9px 12px;font-size:.9rem}.compact{padding:6px 10px;font-size:.87rem}.controls button{font-size:.86rem;padding:8px 10px}.controls button.link{padding-inline:3px}.entrytitle{font-size:.92rem}.entry strong{font-size:.87rem}.entry small{font-size:.81rem}.answer,.mine{padding:15px}.answer .head{flex-wrap:wrap;gap:6px}.answer .head small{font-size:.81rem}.figure{padding:6px}.figure span{padding:3px}.history{gap:5px}.history small{font-size:.8rem}.numbers{gap:26px}.notice,.resume{padding:10px;font-size:.84rem;gap:6px}.resume svg,.notice svg{display:none}.notice button,.resume button{white-space:nowrap}.sheet{gap:7px;grid-template-columns:repeat(5,minmax(0,1fr))}.paperCheck{font-size:.85rem}.shelf .row{gap:8px}.shelf .link{font-size:.84rem}.line{font-size:.91rem}footer.wrap{font-size:.78rem}
+}
+@media(max-width:420px){.heroCopy{padding-left:16px}.art{width:75%;right:-20%;top:-8%}.hero .row:last-child{gap:8px}.hero button{padding:9px 13px}.kicker{font-size:.75rem}nav button{font-size:.82rem}.pname .tag{display:none}.controls .mobile svg{display:none}.paperline .link{font-size:.85rem}.topline{font-size:.82rem}.topline .time{width:100%;text-align:right}.ch .track{width:12%}.row{gap:8px}.paperCheck{gap:5px}.qtop small{font-size:.79rem}}
+@media(max-width:360px){nav button{font-size:.76rem}nav em{display:none}.hero button{padding:8px;font-size:.83rem}.hero .row{font-size:.8rem}.pname small{font-size:.76rem}.paperline .row{gap:5px}.ch .track{display:none}.chips{flex-wrap:wrap}.ch{font-size:.88rem}.controls .mobile{font-size:.8rem}.shelf .link{display:none}.paperCheck{font-size:.78rem}.write+.row{flex-wrap:wrap}.kicker{font-size:.73rem}}
+
+
+.tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}.tile{justify-content:flex-start;padding:22px 20px;gap:14px}.tilecopy{flex:1}.tile .pts{font-weight:650;font-size:1.22rem;color:#334f54;white-space:nowrap}.tile .pts span{font-weight:400;font-size:.85rem;color:var(--gray)}.tile small{font-size:.875rem}.ch{min-height:64px}.ch .tag{font-size:.82rem;white-space:nowrap}.ch.source{gap:10px}.source strong{font-size:.98rem;font-weight:550}.source svg{color:var(--green)}.twocol{grid-template-columns:1.42fr 1fr}.tag.g{background:#e1f3fa;color:#13688c}.tag.p{background:#fce9e5;color:#9a432e}.breakdown{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px auto}.distrow{display:flex;align-items:center;gap:14px;background:var(--bg);padding:17px 20px;border-radius:12px}.distrow b{font-size:1.08rem;color:var(--green)}.short ul{padding-left:1.5em;margin-block:10px}.short li{margin:8px 0}.short b{color:#075c51}.short blockquote{background:white;margin:10px 0;padding:13px 16px;border-left:3px solid #53a593}.tableWrap{overflow:auto;max-width:100%}.short table{font-size:.94rem;border-spacing:0;width:100%;background:#fff;line-height:1.7;border-collapse:collapse}.short th,.short td{text-align:left;border:1px solid #c6ded7;padding:10px 12px;min-width:5em}.short th{background:#e2f3ed;white-space:nowrap}.short th:first-child{width:22%}.note .listing{white-space:normal;width:100%;padding:9px 0;color:var(--green)}.answer{scroll-margin:20px}.heroCopy .kicker{font-size:.94rem}.shortList .listing+.listing{border-top:1px solid var(--line);border-radius:0}
+@media(max-width:1050px){.tile{padding:17px 12px;gap:10px}.tiles{gap:12px}.tile .pts{font-size:1.09rem}.ch.source{gap:7px}.ch.source strong{font-size:.91rem}.ch small{width:auto}.tile small{font-size:.83rem}}
+@media(max-width:870px){.tile{flex-direction:row;text-align:left;gap:9px}.tile .pts{display:none}.tiles{gap:10px}.ticon{width:37px;height:37px}.tile strong{font-size:1rem}.twocol{grid-template-columns:1.32fr 1fr}.ch .track{width:13%}}
+@media(max-width:790px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{padding:18px}.tile .pts{display:block}.ch{min-height:55px}.ch .track{width:22%}.breakdown{gap:9px}.distrow{padding:11px;gap:7px}.distrow b{font-size:1rem}.heroCopy .kicker{font-size:.83rem}}
+@media(max-width:560px){.tile{padding:14px 12px;gap:10px}.tile .pts{display:none}.ch{font-size:.89rem;gap:8px}.ch .track{width:14%}.ch .tag{font-size:.8rem}.ch small{font-size:.83rem}.heroCopy .kicker{font-size:.78rem}.short table{font-size:.87rem;table-layout:fixed}.short th,.short td{min-width:0;padding:7px;white-space:normal}.short th:first-child{width:27%}.short th:nth-child(2){width:40%}.answer.short{padding:12px 10px;margin-inline:-7px}.short blockquote{padding:9px 11px}.distrow .ticon{display:none}.distrow small{font-size:.8rem}.distrow strong{font-size:.92rem}.breakdown{gap:7px}.distrow{padding:10px;gap:3px}.distrow b{font-size:.9rem}}
+@media(max-width:390px){.ch .track{display:none}.tile{padding:12px 9px;gap:8px}.tile small{font-size:.78rem}.tile strong{font-size:.96rem}.ch{font-size:.84rem}.distrow .sp{display:none}.distrow{justify-content:space-between}.distrow b{font-size:.82rem}.distrow small{font-size:.73rem}}
+
+</style>
+</head>
+<body>
+<header><div class="wrap bar" id="bar"></div></header>
+<div id="warning" hidden>无法使用本机存储，刷新会丢失本次进度。可先导出备份。</div>
+<main class="wrap" id="main"></main>
+<footer class="wrap" id="foot"></footer>
+<dialog id="pop"></dialog><div role="status" id="toast"></div>
+<input type="file" hidden id="upload" accept=".json,application/json">
+<script>
+'use strict';
+const papers={"2025":["2025 年 A 卷","2024–2025 学年第二学期","10 道单选、4 道简答、3 道作图、3 道计算。卷面两处“四”按顺序编作第三、四大题。"],"2024":["2024 年 A 卷","2024–2025 学年第一学期 · 产业学院","配套答案卷头写作 2022–2023 学年第一学期 B 卷。第 16 题为镜像图，第 19 题附解不对应，须按题图复核。"],"2021":["2021 年 A 卷","2020–2021 学年第二学期","选择题包含多选。多选无错项且选中至少一半、未选全时给 1 分。"],"2017A":["2017 年 A 卷","2016–2017 学年第二学期","与同学期 B 卷部分题目相同，按卷保留，做完一套可集中练另一套的大题。"],"2017B":["2017 年 B 卷","2016–2017 学年第二学期","含 10 道判断题。选择、填空与同年 A 卷有重复，进度分卷记录。"],"2012":["2012 年 B 卷","2011–2012 学年第二学期","选择 12 分，填空 10 分，简答 20 分，分析作图 24 分，计算 34 分。卷末计算题按第五大题编排。"],"2026":["范围简答","2026 产业学院出题范围","按范围文件顺序排列，答案采用提供的《2026 产业学院机械原理 · 简答题参考答案》。"]},bank=[{"no":"一·3","type":"选择","ch":"齿轮","points":2,"stem":"渐开线标准直齿圆柱齿轮的齿廓形状取决于（　）。","ans":"B","why":"让一条直线沿基圆作纯滚动，直线上任一点的轨迹就是渐开线。基圆半径决定渐开线的形状。","opts":["分度圆","基圆","齿顶圆","齿根圆"],"id":"2025-3","paper":"2025","fig":[],"sol":[],"group":"基本概念与知识"},{"no":"一·5","type":"选择","ch":"齿轮","points":2,"stem":"标准直齿轮不产生根切的最小齿数为（　）。","ans":"B","why":"用标准齿条型刀具范成加工时，按常用 α = 20°、hₐ* = 1 的标准，zₘᵢₙ ≈ 2hₐ*/sin²α，教材常用值为 17。","opts":["14","17","20","25"],"id":"2025-5","paper":"2025","fig":[],"sol":[],"group":"基本概念与知识"},{"no":"一·6","type":"选择","ch":"凸轮","points":2,"stem":"凸轮机构压力角增大，会导致（　）。","ans":"C","why":"压力角增大时，同样大小的法向力在推杆运动方向上的分量减小，侧向分量增大，导路摩擦加重，推杆更容易卡住。","opts":["传力性能改善","从动件运动失真","机构自锁风险增大","基圆半径减小"],"id":"2025-6","paper":"2025","fig":[],"sol":[],"group":"基本概念与知识"},{"no":"一·7","type":"选择","ch":"凸轮","points":2,"stem":"在凸轮机构中，从动件的运动规律由（　）决定。","ans":"B","why":"给定从动件形式和安装位置后，凸轮轮廓决定从动件位移与凸轮转角的关系。转速影响单位时间内的运动快慢。","opts":["凸轮的转速","凸轮的轮廓曲线","从动件的形状","从动件的质量"],"id":"2025-7","paper":"2025","fig":[],"sol":[],"group":"基本概念与知识"},{"no":"一·9","type":"选择","ch":"受力","points":2,"stem":"机械的自锁是指（　）。","ans":"D","why":"当驱动力的方向和作用位置满足自锁条件时，增大驱动力也无法克服相应的摩擦阻力使机构按预期方向运动。反向或改变作用位置后可能恢复运动。","opts":["机械无法运动","机械的功率为零","机械的效率为零","机械在一定条件下无法运动"],"id":"2025-9","paper":"2025","fig":[],"sol":[],"group":"基本概念与知识"},{"no":"一·10","type":"选择","ch":"运转","points":2,"stem":"对于存在周期性速度波动的机器，安装飞轮主要是为了在（　）阶段进行速度调节。","ans":"B","why":"稳定运转时，一个周期内驱动功和阻力功相等，周期中的不同时段仍会盈功或亏功。飞轮通过储存和释放动能减小转速波动。","opts":["起动","稳定运转","停车","起动和停车"],"id":"2025-10","paper":"2025","fig":[],"sol":[],"group":"基本概念与知识"},{"no":"二·6","type":"选择","ch":"运转","points":2,"stem":"在机械系统速度波动的一个周期中的某一时间间隔内，当系统出现（　）时，系统的运动速度（　），此时飞轮将（　）能量。","ans":"A","why":"驱动功小于阻力功时出现亏功，系统动能减少，转速下降，飞轮释放储存的动能。盈功时规律相反。","opts":["亏功，减小，释放","亏功，加快，储存","盈功，减小，储存","盈功，加快，释放"],"id":"2024-6","paper":"2024","fig":[],"sol":[],"group":"基本概念与知识"},{"no":"二·7","type":"选择","ch":"结构","points":2,"stem":"在平面机构中，每增加一个低副将引入（　）。","ans":"C","why":"平面内两个自由构件有 3 个相对自由度。低副只允许相对转动或相对移动中的一种，因此引入 2 个约束。","opts":["0 个约束","1 个约束","2 个约束","3 个约束"],"id":"2024-7","paper":"2024","fig":[],"sol":[],"group":"基本概念与知识"},{"no":"二·8","type":"选择","ch":"运动","points":2,"stem":"机构中不通过运动副直接相联的两构件间（　）瞬心。","ans":"B","why":"做相对平面运动的两构件即使不直接接触，仍可通过三心定理求相对瞬心。相对运动为平移时，瞬心在垂直于平移方向的无穷远处。","opts":["无","有","不一定"],"id":"2024-8","paper":"2024","fig":[],"sol":[],"group":"基本概念与知识"},{"no":"二·9","type":"选择","ch":"连杆","points":2,"stem":"当曲柄为主动件时，下述哪种机构具有急回特性？","ans":"C","why":"匀速曲柄驱动摆动导杆，工作行程和返回行程对应的曲柄转角不同，K > 1。对心曲柄滑块机构的两个行程各对应 180°。","opts":["平行双曲柄机构","对心曲柄滑块机构","摆动导杆机构"],"id":"2024-9","paper":"2024","fig":[],"sol":[],"group":"基本概念与知识"},{"no":"二·10","type":"选择","ch":"轮系","points":2,"stem":"轮系运动时，各轮轴线位置固定不动的称为（　）。","ans":"B","why":"定轴轮系中，各轴线相对机架的位置固定。周转轮系中至少有一个齿轮的轴线随行星架运动。","opts":["周转轮系","定轴轮系","行星轮系"],"id":"2024-10","paper":"2024","fig":[],"sol":[],"group":"基本概念与知识"},{"no":"二·2","type":"选择","ch":"凸轮","points":2,"stem":"下列凸轮机构从动件运动规律中，既没有刚性冲击，又没有柔性冲击的是（　）。","ans":"AD","why":"五次多项式运动和正弦加速度运动在行程端点均能做到速度和加速度为零，可平滑衔接停歇段。等速运动有刚性冲击，余弦加速度运动与停歇衔接时有柔性冲击。","opts":["五次多项式运动","等速运动","余弦加速度运动","正弦加速度运动"],"id":"2021-7","paper":"2021","fig":[],"sol":[],"group":"基本概念与知识"},{"no":"二·3","type":"选择","ch":"连杆","points":2,"stem":"下面哪些情况下存在死点？","ans":"BD","why":"滑块或摇杆带动曲柄时，连杆与曲柄共线会使作用力对曲柄转轴的力矩为零，传动角为 0°。曲柄主动时，上述位置通常只是从动件的极位。","opts":["双曲柄机构","对心曲柄滑块机构，滑块主动","曲柄摇杆机构，曲柄主动","曲柄摇杆机构，摇杆主动"],"id":"2021-8","paper":"2021","fig":[],"sol":[],"group":"基本概念与知识"},{"no":"二·5","type":"选择","ch":"结构","points":2,"stem":"在平面机构中，每增加一个高副将引入（　）。","ans":"B","why":"平面高副保持接触时限制法线方向的相对分离或穿透，仍可相对滑动和转动，因此引入 1 个约束。","opts":["0 个约束","1 个约束","2 个约束","3 个约束"],"id":"2021-10","paper":"2021","fig":[],"sol":[],"group":"基本概念与知识"},{"no":"二·1","type":"选择","ch":"连杆","points":2,"stem":"在设计铰链四杆机构时，应使最小传动角 γmin ____。","ans":"B","why":"传动角越接近 90°，连杆作用力沿从动件速度方向的分量越大。增大最小传动角可以改善传力最差位置的性能。","opts":["尽可能小一些","尽可能大一些","为 0°","为 45°"],"id":"2017A-5","paper":"2017A","fig":[],"sol":[],"group":"基本概念与知识"},{"no":"二·4","type":"选择","ch":"齿轮","points":2,"stem":"在蜗杆蜗轮传动中，用 ____ 来计算传动比 i₁₂ 是错误的。","ans":"B","why":"蜗杆转一周，蜗轮转过的齿数等于蜗杆头数 z₁。传动比大小为 z₂/z₁。蜗杆分度圆直径 d₁ = mq 取决于直径系数 q，故一般不能用直径比计算。","opts":["i₁₂ = ω₁/ω₂","i₁₂ = d₂/d₁","i₁₂ = z₂/z₁","i₁₂ = n₁/n₂"],"id":"2017A-8","paper":"2017A","fig":[],"sol":[],"group":"基本概念与知识"},{"no":"二·5","type":"选择","ch":"连杆","points":2,"stem":"曲柄滑块机构有死点存在时，其主动件是 ____。","ans":"B","why":"滑块主动时，曲柄和连杆共线会使连杆作用力通过曲柄转轴，力臂为零，不能产生驱动曲柄转动的力矩。","opts":["曲柄","滑块","连杆","机架"],"id":"2017A-9","paper":"2017A","fig":[],"sol":[],"group":"基本概念与知识"},{"no":"一·1","type":"选择","ch":"连杆","points":2,"stem":"在下列平面四杆机构中，无急回性质的机构是（　）。","ans":"C","why":"对心时滑块导路通过曲柄转动中心，往返各对应曲柄转过 180°。等速转动时两段用时相同，K＝1。","opts":["曲柄摇杆机构","摆动导杆机构","对心曲柄滑块机构","偏心曲柄滑块机构"],"id":"2012-1","paper":"2012","fig":[],"sol":[],"group":"基本概念与知识"},{"no":"一·2","type":"选择","ch":"其他机构","points":2,"stem":"不完全齿轮机构所实现的运动变换是（　）。","ans":"C","why":"主动轮的有齿段带动从动轮转动，无齿段通过时从动轮停歇，由此形成间歇转动。","opts":["将等速连续转动变换为不等速连续转动","将等速连续转动变换为移动","将等速连续转动变换为间歇转动","将等速连续转动变换为摆动"],"id":"2012-2","paper":"2012","fig":[],"sol":[],"group":"基本概念与知识"},{"no":"一·3","type":"选择","ch":"凸轮","points":2,"stem":"压力角保持恒定不变的凸轮机构是（　）。","ans":"C","why":"直动平底推杆的平底方向固定，接触公法线的方向也固定。平底垂直于导路时压力角恒为 0°。","opts":["摆动尖顶推杆盘形凸轮机构","直动滚子推杆盘形凸轮机构","直动平底推杆盘形凸轮机构","直动滚子推杆圆柱凸轮机构"],"id":"2012-3","paper":"2012","fig":[],"sol":[],"group":"基本概念与知识"},{"no":"一·4","type":"选择","ch":"凸轮","points":2,"stem":"下列常用推杆运动规律中，只适宜于低速运行凸轮机构的是（　）。","ans":"A","why":"等速运动与停歇段相接时速度突变，理论加速度趋于无穷大，会产生刚性冲击。","opts":["等速运动规律","等加速等减速运动规律","余弦加速度运动规律","正弦加速度运动规律"],"id":"2012-4","paper":"2012","fig":[],"sol":[],"group":"基本概念与知识"},{"no":"一·7","type":"选择","ch":"齿轮","points":2,"stem":"斜齿圆柱齿轮机构中，应选标准值的参数是（　）。","ans":"D","why":"普通斜齿轮切削时按法面参数选标准刀具，因此 mₙ 取标准值。端面模数由 mₜ＝mₙ/cos β 换算。","opts":["螺旋角 β","端面压力角 αₜ","端面模数 mₜ","法面模数 mₙ"],"id":"2012-7","paper":"2012","fig":[],"sol":[],"group":"基本概念与知识"},{"no":"一·8","type":"选择","ch":"齿轮","points":2,"stem":"齿轮根切现象常发生在（　）的情况下。","ans":"C","why":"齿数过少时，范成加工中刀具齿顶可能切去齿根附近已生成的渐开线，削弱轮齿。","opts":["模数较小","模数较大","齿数较小","齿数较大"],"id":"2012-8","paper":"2012","fig":[],"sol":[],"group":"基本概念与知识"},{"no":"一·9","type":"选择","ch":"齿轮","points":2,"stem":"在安装标准直齿轮时，若实际中心距大于标准中心距，它将使（　）。","ans":"C","why":"渐开线外啮合满足 a′cos α′＝a cos α。基圆不变，a′ 增大使 cos α′ 减小，啮合角 α′ 随之增大。","opts":["机构的重合度变大","定角速比无法保证","啮合角变大","节圆上压力角变小"],"id":"2012-9","paper":"2012","fig":[],"sol":[],"group":"基本概念与知识"},{"no":"一·12","type":"选择","ch":"结构","points":2,"stem":"图示为一机构模型，其对应的机构运动简图为（　）。","ans":"A","why":"把两个固定铰中心分别与对应的偏心圆心相连，再连两圆心。两圆心距离保持不变，等效为连杆，得到图 a 的四转动副机构。","opts":["图 a","图 b","图 c","图 d"],"fig":["img/2012-12fig0.webp"],"id":"2012-12","paper":"2012","sol":[],"group":"基本概念与知识"},{"id":"2026-1","paper":"2026","no":"第 1 题","ch":"结构","type":"简答","points":5,"stem":"何谓运动副？运动副按接触类型可分为哪几类？","answerHtml":"<p>两个构件<b>直接接触<\/b>并能产生<b>一定相对运动<\/b>的可动连接，称为运动副。按两构件的接触形式分为两类。<\/p><ul><li><b>低副<\/b>为面接触，如转动副、移动副。<\/li><li><b>高副<\/b>为点接触或线接触，如齿轮副、凸轮副。<\/li><\/ul>","fig":[],"sol":[],"group":"范围简答"},{"id":"2026-2","paper":"2026","no":"第 2 题","ch":"齿轮","type":"简答","points":5,"stem":"解释渐开线齿轮传动的可分性及其工程意义。","answerHtml":"<p><b>可分性<\/b>是指一对渐开线齿轮的实际中心距与设计中心距略有偏差时，只要仍能正常啮合，其<b>瞬时传动比保持不变<\/b>。<\/p><p>这是因为传动比的大小等于两轮基圆半径的反比，即 <b>|i₁₂| = r<sub>b2<\/sub> / r<sub>b1<\/sub> = z₂ / z₁<\/b>。齿轮制成后，基圆半径就已确定。<\/p><p><b>工程意义<\/b>在于允许中心距有一定的制造和安装误差，便于加工、装配和维护。中心距改变时，啮合角、齿侧间隙和重合度仍可能改变。<\/p>","fig":[],"sol":[],"group":"范围简答"},{"id":"2026-3","paper":"2026","no":"第 3 题","ch":"连杆","type":"简答","points":5,"stem":"什么是极位夹角、急回特性和行程速比系数？三者有何关系？","answerHtml":"<ul><li><b>极位夹角 θ<\/b> 是从动件处于两个极限位置时，曲柄在这两个位置所在直线之间的夹角。<\/li><li><b>急回特性<\/b>是指曲柄等速转动时，从动件空回行程的平均速率大于工作行程的平均速率，即工作慢、空回快。<\/li><li><b>行程速比系数 K<\/b> 是从动件空回行程平均速率与工作行程平均速率之比。<\/li><\/ul><p>曲柄等速转动时，工作行程对应的曲柄转角为 180° + θ，空回行程对应的转角为 180° − θ。两行程距离相同，故有<\/p><p><b>K = 空回平均速率 / 工作平均速率 = 工作时间 / 空回时间 = (180° + θ) / (180° − θ)<\/b><\/p><p>反求极位夹角时，<b>θ = 180° × (K − 1) / (K + 1)<\/b>。<\/p><p>θ = 0° 时，K = 1，无急回特性。θ &gt; 0° 时，K &gt; 1，具有急回特性。<b>θ 越大，K 越大，急回越明显。<\/b><\/p><blockquote>若 K = 1.5，则 θ = 36°，工作行程和空回行程对应的曲柄转角分别为 216° 和 144°。<\/blockquote>","fig":[],"sol":[],"group":"范围简答"},{"id":"2026-4","paper":"2026","no":"第 4 题","ch":"连杆","type":"简答","points":5,"stem":"简述死点位置的定义，并举例说明其利弊。","answerHtml":"<p>不计摩擦时，若机构的<b>传动角 γ = 0°，压力角 α = 90°<\/b>，从动件所受驱动力沿其运动方向的有效分力为零，原动件无法从该位置驱动从动件，这个位置称为<b>死点位置<\/b>。<\/p><ul><li><b>利用死点夹紧工件<\/b>时，铰链式快速夹具使两杆共线或稍过死点并用挡块限位，工件的反力难以使夹具反向松开，便于保持夹紧。<\/li><li><b>死点会使起动困难<\/b>。以单缸活塞发动机为例，活塞为主动件。连杆与曲柄共线时，活塞推力对曲轴的力矩为零。运转中可利用飞轮的惯性越过死点。<\/li><\/ul>","fig":[],"sol":[],"group":"范围简答"},{"id":"2026-5","paper":"2026","no":"第 5 题","ch":"齿轮","type":"简答","points":5,"stem":"齿轮机构的正确啮合条件是什么？","answerHtml":"<p>对于一对<b>渐开线直齿圆柱齿轮<\/b>，两轮的基圆齿距必须相等。采用标准齿制时，正确啮合条件为<\/p><p>1. 两轮的<b>模数相等<\/b>，即 m₁ = m₂。<\/p><p>2. 两轮的<b>分度圆压力角相等<\/b>，即 α₁ = α₂。<\/p><p>若题目指定<b>平行轴斜齿圆柱齿轮<\/b>，则两轮的<b>法面模数相等、法面压力角相等、螺旋角大小相等<\/b>，且外啮合时旋向相反，内啮合时旋向相同。<\/p><blockquote><b>正确啮合<\/b>看齿形参数是否匹配。直齿圆柱齿轮能否连续传动还要看重合度，理论上要求 ε ≥ 1。<\/blockquote>","fig":[],"sol":[],"group":"范围简答"},{"id":"2026-6","paper":"2026","no":"第 6 题","ch":"平衡","type":"简答","points":5,"stem":"转子的静平衡条件和动平衡条件是什么？","answerHtml":"<p>对刚性转子，各偏心质量产生的离心惯性力均按矢量相加。<\/p><div class=\"tableWrap\"><table><tr><th>平衡类型<\/th><th>平衡条件<\/th><th>通常采用的校正方法<\/th><\/tr><tr><td>静平衡<\/td><td><b>离心惯性力的合力为零<\/b>，即 ΣF = 0，等价于转子的质心在回转轴线上<\/td><td>在一个平面内加重或去重<\/td><\/tr><tr><td>动平衡<\/td><td><b>离心惯性力的合力和合力矩同时为零<\/b>，即 ΣF = 0 且 ΣM = 0<\/td><td>在沿轴向分开的两个横截面内分别校正<\/td><\/tr><\/table><\/div><p><b>动平衡的转子一定静平衡，静平衡的转子不一定动平衡。<\/b> 例如，两个大小相等、方向相反的离心惯性力若作用在不同的横截面上，合力虽然为零，却仍能形成力偶。<\/p>","fig":[],"sol":[],"group":"范围简答"},{"id":"2026-7","paper":"2026","no":"第 7 题","ch":"结构","type":"简答","points":5,"stem":"简述连杆机构具有确定运动的条件。","answerHtml":"<p>机构的<b>自由度必须大于零<\/b>，且<b>独立原动件的数目必须等于机构的自由度数<\/b>。给定各独立原动件的运动规律后，其余构件的运动即可确定。<\/p><ul><li>原动件数少于自由度数，机构的运动不确定。<\/li><li>原动件数多于自由度数，独立给定的运动一般会互相矛盾，可能损坏机构。<\/li><\/ul><p>例如，普通铰链四杆机构的自由度为 1，给定一个原动件的运动即可。<\/p>","fig":[],"sol":[],"group":"范围简答"},{"id":"2026-8","paper":"2026","no":"第 8 题","ch":"凸轮","type":"简答","points":5,"stem":"列举常用凸轮从动件运动规律，并说明有无冲击。","answerHtml":"<p>按推程或回程两端均与停歇段相接的常见情况判断。<\/p><div class=\"tableWrap\"><table><tr><th>运动规律<\/th><th>冲击类型<\/th><th>判断依据<\/th><\/tr><tr><td>等速运动<\/td><td><b>刚性冲击<\/b><\/td><td>起点和终点的速度突变<\/td><\/tr><tr><td>等加速等减速运动<\/td><td><b>柔性冲击<\/b><\/td><td>起点、中点和终点的加速度发生有限突变<\/td><\/tr><tr><td>余弦加速度运动（简谐运动）<\/td><td><b>柔性冲击<\/b><\/td><td>起点和终点的加速度发生有限突变<\/td><\/tr><tr><td>正弦加速度运动（摆线运动）<\/td><td><b>无刚性、柔性冲击<\/b><\/td><td>速度、加速度连续，首末加速度为零<\/td><\/tr><tr><td>五次多项式运动（3-4-5 多项式）<\/td><td><b>无刚性、柔性冲击<\/b><\/td><td>首末速度、加速度均为零，能与停歇段平滑衔接<\/td><\/tr><\/table><\/div><p><b>速度突变<\/b>产生刚性冲击。速度连续而<b>加速度发生有限突变<\/b>，产生柔性冲击。速度和加速度都连续，则无上述两种冲击。<\/p>","fig":[],"sol":[],"group":"范围简答"},{"id":"2026-9","paper":"2026","no":"第 9 题","ch":"运转","type":"简答","points":5,"stem":"什么是周期性速度波动？如何调节？","answerHtml":"<p>机器稳定运转时，一个运动周期内驱动功与阻力功的总量相等，但各阶段的驱动功与阻力功往往不相等，使机器的速度围绕平均速度<b>周期性地升高和降低<\/b>。这种现象称为周期性速度波动。<\/p><p>通常在机器中<b>安装飞轮<\/b>，增大系统的转动惯量。<\/p><ul><li><b>盈功时<\/b>，驱动功大于阻力功，飞轮加速并储存动能，减小转速的上升幅度。<\/li><li><b>亏功时<\/b>，驱动功小于阻力功，飞轮减速并释放动能，减小转速的下降幅度。<\/li><\/ul><p>飞轮能把速度波动减小到允许范围内，但不能完全消除波动。<\/p>","fig":[],"sol":[],"group":"范围简答"},{"id":"2026-10","paper":"2026","no":"第 10 题","ch":"其他机构","type":"简答","points":5,"stem":"列举常用的间歇运动机构，并指出其特点。","answerHtml":"<p>间歇运动机构能把主动件的连续运动转变为从动件周期性交替的运动和停歇。<\/p><div class=\"tableWrap\"><table><tr><th>常用机构<\/th><th>主要特点<\/th><th>典型应用<\/th><\/tr><tr><td><b>棘轮机构<\/b><\/td><td>结构简单，转角可调，加装止回棘爪可防止逆转。工作时冲击和噪声较大，适合低速场合<\/td><td>机床间歇进给、起重设备止逆<\/td><\/tr><tr><td><b>槽轮机构<\/b><\/td><td>结构紧凑，分度准确，停歇时能锁止。普通槽轮的每次转角固定，有柔性冲击<\/td><td>回转工作台分度、电影放映机送片<\/td><\/tr><tr><td><b>不完全齿轮机构<\/b><\/td><td>通过改变有齿部分的齿数和分布安排转角与停歇时间。进入和退出啮合时冲击较大，适合低速场合<\/td><td>低速间歇送料、转位装置<\/td><\/tr><tr><td><b>凸轮式间歇运动机构<\/b><\/td><td>可按要求设计运动规律，运转平稳，分度精度高，适合高速场合。制造、装配要求较高<\/td><td>自动包装机、高速分度工作台<\/td><\/tr><\/table><\/div>","fig":[],"sol":[],"group":"范围简答"},{"no":"四·19","type":"计算","ch":"结构","points":9,"stem":"计算图示机构的自由度，若含有复合铰链、局部自由度、虚约束，请明确指出。","ans":"F = 1。P 处滚子的自转为局部自由度，F、G 两处重合导路有一处形成虚约束，无复合铰链。","why":"① 将 P 处滚子与其支架视作一体，F、G 导路合并计一个移动副，弹簧不计入刚性构件。\n② 活动构件 n = 6。O、A、B、C、D、E 共 6 个转动副，E 处滑块与斜杆及竖杆与导路共 2 个移动副，故 Pₗ = 8。凸轮与滚子形成 1 个高副。\n③ F = 3n−2Pₗ−Pₕ = 18−16−1 = 1。","sol":["img/2025-19sol0.webp"],"fig":["img/2025-19fig0.webp"],"id":"2025-19","paper":"2025","group":"自由度计算"},{"no":"五·19","type":"计算","ch":"结构","points":9,"stem":"计算图示机构的自由度，并指出其中是否有复合铰链、局部自由度和虚约束，有的话明确指出。说明该机构具有确定运动的条件。","ans":"按题图计 F = 1。C 处为复合铰链，F、I 处滚子自转为局部自由度，I 处滚子与平行槽两侧同时接触时有一处虚约束。需给定 1 个独立原动件的运动。","why":"① 把 A 处同轴固连的齿轮、凸轮和偏心销看成一个构件，把 F、I 处滚子分别与支架合并。活动构件为 A 刚体、G 齿轮、BC、CD、CE、滑块 E、三角杆 FHI 和槽杆 JI，共 8 件。\n② A、B、D、G、H、J 各有一个转动副。C 处三杆共铰，计两个转动副。E 处有一个转动副和一个移动副，合计 Pₗ = 10。\n③ 齿轮啮合、凸轮与 F 处滚子、I 处滚子与槽各计一个高副，Pₕ = 3。两平行槽边对同一滚子的法向限制重复，只计一次。\n④ F = 3×8−2×10−3 = 1。机构具有确定运动还要求原动件彼此独立且数目等于自由度数。","fig":["img/2024-19fig0.webp"],"note":"该卷附解卷头年份、卷别与试卷不一致，第 19 题还出现图中没有的 K 点。下列解法按本题机构图重新计数，建议对照课堂讲义复核。","id":"2024-19","paper":"2024","sol":[],"group":"自由度计算"},{"no":"四·1","type":"计算","ch":"结构","points":9,"stem":"计算图示机构的自由度，并明确指出复合铰链、局部自由度及虚约束的位置。","ans":"F＝1。B、C 为复合铰链，G 处滚子自转为局部自由度。上齿条 D 支路可按附解的简化方式去除。","why":"B、C 各有三个构件共用一个转动中心，分别计两个转动副。将 G 处滚子与支承件合并，去掉局部自转。\n保留上齿条时，有 8 个活动构件、10 个低副和 3 个高副。F＝3×8－2×10－3＝1。\n若按参考解法去掉上齿条 D，相应少一个活动构件、一个低副、一个高副，F＝3×7－2×9－2＝1。","fig":["img/2021-14fig0.webp"],"sol":["img/2021-14sol0.webp"],"id":"2021-14","paper":"2021","group":"自由度计算"},{"no":"三·1","type":"计算","ch":"结构","points":9,"stem":"计算图中机构的自由度。若有复合铰链、局部自由度和虚约束，请明确指出。说明该机构具有确定运动的条件。","ans":"F = 1。无复合铰链，滚子 2′ 自转为局部自由度，I 处重复导向为虚约束。给定一个独立原动件，机构运动确定。","why":"把滚子 2′ 与构件 2 视为一体。构件 8 的移动方向已有约束，去掉 I 处的重复约束。\n活动构件 n = 7，低副 pL = 9，高副 pH = 2。\nF = 3n − 2pL − pH = 3×7 − 2×9 − 2 = 1。独立原动件数应等于 F。","fig":["img/2017A-10fig0.webp"],"sol":["img/2017A-10sol0.webp","img/2017A-10sol1.webp"],"id":"2017A-10","paper":"2017A","group":"自由度计算"},{"no":"三·1","type":"计算","ch":"结构","points":9,"stem":"计算图中机构的自由度。若有复合铰链、局部自由度和虚约束，请明确指出。说明该机构具有确定运动的条件。","ans":"F = 1。D、E 处是复合铰链，滚子 2 自转为局部自由度，FG 引入一处虚约束。需要一个独立原动件。","why":"合并滚子 2 与其支承件，消去局部自由度。FG 的两端距离已由平行四边形保持不变，去掉 FG 及其两端转动副。\nD、E 处各按两个转动副计。此时 n = 8，pL = 11，pH = 1。\nF = 3×8 − 2×11 − 1 = 1。给定一个独立原动件的运动即可确定其余构件的运动。","fig":["img/2017B-9fig0.webp"],"sol":["img/2017B-9sol0.webp","img/2017B-9sol1.webp"],"id":"2017B-9","paper":"2017B","group":"自由度计算"},{"no":"五·32","type":"计算","ch":"结构","points":9,"stem":"计算图示机构的自由度。若含有复合铰链、局部自由度和虚约束，请明确指出。","ans":"F＝1。C 处滚子自转为局部自由度。B、D 两处接触中一处重复，K、L 两处导向中一处重复。无复合铰链。","why":"将滚子和其支承杆视为一体，忽略滚子自转。B、D 只计一个独立高副，K、L 共同构成一个独立移动副。\n活动构件共 6 件。A、E、F、G、H、I、J 共 7 个转动副，再加 1 个移动副，低副共 8 个。\nF＝3n－2Pₗ－Pₕ＝3×6－2×8－1＝1。","fig":["img/2012-32fig0.webp"],"sol":["img/2012-32sol0.webp"],"note":"参考答案写作“H、K”，但图中 H 是转动副，重复导向的实际标号为 K、L。","id":"2012-32","paper":"2012","group":"自由度计算"},{"no":"四·4","type":"计算","ch":"齿轮","points":9,"stem":"一对标准正常齿直齿轮，z₁＝20，z₂＝50，m＝10 mm，实际中心距 a′＝350 mm，α＝20°，hₐ*＝1，c*＝0.25。求重合度 εα。已知 εα＝[z₁(tan αₐ₁－tan α′)＋z₂(tan αₐ₂－tan α′)]/(2π)。","ans":"εα≈1.656。","why":"标准中心距 m(z₁＋z₂)/2＝350 mm，与实际中心距相同，故 α′＝20°。分度圆半径分别为 100、250 mm。\n由 rᵦ＝r cos α、rₐ＝r＋m，得两基圆半径约为 93.97、234.92 mm，两齿顶圆半径为 110、260 mm。\n由 αₐ＝arccos(rᵦ/rₐ) 得 αₐ₁≈31.321°、αₐ₂≈25.371°。将未提前舍入的数值代入题给公式，得 εα≈1.656。","sol":["img/2021-17sol0.webp"],"id":"2021-17","paper":"2021","fig":[],"group":"齿轮参数与重合度","contact":true},{"no":"五·4","type":"计算","ch":"齿轮","points":9,"stem":"一对标准安装的直齿圆柱外啮合齿轮，z₁ = 18，i₁₂ = 2，m = 5 mm，α = 20°，hₐ* = 1，c* = 0.25。求两轮的基圆直径、基圆齿距、齿顶圆直径及齿顶圆压力角，并计算实际啮合线长度与重合度。","ans":"基圆直径约为 84.57、169.14 mm，基圆齿距约为 14.76 mm，齿顶圆直径为 100、190 mm，齿顶圆压力角约为 32.25°、27.10°。实际啮合线长约 23.78 mm，重合度约为 1.61。","why":"z₂ = z₁i₁₂ = 36，分度圆直径 d = mz，分别为 90、180 mm，中心距 a = 135 mm。\n基圆直径 db = d cos20°，基圆齿距 pb = πm cos20°。齿顶圆直径 da = d + 2hₐ*m，齿顶圆压力角 αa = arccos(db/da)。\nB₁B₂ = √(ra₁² − rb₁²) + √(ra₂² − rb₂²) − a sin20°，其中 r 为相应直径的一半。重合度 εα = B₁B₂/pb ≈ 1.61。","sol":[],"id":"2017A-21","paper":"2017A","fig":[],"group":"齿轮参数与重合度","contact":true,"note":"保留原题的参数与重合度计算，省略啮合线作图要求。"},{"no":"四·18","type":"计算","ch":"齿轮","points":9,"stem":"一对外啮合齿轮的齿数 z₁ = 30、z₂ = 40，模数 m = 20 mm，压力角 α = 20°，齿顶高系数 hₐ* = 1，顶隙系数 c* = 0.25。中心距 a′ = 725 mm，求啮合角 α′ 和节圆直径 d₁′、d₂′。","ans":"α′ ≈ 24°52′，d₁′ ≈ 621.43 mm，d₂′ ≈ 828.57 mm。","why":"① 标准中心距 a = m(z₁+z₂)/2 = 700 mm。\n② 两基圆不变，a′ cosα′ = a cosα。故 α′ = arccos(700 cos20°/725) ≈ 24.8666°。\n③ 两节圆的直径之比等于齿数之比，直径之和为 2a′。由此 d₁′ = 2×725×30/70 ≈ 621.43 mm，d₂′ = 1450−d₁′ ≈ 828.57 mm。","sol":["img/2025-18sol0.webp"],"id":"2025-18","paper":"2025","fig":[],"group":"齿轮参数与重合度"},{"no":"五·21","type":"计算","ch":"齿轮","points":9,"stem":"一对标准安装的直齿圆柱外啮合齿轮传动，z₁ = 18，传动比大小 i₁₂ = 2，m = 5 mm，α = 20°，hₐ* = 1，c* = 0.25，主动轮以 ω₁ 逆时针转动。求齿轮 2 的基圆、分度圆、齿根圆、齿顶圆直径，齿厚、齿距、基圆齿距及两轮中心距。","ans":"齿轮 2 的基圆、分度圆、齿根圆、齿顶圆直径依次为 169.14、180、167.5、190 mm。齿厚 7.85 mm，齿距 15.71 mm，基圆齿距 14.76 mm，中心距 135 mm。","why":"① z₂ = 2z₁ = 36，d₂ = mz₂ = 180 mm，dᵦ₂ = d₂ cos20° ≈ 169.14 mm。\n② df₂ = d₂−2m(hₐ*+c*) = 167.5 mm，dₐ₂ = d₂+2mhₐ* = 190 mm。\n③ 分度圆齿距 p = πm ≈ 15.71 mm，齿厚 s = p/2 ≈ 7.85 mm，基圆齿距 pᵦ = p cos20° ≈ 14.76 mm。\n④ 标准中心距 a = m(z₁+z₂)/2 = 135 mm。","sol":["img/2024-21sol0.webp","img/2024-21sol1.webp"],"note":"原解缺少基圆直径、齿距和基圆齿距，已按标准齿轮公式补齐。","id":"2024-21","paper":"2024","fig":[],"group":"齿轮参数与重合度"},{"no":"五·31","type":"计算","ch":"齿轮","points":9,"stem":"一对外啮合渐开线标准直齿圆柱齿轮，m＝3 mm，z₁＝18，z₂＝54，hₐ*＝1，c*＝0.25，α＝20°。求标准中心距 a，小齿轮分度圆、齿顶圆及齿根圆直径，以及两轮分度圆齿厚。","ans":"a＝108 mm。d₁＝54 mm，dₐ₁＝60 mm，齿根圆直径为 46.5 mm。s₁＝s₂≈4.712 mm。","why":"标准中心距 a＝m(z₁＋z₂)/2＝3×72/2＝108 mm。\n小齿轮分度圆直径 d₁＝mz₁＝54 mm。齿顶圆直径为 54＋2×3＝60 mm，齿根圆直径为 54－2×3×1.25＝46.5 mm。\n标准齿轮分度圆上的齿厚为齿距的一半，s₁＝s₂＝πm/2＝1.5π mm。","sol":["img/2012-31sol0.webp"],"id":"2012-31","paper":"2012","fig":[],"group":"齿轮参数与重合度"},{"no":"四·20","type":"计算","ch":"轮系","points":9,"stem":"图示为纺织机中的差动轮系，齿数 z₁ = 30、z₂ = 25、z₃ = z₄ = 24、z₅ = 18、z₆ = 121。已知 n₁ = 48～200 r/min，nH = 316 r/min，求 n₆ 的大小。","ans":"n₆ ≈ 268.2～295.3 r/min。","why":"① 以行星架 H 为参照，所有构件的转速同时减去 nH。两次外啮合、一次内啮合，传动比为正。\n② (n₁−nH)/(n₆−nH) = (z₂/z₁)(z₄/z₃)(z₆/z₅) = (25/30)(24/24)(121/18) = 605/108。\n③ n₆ = 316 + (n₁−316)×108/605。依次代入 48 和 200 r/min，可得两个端点。","sol":["img/2025-20sol0.webp"],"fig":["img/2025-20fig0.webp"],"id":"2025-20","paper":"2025","group":"复合与周转轮系"},{"no":"五·20","type":"计算","ch":"轮系","points":9,"stem":"图示轮系中，各轮齿数 z₁ = 18、z₂ = 36、z₂′ = 20、z₃ = 40、z₄ = 100，齿轮 1 的转速 n₁ = 720 r/min。试求行星架 H 的转速 nH 的大小及转向。","ans":"nH = −60 r/min，大小为 60 r/min，转向与齿轮 1 相反。","why":"① 定轴部分 1、2 外啮合，n₂ = −n₁z₁/z₂ = −360 r/min。同轴固连，n₂′ = n₂。\n② 周转部分齿轮 4 固定。相对行星架 H，有 (n₂′−nH)/(0−nH) = −z₄/z₂′ = −5。\n③ 整理得 n₂′ = 6nH，故 nH = −360/6 = −60 r/min。负号表示与输入轮反向。","sol":["img/2024-20sol0.webp"],"fig":["img/2024-20fig0.webp"],"note":"原试卷将第 20 题配图标为“题 21 图”，这里按轮系图配对。","id":"2024-20","paper":"2024","group":"复合与周转轮系"},{"no":"四·3","type":"计算","ch":"轮系","points":9,"stem":"图示复合轮系中，各齿轮均为标准齿轮，z₁＝20，z₂＝25，z₃＝15，z₁′＝30，z₄＝70，z₄′＝60，nH＝110 r/min。求 n₁ 的大小和方向。","ans":"按题图核算，n₁＝770 r/min，与行星架 H 同向。内齿圈 n₄＝−220 r/min。","why":"取 H 转向为正。1 与 1′ 固连，4 与 4′ 固连。定轴部分 1、2 外啮合，2、4 内啮合，故 n₁/n₄＝−z₄/z₁＝−3.5。\n周转部分随 H 反转，得 (n₁－nH)/(n₄－nH)＝−z₄′/z₁′＝−2，所以 n₁＋2n₄＝3nH＝330。\n代入 n₁＝−3.5n₄ 得 n₄＝−220、n₁＝770 r/min。回代可验 (770－110)/(−220－110)＝−2。","fig":["img/2021-16fig0.webp"],"sol":["img/2021-16sol0.webp","img/2021-16sol1.webp"],"note":"附解末尾写成 n₁＝220、nH＝770 r/min，与题给 nH＝110 r/min 冲突，部分传动比负号也有缺漏。这里按图中内、外啮合关系重算，原解截图留作对照。","id":"2021-16","paper":"2021","group":"复合与周转轮系"},{"no":"三·2","type":"计算","ch":"轮系","points":9,"stem":"图中 1 为右旋蜗杆，按顺时针转动，头数为 1。蜗轮 z₂ = 60，z₃ = 40，z₄ = 20，z₅ = 18，齿轮 3、4、5、6 的模数和压力角分别相等。求齿轮 6 的齿数 z₆、蜗杆 1 与行星架的传动比 i₁H，并指出行星架 H 的转动方向。","ans":"z₆ = 38，按原卷正方向约定 i₁H = −10/3 ≈ −3.333。H 与蜗轮 2 反向，图示前侧向上。","why":"两组内啮合的中心距相等，z₃ − z₄ = z₆ − z₅，故 z₆ = 40 − 20 + 18 = 38。\n轮 2 与轮 3 同轴固连，轮 6 固定。对行星部分用转化机构法，(ω₂ − ωH)/(0 − ωH) = z₄z₆/(z₃z₅) = 19/18，所以 i₂H = −1/18。\n蜗杆副传动比大小为 60。先按右旋蜗杆判定蜗轮 2 前侧向下，再按 i₂H 的负号反转，H 前侧向上。按原卷约定 i₁H = 60×(−1/18)。","fig":["img/2017A-11fig0.webp"],"sol":["img/2017A-11sol0.webp","img/2017A-11sol1.webp"],"id":"2017A-11","paper":"2017A","group":"复合与周转轮系"},{"no":"三·2","type":"计算","ch":"轮系","points":9,"stem":"图示轮系中，已知各轮齿数 z₁ = 100，z₂ = 101，z₂′ = 100，z₃ = 99。求传动比 iH₁。","ans":"iH₁ = 10 000，行星架 H 与轮 1 同向。","why":"轮 3 固定，轮 2、2′ 同轴固连。给全轮系叠加 −ωH，转化为定轴轮系。\n两次外啮合，(ω₁ − ωH)/(0 − ωH) = (101×99)/(100×100) = 9999/10000。\n先得 i₁H = ω₁/ωH = 1/10000。题目求的是 iH₁，取倒数得 10000。","fig":["img/2017B-10fig0.webp"],"sol":["img/2017B-10sol0.webp"],"id":"2017B-10","paper":"2017B","group":"复合与周转轮系"},{"no":"五·22","type":"计算","ch":"运转","points":9,"stem":"图示为某机构转化到主轴上的等效阻力矩 Mᵣ 在一个工作循环中的变化规律。横轴为转角 φ，分界点依次为 0、2π/3、π、2π。设等效驱动力矩 Md 为常数。求等效驱动力矩及最大盈亏功 Aₘₐₓ。（阻力矩图按原题数据重绘。）","ans":"等效驱动力矩为 750 N·m，最大盈亏功为 750π J，约 2356.19 J。","why":"① 稳定运转时，一周期内驱动功等于阻力功。低阻力矩 300 N·m 共持续 5π/3，高阻力矩 3000 N·m 持续 π/3。\n② 2πMd = 300×5π/3 + 3000×π/3，得 Md = 750 N·m。\n③ 计算 Md−Mᵣ 在各段曲线下的有向面积，依次为 +300π、−750π、+450π J。累计盈亏功为 0、300π、−450π、0 J。\n④ 最大值减最小值得 Aₘₐₓ = 300π−(−450π) = 750π J。","sol":["img/2024-22sol0.webp"],"fig":["img/2024-22fig0.webp"],"note":"原解的公式符号有缺损。分段面积以正文中的弧度和正负号为准。","id":"2024-22","paper":"2024","group":"最大盈亏功"},{"no":"五·5","type":"计算","ch":"运转","points":9,"stem":"机组主轴上的阻力矩 Mᵣ 随转角变化如图，驱动力矩为常数。求等效驱动力矩与最大盈亏功。","ans":"驱动力矩为 25 N·m，最大盈亏功为 25π J≈78.54 J。","why":"一周有两个宽 π/4、高 100 N·m 的阻力矩区间。由功平衡，驱动力矩＝100×(π/2)/(2π)＝25 N·m。在图中作 25 N·m 水平线。\n累加驱动力矩与阻力矩之差的有向面积。在转角 0、3π/4、π、3π/2、7π/4、2π 处，累计功依次为 0、75π/4、0、50π/4、−25π/4、0 J，顺次连成折线。最高与最低之差为 25π J。","fig":["img/2021-22fig0.webp"],"sol":[],"note":"按范围节选原题，保留驱动力矩与最大盈亏功的计算。","id":"2021-22","paper":"2021","group":"最大盈亏功"},{"no":"三·4","type":"计算","ch":"运转","points":9,"stem":"某机组主轴的阻力矩 M″ 随转角 φ 变化如图。驱动力矩 M′ 为常数。求 M′ 及最大盈亏功 ΔWmax。","ans":"M′ = 200 N·m，ΔWmax = 100π ≈ 314.16 J。","why":"一个周期驱动功等于阻力功。2πM′ = 100×2π + 400×(π/4)×2，故在 200 N·m 处作水平线。\n积分 M′ − M″，从零开始累加，各分界点能量依次为 0、50π、−25π、25π、−50π、0（J）。最高点与最低点相差 100π J。","fig":["img/2017A-13fig0.webp"],"sol":[],"id":"2017A-13","paper":"2017A","group":"最大盈亏功","note":"按范围节选原题，保留驱动力矩与最大盈亏功的计算。"},{"no":"三·3","type":"计算","ch":"运转","points":9,"stem":"某机械系统稳定运转的一个周期对应等效构件转一圈。等效阻力矩 Mer 如图，等效驱动力矩 Med 为常数。求 Med 和最大盈亏功 ΔWmax。","ans":"Med = 250 N·m，ΔWmax = 62.5π ≈ 196.35 J。","why":"各三角形高度均为 500 N·m，底边之和为 2π。周期平均阻力矩等于三角形高度的一半，因此 Med = 250 N·m。\n作 250 N·m 水平线。第一段宽为 π，两交点间的亏功面积为 (π/2)×250/2 = 62.5π J。累计盈亏功在两交点分别达到 +31.25π 和 −31.25π J，后两段波动均更小。","fig":["img/2017B-11fig0.webp"],"sol":[],"id":"2017B-11","paper":"2017B","group":"最大盈亏功","note":"按范围节选原题，保留驱动力矩与最大盈亏功的计算。"},{"no":"三·15","type":"作图","ch":"连杆","points":8,"stem":"用作图法设计一摆动导杆机构。已知机架长度 d = 450 mm，行程速比系数 K = 1.40，比例尺 μₗ = 13 mm/mm。","ans":"导杆摆角 ψ = 30°，曲柄实际长度约为 116.47 mm，图上约为 8.96 mm。","why":"① 求极位夹角 θ = 180°(K−1)/(K+1) = 30°。摆动导杆的摆角 ψ = θ。\n② 以导杆支点 D 为顶点作 30° 角。作角平分线，在其上取 DA = 450/13 ≈ 34.62 mm，定出曲柄轴心 A。\n③ 过 A 分别向两条极限位置线作垂线，垂足为 C₁、C₂。以 A 为圆心、AC₁ 为半径作曲柄回转圆，补画滑块。\n④ 校核实际曲柄长度 a = d sin(ψ/2) = 450 sin15° ≈ 116.47 mm。","sol":["img/2025-15sol0.webp"],"id":"2025-15","paper":"2025","fig":[],"group":"给定 K 的连杆设计"},{"no":"四·17","type":"作图","ch":"连杆","points":8,"stem":"设计一曲柄滑块机构。已知滑块行程 s = 50 mm，偏距 e = 16 mm，行程速度变化系数 K = 1.5，求曲柄和连杆的长度。作图比例尺 μₗ = 0.001 m/mm，不用书写作图过程，但应保留作图线。","ans":"极位夹角 θ = 36°，曲柄长约 22.25 mm，连杆长约 43.08 mm。","why":"① θ = 180°(K−1)/(K+1) = 36°。按 1∶1 画出滑块两极位 C₁、C₂，相距 50 mm，再作与导路相距 16 mm 的平行线。\n② 作使弦 C₁C₂ 所对圆周角为 36° 的圆弧。圆心可由弦的中垂线与过端点、同弦夹角为 54° 的直线相交得到。在圆弧与平行线的交点中选使两极位位于轴心投影同侧的点 A。\n③ 量得较长距离 ≈ 65.33 mm、较短距离 ≈ 20.83 mm。曲柄长为两距离之差的一半，连杆长为两距离之和的一半。\n④ 数值校核可用 x(x+50)+16² = 16×50 cot36°，其中 x 为较近极位至轴心投影的距离，得 x ≈ 13.34 mm。","sol":["img/2024-17sol0.webp","img/2024-17sol1.webp"],"note":"原解仅给出示意图。这里按题面参数补算了长度，手工作图量取的结果可有少量误差。","id":"2024-17","paper":"2024","fig":[],"group":"给定 K 的连杆设计"},{"no":"六·2","type":"作图","ch":"连杆","points":8,"stem":"曲柄摇杆机构的摇杆长 LCD = 50 mm，摆角 ψ = 40°，行程速比系数 K = 1.5，机架长 LAD = 40 mm。用作图法求曲柄和连杆长度 LAB、LBC。保留作图痕迹。","ans":"极位夹角 θ = 36°。按图示构型，曲柄长约 13.6 mm，连杆长约 36.1 mm。","why":"先求 θ = 180°(K − 1)/(K + 1) = 36°。从 D 作 DC₁ = DC₂ = 50 mm，夹角 40°。\n作过 C₁、C₂ 且使弦 C₁C₂ 所对圆周角为 36° 的圆。作图时令底角为 90° − 36° = 54° 来定圆心。再以 D 为圆心作半径 40 mm 的圆，两圆符合角度条件的交点即 A。\n在两个极位，曲柄与连杆共线。量得 AC₂ ≈ 49.7 mm，AC₁ ≈ 22.5 mm。取半差得 LAB ≈ 13.6 mm，半和得 LBC ≈ 36.1 mm。","sol":["img/2017B-27sol0.webp"],"note":"参考图的连杆长度记作 36 mm。按图中两段标注的长度取半和为 36.1 mm，两者差异来自作图取整。","id":"2017B-27","paper":"2017B","fig":[],"group":"给定 K 的连杆设计"},{"no":"四·29","type":"作图","ch":"连杆","points":8,"stem":"某曲柄摇杆机构 ABCD 的行程速比系数 K＝1.4，机架 AD 长 100 mm，摇杆 CD 长 100 mm，摇杆摆角 ψ＝60°。用作图法求曲柄 AB 和连杆 BC 的长度。建议取 μₗ＝0.002 m/mm。","ans":"极位夹角 θ＝30°。一组可行尺寸为 AB≈36.60 mm、BC≈136.60 mm。","why":"由 θ＝180°(K－1)/(K＋1) 得 30°。按比例以 D 为圆心、图上 50 mm 为半径画圆，取两摇杆极位 DC₁、DC₂ 夹角 60°。\nA 也在该圆上。取 C₁、C₂ 的大弧上合适的 A，使 ∠C₁AC₂＝30°。例如令 DA 水平向左，DC₁、DC₂ 分别与向右水平线成 60°、120°。此时 AC₁＝100√3 mm，AC₂＝100 mm。\n两极位曲柄和连杆共线。AB＝(AC₁－AC₂)/2，BC＝(AC₁＋AC₂)/2。按图量取时，每 1 mm 对应实际 2 mm。","fig":["img/2012-29fig0.webp"],"sol":["img/2012-29sol0.webp"],"note":"给定尺寸下 A 的位置不唯一，示例取法与参考图可不同。核对摆角和行程速比即可。","id":"2012-29","paper":"2012","group":"给定 K 的连杆设计"},{"no":"三·16","type":"作图","ch":"运动","points":8,"stem":"图示机构的作图比例尺 μₗ = 0.001 m/mm，原动件 1 的角速度为 ω₁。求图示位置时的全部瞬心，并写出构件 3 的角速度 ω₃ 的表达式。","ans":"设 X 为直线 EF 与 AD 的交点，则 P₁₃ = X。ω₃ = ω₁·AX/DX，图示位置两轮转向相同。","why":"① 先找图中决定速比的瞬心。P₁₆ = A，P₃₆ = D，P₁₂ = E，P₂₃ = F。按三心定理，P₁₃ 同时在 AD 与 EF 上，交于 X。\n② X 是构件 1 与 3 上的等速重合点，故 ω₁·AX = ω₃·DX。X 在 AD 的 D 端延长线上，两者同向。\n③ 若把连架杆和机架全部计入，6 个构件共有 15 对瞬心。其余直接可得 P₁₄ = B，P₂₄ = P₂₅ = P₄₅ = C，P₃₅ = P₅₆ = D。\n④ 再用三心定理补出 P₁₅ = BC∩AD，P₂₆ = AE∩CD，P₃₄ = BX∩CD，P₄₆ = AB∩CD。各直线可延长。","sol":["img/2025-16sol0.webp"],"fig":["img/2025-16fig0.webp"],"note":"原解重点画了求速比所需的瞬心，并把 P₁₃ 也标成 E。这里改记为 X，避免与两齿轮接触点 E 混淆。","id":"2025-16","paper":"2025","group":"速度瞬心与速度分析"},{"no":"四·15","type":"作图","ch":"运动","points":8,"stem":"图示为某四杆机构的运动简图，作图比例尺 μₗ = 0.001 m/mm。已知原动件 1 的角速度 ω₁ = 10 rad/s。求图示位置的全部瞬心，并写出构件 3 的角速度 ω₃ 的表达式。","ans":"共有 6 个瞬心。令 P₁₃ = X，则 ω₃ = 10·AX/DX rad/s，方向与 ω₁ 相同。","why":"① 机架为构件 4，P₁₄ = A，P₁₂ = B，P₃₄ = D。构件 2、3 组成移动副，故 P₂₃ 位于垂直导杆 DC 方向的无穷远处。\n② 过 B 作 DC 的垂线，与 AD 的延长线交于 X，即 P₁₃。过 D 作 DC 的垂线，与 AB 的延长线相交得 P₂₄。\n③ 两构件在 X 处的速度相等，故 ω₁·AX = ω₃·DX。X 在 A、D 连线的 A 端延长线上，两者同向。","sol":["img/2024-15sol0.webp","img/2024-15sol1.webp"],"fig":["img/2024-15fig0.webp"],"id":"2024-15","paper":"2024","group":"速度瞬心与速度分析"},{"no":"五·1","type":"作图","ch":"运动","points":8,"stem":"找出图示机构的所有瞬心。已知滑块的速度大小为 V₁，方向如图，构件 3 为纯滚动。写出构件 3 的角速度 ω₃ 的表达式。保留作图痕迹。","ans":"共 6 个瞬心。设 E＝P₁₃，则 ω₃＝V₁/|CE|，图示位置为逆时针。","why":"转动副给出 P₁₂＝F、P₂₃＝G。轮 3 在 C 处纯滚动，故 P₃₄＝C。滑块沿 AB 移动，P₁₄ 在垂直 AB 方向的无穷远处。\n过 C 作 AB 的垂线，与 FG 延长线交于 E，故 E＝P₁₃。过 F 作 AB 的垂线，与 CG 延长线交于 P₂₄。\n滑块作平移，其上各点速度均为 V₁。轮 3 瞬时绕 C 转动，E 点速度满足 V₁＝ω₃·|CE|。","fig":["img/2021-18fig0.webp"],"sol":["img/2021-18sol0.webp","img/2021-18sol1.webp"],"id":"2021-18","paper":"2021","group":"速度瞬心与速度分析"},{"no":"五·1","type":"作图","ch":"运动","points":8,"stem":"图示机构中，原动件 1 在当前位置的瞬时角速度为 ω₁，各构件尺寸如图。画出全部瞬心并求构件 2 的角速度 ω₂ 的大小及方向。长度比例尺为 1∶1，保留作图痕迹。","ans":"P₁₃ = A，P₂₃ = B，P₁₂ 在 AB 过 B 的延长线上。|ω₂| = |ω₁|·AP₁₂/BP₁₂，方向为顺时针。","why":"三个构件共有 3×2/2 = 3 个瞬心，两个固定铰链中心分别是 P₁₃、P₂₃。\n过接触点作两轮廓的公法线。由三心定理，这条公法线与 AB 所在直线的交点即 P₁₂。\n在 P₁₂ 处两构件速度相等。该点在 A、B 同一侧，故构件 1、2 同向转动。用图上两段距离的比值求角速度比。","fig":["img/2017A-18fig0.webp"],"sol":["img/2017A-18sol0.webp","img/2017A-18sol1.webp"],"id":"2017A-18","paper":"2017A","group":"速度瞬心与速度分析"},{"no":"六·1","type":"作图","ch":"运动","points":8,"stem":"图示机构的长度比例尺为 1∶1。已知凸轮 2 的角速度 ω₂，画出全部瞬心，求推杆 3 的速度大小和方向。","ans":"P₁₂ 在凸轮转轴中心，P₁₃ 在水平方向的无穷远处，P₂₃ 在接触点公法线与过 P₁₂ 的水平线交点。v₃ = |ω₂|·P₁₂P₂₃，方向竖直向上。","why":"按图，1 是机架，2 是逆时针转动的凸轮，3 是竖直移动的平底推杆。\n凸轮绕 P₁₂ 转动。推杆竖直平移，故 P₁₃ 在水平无穷远处。三心定理要求 P₂₃ 在过 P₁₂ 的水平线上，同时它也在接触处的竖直公法线上。\n两构件在 P₂₃ 处等速，故 v₃ 等于凸轮在该点的速度。交点位于转轴右侧，速度向上。","fig":["img/2017B-26fig0.webp"],"sol":["img/2017B-26sol0.webp"],"note":"原卷题干沿用了另一道题的构件编号，图中 1 是机架。这里按原图和参考解答求推杆 3 的线速度；若反求角速度，则 |ω₂| = v₃/P₁₂P₂₃。","id":"2017B-26","paper":"2017B","group":"速度瞬心与速度分析"},{"no":"三·17","type":"作图","ch":"凸轮","points":8,"stem":"图示偏置滚子从动件盘形凸轮机构中，EA、AB 和 BCD 分别是以 O、N 和 P 为中心的三个圆弧。标出基圆半径 rₚ、偏距 e、升程 h，以及图示位置的压力角 α 和位移 s。","ans":"以滚子中心轨迹为理论轮廓。基圆取理论轮廓的最小向径，偏距取轴心 O 到推杆导路中心线的垂距，压力角取接触公法线与推杆运动方向的夹角。","why":"① 对实际轮廓向外作距离等于滚子半径的等距曲线，得到理论轮廓。以 O 为圆心作与其内切的基圆并标 rₚ。\n② 向推杆导路中心线作垂线，标出偏距 e。当前滚子接触圆弧 AB，连接 N 与滚子中心即得公法线，标出它与导路方向的夹角 α。\n③ 采用反转法确定滚子中心的最低与最高位置。沿同一导路由最低位置量至当前位置为 s，由最低位置量至最高位置为 h。","sol":["img/2025-17sol0.webp"],"fig":["img/2025-17fig0.webp"],"id":"2025-17","paper":"2025","group":"凸轮压力角、位移与廓线"},{"no":"四·16","type":"作图","ch":"凸轮","points":8,"stem":"试标出图示位置时凸轮机构的压力角，以及凸轮从图示位置按图示转向转过 90° 后推杆的位移。","ans":"连接凸轮圆盘几何中心和滚子中心，此连线与导路方向所夹的锐角为 α。转过 90° 后的推杆位移 s 应从推杆最低位置量起。","why":"① 记固定转轴为 O，圆盘几何中心为 C，当前滚子中心为 A。连接 CA 得接触公法线，在 A 处标出压力角 α。\n② 以 C 为圆心、圆盘半径与滚子半径之和为半径作理论轮廓圆。以 O 为圆心作与该圆内切的基圆。\n③ 将 C 绕 O 按图示方向旋转 90° 到 C′，以 C′ 为圆心作同样大小的理论轮廓圆，与固定推杆中心线取上方交点 A′，再取基圆与同一导路的上交点 A₀（最低位置），标出 s = A₀A′。若问转过这段角度的位移增量，则为 s(90°) − s(0°)，需取 A 至 A′ 的有向距离。","sol":["img/2024-16sol0.webp"],"fig":["img/2024-16fig0.webp"],"note":"随卷参考图为镜像。作答时以试卷中推杆位于转轴右侧的图形和箭头为准。","id":"2024-16","paper":"2024","group":"凸轮压力角、位移与廓线"},{"no":"五·4","type":"作图","ch":"凸轮","points":8,"stem":"如图，凸轮为偏心圆盘，以角速度 ω 逆时针转动，O 为转动中心。作图表示基圆半径 r₀、推杆行程 h，并用反转法画出转过 90° 后滚子与凸轮接触时的压力角 αD 和位移 hD。保留作图痕迹。","ans":"以滚子中心轨迹作理论廓线。r₀ 为 O 至理论廓线的最小距离，h 为推杆两个极限位置间的距离。反转时导路顺时针转 90°。","why":"沿实际轮廓外法线等距偏移一个滚子半径，画出理论廓线。以 O 为圆心作与其内切的基圆，并标注 r₀。\n在各反转位置，从 O 向转后的导路作垂线。沿导路量取垂足至滚子中心的距离，最大值与最小值之差为行程 h。\n将导路绕 O 顺时针转 90°，与理论廓线在工作侧的交点为新滚子中心。过此点作法线，其与转后导路的锐角为 αD。沿转后导路从最低位置对应点量到该中心得 hD。","fig":["img/2021-21fig0.webp"],"sol":["img/2021-21sol0.webp"],"note":"原卷把蜗杆图和凸轮图都编为图 5.3。凸轮示意图与“偏心圆盘”文字并非严格吻合，所附参考图也注明存在作图误差，请以反转法作图步骤为准。","id":"2021-21","paper":"2021","group":"凸轮压力角、位移与廓线"},{"no":"五·3","type":"作图","ch":"凸轮","points":8,"stem":"图示偏心圆盘凸轮以角速度 ω 顺时针转动。O 为凸轮几何中心，O₁ 为转动中心，AC ⟂ BD，OO₁ = OA/2。作图表示基圆半径 r₀、推杆行程 h，以及滚子在实际轮廓 D 点接触时的压力角 αD 和位移 hD。保留作图痕迹。","ans":"令 R = OA，e = OO₁ = R/2，滚子半径为 r。基圆半径 r₀ = R + r − e，行程 h = 2e = R。D 处 αD = arctan[e/(R + r)]，hD = √[(R + r)² + e²] − r₀。","why":"以 O 为圆心、R + r 为半径作滚子中心轨迹，即理论轮廓。以 O₁ 为圆心作与理论轮廓内切的基圆，其半径是轮心到理论轮廓的最小距离。\n推杆对心直动，最大、最小向径之差为 2e。\n延长 OD 至理论轮廓得滚子中心 D′。连 O₁D′，与 OD′ 的锐夹角即 αD，线段 O₁D′ 超出基圆的部分即 hD。","fig":["img/2017A-20fig0.webp"],"sol":["img/2017A-20sol0.webp"],"id":"2017A-20","paper":"2017A","group":"凸轮压力角、位移与廓线"},{"no":"六·3","type":"作图","ch":"凸轮","points":8,"stem":"已知基圆半径 r₀ = 15 mm，偏距 e = 7.5 mm，凸轮以等角速度 ω 逆时针回转，推杆行程 h = 16 mm。按图表设计偏置直动尖顶推杆盘形凸轮廓线，保留作图痕迹。推程 0°～120°，远休 120°～180°，回程 180°～270°，近休 270°～360°。回程表中角度从回程起点算起。","ans":"按图取右偏置，沿顺时针方向反转推杆导路，每隔 15° 按表标出尖顶位置，顺次连成凸轮轮廓。","why":"以 O 为圆心画半径 15 mm 的基圆和半径 7.5 mm 的偏距圆。作偏距圆右侧竖直切线，与基圆上部交于初始点 A。\n将导路线绕 O 顺时针反转，各位置均与偏距圆相切。由相应的基圆交点向外沿导路量取表列位移，切勿沿半径量取。回程表中的 0° 对应总转角 180°。\n远休保持位移 16 mm，近休位移为 0；两段均为以 O 为圆心的圆弧。尖顶推杆的理论轮廓就是实际轮廓。","fig":["img/2017B-28fig0.webp"],"sol":["img/2017B-28sol0.webp"],"id":"2017B-28","paper":"2017B","group":"凸轮压力角、位移与廓线"},{"no":"四·30","type":"作图","ch":"凸轮","points":8,"stem":"图示偏置直动滚子推杆盘形凸轮机构，作图比例尺 μₗ＝0.001 m/mm。凸轮以角速度 ω₁ 顺时针匀速转动。画出基圆并标出半径 r₀，标出图示位置的压力角 α，求凸轮从图示位置转过 90° 后推杆的位移 s。","ans":"基圆以 O 为圆心，与滚子中心的理论廓线内切。α 是 O′A 与推杆导路的夹角。位移用反转法在转后的导路上量取。","why":"以圆盘几何中心 O′ 为圆心、圆盘半径加滚子半径为半径，画出理论廓线。基圆半径 r₀＝O′A－OO′。\n连接 O′ 与滚子中心 A，公法线 O′A 和导路所夹锐角即 α。\n固定凸轮，将导路和初始滚子中心 A 绕 O 逆时针转 90°，得 A′。转后导路与理论廓线在工作侧交于 A₉₀，与基圆交于 A₀。\n按参考图从最低位置量，s＝|A₀A₉₀|。若求相对图示初始位置的位移增量，则从 A′ 量至 A₉₀。原比例图上每 1 mm 对应实际 1 mm。","fig":["img/2012-30fig0.webp"],"sol":["img/2012-30sol0.webp"],"id":"2012-30","paper":"2012","group":"凸轮压力角、位移与廓线"}];
+function machine(){
+  const TAU=2*Math.PI,cos=Math.cos,sin=Math.sin,f=n=>Math.round(n*100)/100;
+  const xy=(r,a,y=0)=>[f(r*cos(a)),f(r*sin(a)+y)].join(' ');
+  const line=(x,y,X,Y,args='')=>'<path d="M'+x+' '+y+'L'+X+' '+Y+'" '+args+'/>';
+  const circ=(r,args='')=>'<circle r="'+f(r)+'" '+args+'/>';
+  const arc=(r,a,b)=>'A'+r+' '+r+' 0 '+(b-a>3.142?1:0)+' 1 '+xy(r,b);
+  function gear(x,y,z,rot,holes){
+    const r=z*4.95,dt=TAU/z, b=r-12, R=r+10;
+    let p=[],faces='',h=31,ds='';
+    for(let i=0;i<z;i++){
+      let t=rot+i*dt;
+      for(let [a,w] of [[-.5,b],[-.36,b],[-.31,b+2],[-.25,r],[-.148,R-.6],[-.116,R],[.116,R],[.148,R-.6],[.25,r],[.31,b+2],[.36,b]])p.push([f(cos(t+dt*a)*w),f(sin(t+dt*a)*w)]);
+    }
+    p.forEach(([a,b],i)=>{
+      const [c,d]=p[(i+1)%p.length];
+      if(a>c)faces+='<path d="M'+a+' '+b+' L'+c+' '+d+' v'+h+' L'+a+' '+(b+h)+'Z" fill="'+(d-b>2?'#115b5c':b-d>2?'#093f47':'#12696a')+'" stroke="#77cabe" stroke-width=".76"/>';
+    })
+    let edge='M'+p.map(i=>i.join(' ')).join(' L')+'Z';
+    let part='<g transform="translate('+x+' '+y+') scale(1 .705)" stroke="#a2e6d5" fill="none" stroke-width="1.25">'+
+    '<path d="'+edge+'" transform="translate(0 '+h+')" fill="#083f45"/>'+faces+
+    '<path d="'+edge+'" fill="url(#metal)" stroke-width="1.7"/>'+circ(r,'stroke-dasharray="13 3 2 3" opacity=".66"')+circ(b-7)+circ(b-11,'opacity=".6"')+
+    circ(r*.77,'fill="#0b5152" fill-opacity=".73"')+circ(r*.74,'stroke="#6bb8ae" stroke-width="1"');
+    for(let i=0;i<holes;i++){
+      let a=rot+i*TAU/holes, cr=r*(holes===6?.138:.106);
+      part+='<g transform="translate('+xy(r*.55,a)+')">'+circ(cr,'fill="#083e45"')+
+      '<path d="M'+(-cr*.9)+' '+cr*.41+' Q0 '+(-cr*.56)+' '+cr*.9+' '+cr*.41+'" stroke-width=".85" opacity=".7"/></g>';
+    }
+    let rr=f(.36*r);
+    part+=circ(rr+2,'fill="#0a5353"')+'<path d="M-'+rr+' 0a'+rr+' '+rr+' 0 0 0 '+rr*2+' 0v-13h-'+rr*2+'Z" fill="#124f54"/><g transform="translate(0 -13)">'+circ(rr,'fill="url(#metal)"')+circ(rr-4)+circ(.213*r,'fill="#073f46" stroke-width="1.6"')+line(-r*.45,0,r*.45,0,'stroke-dasharray="9 3 2 3" opacity=".76"')+line(0,-r*.45,0,r*.45,'stroke-dasharray="9 3 2 3" opacity=".76"')+'</g></g>';
+    return part
+  }
+  let ticks='';
+  for(let i=0;i<96;i++)ticks+='<path d="M'+xy(i%4?183:178,TAU*i/96)+' L'+xy(188,TAU*i/96)+'"/>';
+  let a=.32;
+  return '<svg aria-hidden="true" viewBox="0 0 630 284" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="metal" x2=".8" y2="1"><stop stop-color="#398c83"/><stop offset=".57" stop-color="#23756f"/><stop offset="1" stop-color="#135e5c"/></linearGradient></defs>'+
+  '<g fill="none" stroke="#99e1cb" opacity=".54" stroke-width=".8"><g transform="translate(244 123) scale(1 .705)">'+circ(188)+circ(163,'stroke-dasharray="9 4 2 4"')+ticks+'</g>'+
+  '<g transform="translate(451 171) scale(1 .705)">'+circ(118)+circ(107,'stroke-dasharray="9 4 2 4"')+'</g>'+
+  '<path d="M26 123H580 M244 -25V305 M451 24V287 M36 75L598 205 M25 222L549 15" stroke-dasharray="18 4 3 4"/><path d="M78 104V40H230 M450 57 H572V171 M62 174V258H215 M466 254 H587V168"/>'+
+  '<path d="M70 40h16m-8-8v16 M564 57h16m-8-8v16 M54 258h16m-8-8v16 M579 254h16m-8-8v16" stroke-width="2"/></g>'+
+  gear(244,123,28,a,6)+gear(244+218*cos(a),123+218*sin(a)*.705,16,Math.PI+a+Math.PI/16,5)+
+  '<g fill="none" stroke="#b1eddf" stroke-width="1" opacity=".76"><path d="M244 122L451 171 M244 122L279 22H383 M451 171L502 89H567" stroke-dasharray="8 4 2 4"/><circle cx="244" cy="122" r="3"/><circle cx="451" cy="171" r="3"/></g></svg>'
+}
+
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), plain=s=>esc(s).replaceAll('\n','<br>'), key='mechanism.nchu.scope2026.v1', qs=Object.fromEntries(bank.map(q=>[q.id,q])), yrs=['2025','2024','2021','2017A','2017B','2012'], letters="ABCDEFG";
+const icons={
+ home:"M3 10l9-7 9 7v10H15v-7H9v7H3z",books:"M4 4h4v16H4z M10 4h3v16h-3z M15 5l3-1 4 15-3 1z",
+ wrong:"M6 3H4v18h16V3h-2M9 2h6v4H9zM9 11l6 6m0-6-6 6",
+ star:"M12 2l3 6.5 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1Z",
+ timer:"M12 6a8 8 0 1 0 .01 0M9 2h6m-3 0v4m6 2 2-2m-8 4v4l3 2",
+ save:"M4 4h13l3 3v13H4zM8 4v6h8V4M8 20v-6h8v6",
+ search:"M17 10a7 7 0 1 0-14 0 7 7 0 0 0 14 0Zm-2 5 6 6",
+ play:"M7 4l12 8-12 8Z",shuffle:"M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3c2 0 3-1 4-3m4-6c1-2 2-3 4-3h3m-3-3 3 3-3 3",
+ c:"M20 12v7q0 2-2 2H5q-2 0-2-2V6q0-2 2-2h10 M8 11l4 4 9-11",
+ f:"M4 16l1-4L15 2l4 4L9 16l-5 1ZM13 4l4 4M3 21h18",s:"M3 5h18v13H10l-5 3v-3H3z M7 10h10M7 14h6",
+ g:"M12 3v2M15 8a3 3 0 1 0-6 0 3 3 0 0 0 6 0ZM10 10 4 21m10-11 6 11M3 12q9 11 18 0",
+ p:"M5 2h14v20H5ZM8 6h8v3H8z M9 13h.4M14 13h.4M9 17h.4M14 17h.4",
+ j:"M2 7l3 3 6-7M13 14l7 7m0-7-7 7M4 20 20 4",x:"M6 6l12 12M18 6 6 18",ok:"M4 12l5 5L20 6",
+ paper:"M5 2h10l5 5v15H5zM14 2v6h6M9 12h7m-7 4h7",grid:"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+ flag:"M5 22V3q4-2 8 0t7 0v11q-3 2-7 0t-8 0",zoom:"M17 10a7 7 0 1 0-14 0 7 7 0 0 0 14 0ZM15 15l6 6M7 10h6M10 7v6",
+ layers:"M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5",book:"M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14",
+ gear:"M10 2h4l.6 2.5 2.1.9L19 4l2 3-1.3 2.3.8 2.1 2.1.6-.6 3-2.4.6-.9 2 1 2-3 2-2.1-1.4-2.6.4-1 2-3-1 .2-2.3-2-1.5-2.2.4L2 15l1.7-1.8V11L2 9l2-3 2.3.6 2.6-1.7ZM16 12a4 4 0 1 0-8 0 4 4 0 0 0 8 0Z"
+};
+const icon=(k,n=19,on=false)=>'<svg aria-hidden="true" width="'+n+'" height="'+n+'" viewBox="0 0 24 24" stroke="currentColor" fill="'+(on?'currentColor':'none')+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="'+icons[k]+'"/></svg>',
+ b=(a,t,c='',more='')=>'<button type="button" data-do="'+a+'" class="'+c+'" '+more+'>'+t+'</button>',
+ track=(v,n)=>'<div class="track"><i style="width:'+(100*v/(n||1))+'%"></i></div>',
+ row=s=>'<div class="row">'+s+'</div>',sp='<span class="sp"></span>',disabled=v=>v?'disabled':'',
+ types={选择:'c',简答:'s',计算:'p',作图:'g'},plan={选择:[10,2],简答:[4,5],计算:[4,9],作图:[3,8]},groups=[...new Set(bank.filter(q=>['计算','作图'].includes(q.type)).map(q=>q.group))],
+ chapters={
+  结构:['机构结构与自由度','F = 3n − 2Pₗ − Pₕ','n 只计活动构件。先去掉局部自由度和虚约束，再数运动副。m 个构件同轴铰接计 m − 1 个转动副。要有确定运动，独立原动件数应等于正的自由度数。'],
+  运动:['速度瞬心与运动分析','N = k(k − 1) / 2','k 计入机架。转动副瞬心在铰心，移动副瞬心在垂直导路方向的无穷远处。用三心定理求余下的瞬心，再用公共瞬心处两构件速度相等列式。'],
+  受力:['受力、摩擦与自锁','φ = arctan μ','先判断相对运动趋势。移动副总反力向阻碍趋势的一侧倾斜摩擦角。转动副总反力与摩擦圆相切，摩擦力矩应阻碍相对转动。'],
+  连杆:['平面连杆机构','θ = 180° × (K − 1) / (K + 1)','在曲柄等速转动时由行程速比系数 K 求极位夹角 θ。铰链四杆机构要有曲柄，最短杆与最长杆之和应不大于其余两杆之和，且最短杆为机架或连架杆。'],
+  凸轮:['凸轮机构','α 为公法线与从动件速度方向的锐角或零角','滚子中心的轨迹给出理论廓线。由理论廓线确定基圆。用反转法作图时让从动件随导路沿凸轮转向的反方向转动。等速运动有刚性冲击，正弦加速度运动在与停歇段连接时无刚柔冲击。'],
+  齿轮:['齿轮传动','d = mz　dᵦ = d cos α　p = πm','标准直齿圆柱外齿轮取正常齿制时，dₐ = m(z + 2)，df = m(z − 2.5)。外啮合标准中心距 a = m(z₁ + z₂)/2。改变安装中心距后 a′ cos α′ = a cos α。端面重合度 εα = 实际啮合线长度 / 基圆齿距，基圆齿距为 πm cos α。'],
+  轮系:['轮系与传动比','i₁₂ᴴ = (n₁ − nᴴ) / (n₂ − nᴴ)','先区分定轴与周转部分，找出行星架 H。所有转速减去 nᴴ 后按定轴轮系列式，平行轴间外啮合变号、内啮合不变号。最后代入固定轮、同轴固连等条件。'],
+  其他机构:['间歇运动与其他机构','辨认主动件、锁止方式和停歇时间','棘轮靠棘爪推动，槽轮靠拨销进出径向槽，不完全齿轮用有齿段传动、无齿段停歇。回答特点时可从冲击、转位精度和制造难度比较。'],
+  平衡:['机械平衡','静平衡 ΣFᵢ = 0　动平衡还需 ΣMᵢ = 0','同转速时可用质径积矢量 mr 作平衡多边形。分布在不同回转平面的不平衡量，要先分解到两个选定的校正平面再分别求平衡。'],
+  运转:['运转与速度波动','δ = (ωmax − ωmin) / ωₘ','稳定运转一个周期内驱动功等于阻力功。按顺序累加各段盈亏功，取累计值最大与最小之差 ΔWmax。求面积时转角换成弧度，力矩用 N·m，功用 J。'],
+  设计:['机构设计与组合','分解动作，安排时序，再选择机构','列出各执行件的运动形式、行程、速比与停歇要求，再核对原动件数量和各动作的相位。']
+ };
+const by=(field,value)=>bank.filter(q=>q[field]===value),activeCh=Object.keys(chapters).filter(c=>by('ch',c).length), auto=q=>!!q.opts?.length, multi=q=>auto(q)&&q.ans.length>1, kind=q=>q.type==='选择'?(multi(q)?'多选题':'单选题'):q.type+'题';
+const fresh=()=>({v:1,log:{},stars:{},draft:{},round:null,exam:null,history:[],goal:''});
+let st=fresh(),revision=null,writable=true,stale=false,page='home',scope='all',filter={},rt=null,mode='',tipTimer,from='home',imageList=[],pendingData;
+const done=q=>!!st.log[q.id],wrong=q=>st.log[q.id]?.score<q.points,star=q=>!!st.stars[q.id], tally=a=>a.filter(done).length;
+function load(){try{let data=localStorage.getItem(key);if(data)st=JSON.parse(data);revision=st.rev||null}catch{fail()}}
+function fail(){writable=false;$('warning').hidden=false}
+function conflict(){stale=true;$('warning').innerHTML='其他标签页已更新进度。本页暂停保存，请先保留草稿。 '+b('reload','加载最新进度','link');$('warning').hidden=false}
+function save(){
+ if(!writable||stale)return;
+ try{let last=JSON.parse(localStorage.getItem(key)||'null'); if((last?.rev||null)!==revision){conflict();return}
+ st.rev=Date.now()+'-'+Math.random();localStorage.setItem(key,JSON.stringify(st));revision=st.rev}catch{fail()}
+}
+load();window.addEventListener('storage',e=>{if(e.key===key||!e.key)conflict()});
+function toast(s){clearTimeout(tipTimer);$('toast').textContent=s;$('toast').className='show';tipTimer=setTimeout(()=>$('toast').className='',2400)}
+function modal(title,s,wide=false){
+ const m=$('pop');m.className=wide?'wide':'';m.innerHTML='<div class="head"><h2>'+esc(title)+'</h2>'+b('close',icon('x',23),'square','aria-label="关闭"')+'</div>'+s;
+ if(!m.open)m.showModal();m.scrollTop=0;
+}
+const closePop=()=>$('pop').close();
+function header(){
+ let tabs=[['home','练习首页','home'],['all','全部题库','books'],['exam','整卷模考','timer'],['wrong','错题本','wrong'],['star','收藏夹','star']];
+ let select=page==='report'?'exam':page==='list'?scope:page==='quiz'?(mode==='practice'?from:'exam'):page;
+ $('bar').innerHTML=b('home','<span class="logo">'+icon('gear',23)+'</span>考前复习','brand')+'<nav>'+tabs.map(([a,t,k])=>b(a,icon(k,18)+t+(a==='wrong'&&bank.some(wrong)?'<em>'+bank.filter(wrong).length+'</em>':''),a===select?'active':'')).join('')+'</nav>'+b('settings',icon('save',17)+(writable&&!stale?'本机进度':'进度备份'),'save');
+}
+function show(name,s,stay=false){
+ page=name;header();$('main').innerHTML=s;
+ $('foot').innerHTML='<span>机械原理 · 2026 产业学院期末复习</span>'+b('about','题库说明','link');
+ if(!stay)window.scrollTo(0,0);
+}
+function mix(arr){let a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function running(){return st.exam?'<div class="notice">'+icon('timer')+'<div><b>'+esc(st.exam.title)+' · 考试中</b><small id="clock">'+clockText(st.exam)+'</small></div>'+sp+b('resumeExam','继续考试','main compact')+'</div>':''}
+function home(){
+ const n=tally(bank),cur=st.round&&!st.round.finished,days=st.goal?Math.ceil((new Date(st.goal+'T00:00:00')-new Date().setHours(0,0,0,0))/86400000):-1;
+ const hero='<section class="hero"><div class="gridBG"></div><div class="art">'+machine()+'</div><div class="heroCopy"><div class="kicker">2026 产业学院<span></span>'+(days>=0?(days?'距考试 '+days+' 天':'今天考试'):'期末复习')+'</div><h1>机械原理</h1>'+row('<span>已练 <b>'+n+'</b> / '+bank.length+' 题</span>'+sp+'<b>'+Math.round(100*n/bank.length)+'%</b>')+track(n,bank.length)+row(b(cur?'resume':'start',icon('play',17,true)+(cur?'继续练习':'开始练习'),'white')+b('mock',icon('timer',18)+'模拟考试','glass'))+'</div></section>';
+
+ const sets=Object.entries(types).map(([t,k])=>{let a=by('type',t),[n,v]=plan[t];return b('group:'+t,'<span class="ticon '+k+'">'+icon(k,25)+'</span><span class="tilecopy"><strong>'+t+'题</strong><small>已练 '+tally(a)+' / '+a.length+' 题</small></span><span class="pts">'+(n*v)+' <span>分</span></span>','tile card')}).join('');
+ const gs=groups.map(g=>{let a=by('group',g),q=a[0];return b('topic:'+g,'<span class="tag '+types[q.type]+'">'+q.type+'</span><span>'+g+'</span>'+sp+track(tally(a),a.length)+'<small>'+tally(a)+' / '+a.length+'</small>','ch')}).join('');
+ const ps=['2026',...yrs].map(y=>{const a=by('paper',y);return b('set:'+y,icon(y==='2026'?'book':'paper',18)+'<strong>'+papers[y][0]+'</strong>'+(y==='2024'?'<span class="tag warm">产业学院</span>':y==='2026'?'<span class="tag">10 选 4</span>':'')+sp+'<small>'+tally(a)+' / '+a.length+' 题</small>','ch source')}).join('');
+ show('home',hero+running()+(cur?'<div class="resume">'+icon('book')+'上次练到 '+esc(st.round.title)+' · 第 '+(st.round.i+1)+' / '+st.round.ids.length+' 题'+sp+b('resume','继续练习','link')+'</div>':'')+
+ '<section class="block"><div class="head"><h2>题型专项</h2>'+b('about',icon('layers',17)+'2026 出题范围','link')+'</div><div class="tiles">'+sets+'</div></section>'+
+ '<div class="twocol"><section class="block"><div class="head"><h2>大题考点</h2>'+b('notes',icon('book',17)+'考点速查','link')+'</div><div class="card lines">'+gs+'</div></section>'+
+ '<section class="block"><div class="head"><h2>按来源练习</h2>'+b('ten',icon('shuffle',16)+'随机 10 题','link')+'</div><div class="card lines">'+ps+'</div></section></div>');
+}
+const scopeNames={all:'全部题库',star:'收藏夹',wrong:'错题本'};
+function dropdown(k,first,values){
+ return '<select aria-label="'+first+'" data-filter="'+k+'"><option value="">'+first+'</option>'+values.map(([v,t])=>'<option value="'+v+'" '+(filter[k]===v?'selected':'')+'>'+t+'</option>').join('')+'</select>'
+}
+function library(s='all',f={}){
+ scope=s;filter=f;
+ show('list','<div class="head"><h1>'+scopeNames[s]+'</h1>'+b('home','练习首页','link')+'</div>'+
+ '<div class="card lib"><div class="filters"><label>'+icon('search')+'<input aria-label="搜索题干或章节" placeholder="搜索题干或章节" type="search" id="query" value="'+esc(filter.text)+'"></label>'+
+ dropdown('paper','全部来源',['2026',...yrs].map(y=>[y,papers[y][0]]))+dropdown('type','全部题型',Object.keys(types).map(t=>[t,t+'题']))+dropdown('ch','全部章节',activeCh.map(c=>[c,chapters[c][0]]))+dropdown('status','练习状态',[['new','未做'],['yes','已掌握'],['no','待复习']])+'</div><div id="found"></div></div>');
+ results()
+}
+let found=[];
+const markStar=q=>b('starQ:'+q.id,icon('star',21,star(q)),'square '+(star(q)?'gold':''),'aria-label="'+(star(q)?'取消收藏':'收藏本题')+'" aria-pressed="'+star(q)+'"');
+function results(){
+ found=bank.filter(q=>(scope==='all'||(scope==='star'?star(q):wrong(q)))&&['paper','type','ch'].every(k=>!filter[k]||q[k]===filter[k])&&(!filter.status||(filter.status==='new'?!done(q):filter.status==='no'?wrong(q):done(q)&&!wrong(q)))&&[q.stem,...q.opts||[],chapters[q.ch][0],q.no,q.group].join(' ').toLowerCase().includes((filter.text||'').trim().toLowerCase()));
+ $('found').innerHTML='<div class="shelf">'+row('<span>共 <b>'+found.length+'</b> 题</span>'+b('clear','清除筛选','link')+sp+b('goList','按顺序练习','main compact',disabled(!found.length)))+'</div>'+
+ (found.length?found.map((q,i)=>'<div class="entry">'+b('pick:'+i,'<small>'+papers[q.paper][0]+'　'+q.no+'　'+kind(q)+'　'+q.points+' 分'+(done(q)?'<span class="'+(wrong(q)?'red':'teal')+'">　'+(wrong(q)?'待复习':'已掌握')+'</span>':'')+'</small><span>'+esc(q.stem)+'</span>','listing')+markStar(q)+'</div>').join(''):'<div class="empty">'+icon(scope==='star'?'star':'book',34)+'<p>'+(scope==='all'?'没有匹配的试题':scope==='star'?'这里还没有符合条件的收藏':'这里还没有符合条件的错题')+'</p>'+b('home','回到首页','soft')+'</div>');
+}
+function begin(a,title,i=0){
+ if(!a.length)return;
+ from=page==='list'?scope:'home';
+ st.round={ids:a.map(q=>q.id),i,title,work:{},from,filter:{...filter}};
+ resume()
+}
+function resume(){mode='practice';rt=st.round;rt.finished=false;from=rt.from;save();quiz()}
+function current(){return qs[rt.ids[rt.i]]}
+function ansFor(id){return rt.work[id]||{}}
+function editing(id){
+ return rt.work[id]??=(mode==='practice'?{text:st.draft[id]?.text||'',paper:!!st.draft[id]?.paper}:{})
+}
+const answered=a=>!!(a.pick||a.text?.trim()||a.paper||a.score!=null);
+const sitting=()=>mode==='exam',review=()=>mode==='review';
+const graded=a=>a.score!=null;
+const total=r=>r.ids.reduce((s,id)=>s+(r.work[id]?.score||0),0),
+ count=r=>r.ids.filter(id=>answered(r.work[id]||{})).length,
+ pending=r=>r.ids.filter(id=>!graded(r.work[id]||{})).length;
+function record(q,a){
+ st.log[q.id]={score:a.score,time:Date.now()};
+ if(mode==='practice') delete st.draft[q.id]
+}
+function gradeAuto(q,a){
+ if(a.pick===q.ans)return q.points;
+ if(mode==='practice'&&q.paper==='2021'&&multi(q)&&a.pick?.length>=q.ans.length/2&&[...a.pick].every(c=>q.ans.includes(c)))return 1;
+ return 0
+}
+function saveDraft(a){
+ if(mode==='practice')st.draft[current().id]={text:a.text||'',paper:a.paper||false};
+ save()
+}
+function figures(list,label){
+ return (list||[]).map(src=>{let index=imageList.push(src)-1;return b('zoom:'+index,'<img src="'+src+'" alt="'+label+'"><span>'+icon('zoom',16)+'</span>','figure','aria-label="放大'+label+'"')}).join('')
+}
+function solution(q,a){
+ if(q.answerHtml)return '<div class="answer short"><div class="head"><h3>简答题参考答案</h3><small>2026 产业学院 · '+q.no+'</small></div>'+q.answerHtml+'</div>';
+ let ans=q.ans;
+ return '<div class="answer"><div class="head"><h3>参考答案</h3><small>'+chapters[q.ch][0]+'</small></div><strong>'+plain(ans).replaceAll('｜','　/　')+'</strong>'+
+ (q.note?'<div class="caution"><b>核对提示</b>　'+plain(q.note)+'</div>':'')+
+ '<h3>解题思路</h3><div class="why">'+plain(q.why)+'</div>'+
+ (q.sol?.length?'<details><summary>查看原卷参考解答（原分值供参考）'+(q.sol.length>1?'（'+q.sol.length+' 张）':'')+'</summary>'+figures(q.sol,'参考解答')+'</details>':'')+
+ '</div>'
+}
+function grades(q,a){
+ const max=q.points;
+ return '<div class="grades"><h3>对照答案自评 <small>满分 '+max+' 分</small></h3><div class="row wrapline">'+Array.from({length:max+1},(_,i)=>b('grade:'+i,i===0?'0 分':i===max?'满分 '+i:i+' 分',a.score===i?'main compact':'border compact')).join('')+'</div><small>未得满分会加入错题本，重新答对后移出。</small></div>'
+}
+function sheet(){
+ let group='',s='';
+ rt.ids.forEach((id,i)=>{
+  let q=qs[id],a=ansFor(id),txt=kind(q);
+  if(mode!=='practice'&&q.type!==group){group=q.type;s+='<div class="sheetLabel">'+group+'题</div>'}
+  let cls=(graded(a)?a.score===q.points?'good':'miss':answered(a)?'written':'')+(i===rt.i?' here':'')+(a.flag?' flagged':'');
+  s+=b('jump:'+i,i+1,cls,'aria-label="第 '+(i+1)+' 题，'+txt+'"')
+ });
+ return '<div class="sheet">'+s+'</div>'
+}
+function side(){
+ return '<div class="head"><h3>答题卡</h3><small id="cnt">'+(sitting()?'已答 '+count(rt):'已评 '+(rt.ids.length-pending(rt)))+' / '+rt.ids.length+'</small></div>'+track(sitting()?count(rt):rt.ids.length-pending(rt),rt.ids.length)+
+ '<div class="legend">'+(sitting()?'<i class="written"></i>已答<i class="flagged"></i>标记':'<i class="good"></i>正确<i class="miss"></i>待复习<i class="written"></i>待评')+'</div>'+sheet()+
+ b(sitting()?'hand':review()?'report':'finish',sitting()?'提交试卷':review()?'查看成绩':'本轮结果','soft full')
+}
+function refreshSheet(){
+ if(!$('side'))return;
+ $('side').innerHTML=side();
+ let el=$('side').querySelector('.here'),box=el?.parentElement;
+ if(box)box.scrollTop=el.offsetTop-box.clientHeight/2;
+}
+function quiz(stay=false){
+ if(sitting()&&expired())return submit(true);
+ const q=current(),a=editing(q.id),ready=review()||(!sitting()&&(a.open||graded(a))),i=rt.i,n=rt.ids.length;
+ imageList=[];
+ let main='<div class="qtop"><span class="tag">'+kind(q)+'</span><small>'+(sitting()?'第 '+(i+1)+' 题':papers[q.paper][0]+' · '+q.no)+' · '+q.points+' 分</small>'+sp+(sitting()?b('flag',icon('flag',19,a.flag)+(a.flag?'已标记':'标记'),a.flag?'gold':'link'):markStar(q))+'</div>'+
+ '<h2 class="stem">'+plain(q.stem)+'</h2>'+figures(q.fig,'原卷题图');
+ if(auto(q)){
+  main+='<div class="choices">'+q.opts.map((t,j)=>{
+   const c=letters[j],pick=a.pick?.includes(c),right=ready&&q.ans.includes(c);
+   return b('option:'+c,'<b>'+c+'</b><span>'+plain(t)+'</span>'+sp+(right?icon('ok',20):ready&&pick?icon('x',20):''),'option '+(right?'good':pick?ready?'miss':'picked':''),disabled(ready)+' aria-pressed="'+!!pick+'"')
+  }).join('')+'</div>';
+  if(!ready&&!sitting()&&multi(q))main+=b('check','提交多选','main',disabled(!a.pick));
+  if(ready)main+='<div class="resultLine '+(q.points===a.score?'teal':'red')+'">'+(a.pick?'你的答案　'+a.pick:'未作答')+'　'+a.score+' / '+q.points+' 分</div>'
+ }else{
+  if(!ready){
+   main+='<label class="write"><span>我的作答</span><textarea id="draft" maxlength="8000" rows="'+(5)+'" placeholder="'+('写下要点、公式或计算过程，也可以在纸上完成')+'">'+esc(a.text)+'</textarea></label>'+
+   row('<label class="paperCheck"><input type="checkbox" id="paperDone" '+(a.paper?'checked':'')+'>已在纸上作答</label>'+sp+(!sitting()?b('reveal','查看答案并自评','main'):''));
+  }else{
+   main+='<div class="mine"><b>我的作答</b><div>'+plain(a.text|| (a.paper?'已在纸上作答':'未填写，可对照纸面自评'))+'</div></div>';
+  }
+ }
+ if(ready)main+=solution(q,a)+(!auto(q)?grades(q,a):'');
+ const next=i+1<n?'jump:'+(i+1):sitting()?'hand':review()?'report':'finish';
+ const footer='<div class="controls">'+b('jump:'+(i-1),'上一题','border',disabled(!i))+b('sheet',icon('grid',16)+'答题卡','link mobile')+sp+(review()&&pending(rt)?b('pending','下一道待评','soft'):'')+b(next,i+1<n?'下一题':sitting()?'交卷':review()?'成绩单':'本轮结果','main')+'</div>';
+ show('quiz','<div class="topline">'+b('leave',sitting()?'暂离考试':review()?'成绩单':from==='home'?'练习首页':'返回列表','link')+'<b>'+esc(rt.title)+'</b>'+sp+(sitting()?'<span class="time" id="clock">'+clockText(rt)+'</span>':'')+'<span>'+(i+1)+' / '+n+'</span></div><div class="layout"><article class="card question">'+main+footer+'</article><aside class="card" id="side"></aside></div>',stay);
+ refreshSheet()
+}
+function finish(){
+ rt.finished=true;save();
+ let correct=rt.ids.filter(id=>ansFor(id).score===qs[id].points).length,
+ bad=rt.ids.filter(id=>graded(ansFor(id))&&ansFor(id).score<qs[id].points);
+ show('finish','<section class="card summary"><span class="ticon c">'+icon('book',26)+'</span><h1>本轮结果</h1><p>'+esc(rt.title)+' · 共 '+rt.ids.length+' 题</p><div class="numbers"><div><strong>'+correct+'</strong>已掌握</div><div><strong>'+bad.length+'</strong>待复习</div><div><strong>'+pending(rt)+'</strong>未完成</div></div><div class="row wrapline">'+b('home','练习首页','border')+(bad.length?b('redo','重练错题','soft'):'')+(pending(rt)?b('pending','继续未完成','main'):b('again','再练一遍','main'))+'</div></section>')
+}
+
+function outline(){
+ return '<div class="breakdown">'+Object.keys(plan).map(t=>'<div class="distrow"><span class="ticon '+types[t]+'">'+icon(types[t],22)+'</span><div><strong>'+t+'题</strong><small>'+plan[t][0]+' 题 × '+plan[t][1]+' 分</small></div>'+sp+'<b>'+plan[t][0]*plan[t][1]+' 分</b></div>').join('')+'</div>'
+}
+function exam(){
+ const history=st.history.map((r,i)=>b('history:'+i,'<span><strong>'+esc(r.title)+'</strong><small>'+new Date(r.end).toLocaleString('zh-CN')+'　'+(r.timeout?'到时交卷':'主动交卷')+'</small></span>'+sp+'<b class="teal">'+total(r)+' 分</b><small>'+(pending(r)?pending(r)+' 题待评':'已评完')+'</small>','history')).join('');
+ show('exam','<div class="head"><h1>整卷模考</h1>'+b('about','出题范围','link')+'</div>'+running()+
+ '<div class="card mock"><div class="head"><h2>2026 产业学院模拟卷</h2><span class="tag">21 题 · 100 分</span></div>'+outline()+
+ '<p>从筛选后的历年题和 10 道范围简答中组卷。计算与作图各考点抽 1 题，齿轮题包含重合度。优先抽取上次未考的题。</p>'+row(b(st.exam?'resumeExam':'mock',st.exam?'继续考试':'设置并开考','main')+b('group:简答','复习 10 道简答','soft'))+'</div>'+
+ '<div class="block head"><h2>模考记录</h2></div><div class="card lines">'+(history||'<p class="muted">交卷后可在这里继续自评、查阅解析和历史成绩。</p>')+'</div>');
+}
+function setup(){
+ if(st.exam)return modal('尚有一场考试在进行','<p>'+esc(st.exam.title)+' · '+clockText(st.exam)+'</p><p>交卷后即可开启下一场考试。</p>'+b('resumeExam','继续考试','main full'));
+ modal('2026 产业学院模拟卷','<p>选择 10 题、简答 4 题、计算 4 题、作图 3 题。共 100 分。</p><label class="radio"><input type="radio" name="limit" checked value="120"><span>限时 120 分钟<small>参考历年卷时长，离开继续计时，到时自动交卷。</small></span></label><label class="radio"><input type="radio" name="limit" value="0">不限时</label><label class="paperCheck"><input type="checkbox" id="incMulti">包含历年多选题（2 题，全部选对得分）</label><p class="muted">默认抽取单选题。选择自动计分，其余题可在纸上作答，交卷后对照参考答案自评。</p>'+b('startExam','开始考试','main full'))
+}
+function draw(multiOn=false,prior=[]){
+ function pick(pool,n){
+  let first=pool.filter(q=>!prior.includes(q.id)),rest=pool.filter(q=>prior.includes(q.id));
+  return mix([...mix(first),...mix(rest)].slice(0,n))
+ }
+ let items=by('type','选择'),single=items.filter(q=>!multi(q)),mc=items.filter(multi);
+ let select=multiOn?mix(pick(single,8).concat(mc)):pick(single,10);
+ return [...select,...pick(by('type','简答'),4),...groups.map(g=>pick(by('group',g).filter(q=>g!=='齿轮参数与重合度'||q.contact),1)[0])].map(q=>q.id)
+}
+function startExam(){
+ const minutes=Number(document.querySelector('input[name=limit]:checked').value),t=Date.now();
+ const ids=draw($('incMulti').checked,st.history[0]?.ids||[]);
+ st.exam={title:'范围模考 '+(st.history.length+1),y:'2026',ids,i:0,start:t,until:minutes?t+minutes*60000:null,work:{}};
+ closePop();save();resumeExam()
+}
+function resumeExam(){mode='exam';rt=st.exam;quiz()}
+function duration(ms){let seconds=Math.max(0,Math.ceil(ms/1000));return [Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(n=>String(n).padStart(2,'0')).join(':')}
+const expired=()=>st.exam?.until&&Date.now()>=st.exam.until,clockText=r=>r.until?'剩余 '+duration(r.until-Date.now()):'用时 '+duration(Date.now()-r.start);
+function tick(){
+ if(!st.exam||stale)return;
+ if(expired())return submit(true);
+ if($('clock'))$('clock').textContent=clockText(st.exam)
+}
+function submit(timeout=false){
+ if(!st.exam)return;
+ let r=st.exam;
+ closePop();r.timeout=timeout;r.end=timeout?r.until:Date.now();
+ for(const id of r.ids){
+   const q=qs[id],a=r.work[id]??={};
+   if(auto(q)){a.score=gradeAuto(q,a);record(q,a)}
+ }
+ st.history.unshift(r);st.exam=null;
+ save();rt=r;report();
+ if(timeout)toast('考试时间已到，已自动交卷')
+}
+function report(){
+ mode='review';
+ let n=pending(rt),v=total(rt),left=rt.ids.reduce((s,id)=>s+(graded(ansFor(id))?0:qs[id].points),0);
+ const line=rt.ids.map((id,i)=>{let q=qs[id],a=ansFor(id);
+ return b('jump:'+i,'<span class="idx">'+(i+1)+'</span><span class="entrytitle"><small>'+papers[q.paper][0]+' · '+q.no+' · '+kind(q)+(a.flag?' · 已标记':'')+'</small>'+esc(q.stem)+'</span>'+sp+'<strong class="'+(graded(a)?a.score===q.points?'teal':'red':'')+'">'+(graded(a)?a.score+' / '+q.points:'待自评')+'</strong>','entry review')}).join('');
+ show('report','<div class="head"><h1>'+esc(rt.title)+' · 成绩单</h1>'+b('exam','模考记录','link')+'</div><div class="card summary"><small>'+(rt.timeout?'到时交卷':'已交卷')+' · 用时 '+duration(rt.end-rt.start)+'</small><h1>'+(n?'已评得分 ':'总分 ')+v+' / '+(100-left)+'</h1><p>'+(n?'还有 '+n+' 道主观题，共 '+left+' 分待评。可对照纸面作答给分，未作答的题请评 0 分。':'全部评分完成，未得满分的题可在错题本复练。')+'</p>'+row((n?b('pending','继续自评','main'):'')+b('jump:0','逐题回顾','soft'))+'</div><div class="block head"><h2>答卷明细</h2></div><div class="card lines">'+line+'</div>')
+}
+function settings(){
+ modal('本机进度','<p>已练 '+tally(bank)+' / '+bank.length+' 题，收藏 '+bank.filter(star).length+' 题，模考 '+st.history.length+' 次。</p><p>记录保存在当前浏览器。网址、离线文件和其他设备各自保存，可以导出后在另一端导入。</p><label class="line">考试日期（可选）<input id="goal" type="date" value="'+esc(st.goal)+'"></label><p class="muted">设置后，首页显示距离考试的天数。</p>'+row(b('export','导出备份','main')+b('import','导入备份','border')))
+}
+function validate(s){
+ let check=x=>x&&typeof x==='object'&&!Array.isArray(x);
+ if(!check(s)||s.v!==1||!Array.isArray(s.history)||![s.log,s.stars,s.draft].every(check)||typeof s.goal!=='string')throw Error();
+ function work(obj){
+  if(!check(obj))throw Error();
+  for(let [id,a] of Object.entries(obj)){
+   if(!Object.hasOwn(qs,id)||!check(a)||a.score!=null&&(!Number.isInteger(a.score)||a.score<0||a.score>qs[id].points)||a.pick!=null&&!/^[A-G]*$/.test(a.pick)||a.text!=null&&typeof a.text!=='string')throw Error()
+  }
+ }
+ work(s.log);work(s.draft);
+ for(let r of [s.exam,s.round,...s.history].filter(Boolean)){
+  if(!Array.isArray(r.ids)||!r.ids.length||r.ids.some(id=>!Object.hasOwn(qs,id))||!Number.isInteger(r.i)||!r.ids[r.i]||typeof r.title!=='string')throw Error();
+  work(r.work)
+ }
+ if(s.round&&!['home','all','wrong','star'].includes(s.round.from))throw Error();
+ if(s.exam&&!Object.hasOwn(papers,s.exam.y))throw Error();
+ return s
+}
+$('upload').onchange=async e=>{
+ try{let file=e.target.files[0];if(!file)return;pendingData=validate(JSON.parse(await file.text()));modal('导入复习进度','<p>备份有 '+Object.keys(pendingData.log).length+' 道已练题。导入会替换当前进度，建议先导出本机备份。</p>'+row(b('importOK','确认替换','main')+b('close','取消','border')))}
+ catch{toast('无法识别文件，请选择本站导出的 JSON 备份。')}
+ finally{e.target.value=''}
+};
+function notes(ch){
+ modal(ch?chapters[ch][0]:'考点速查',(ch?[ch]:activeCh).map(c=>'<div class="note"><h3>'+chapters[c][0]+'</h3><strong>'+chapters[c][1]+'</strong><p>'+chapters[c][2]+'</p>'+row(b('ch:'+c,'本章练习 · '+by('ch',c).length+' 题','soft compact')+b('filterCh:'+c,'筛选题型','link'))+'</div>').join(''),true)
+}
+function about(){
+ modal('2026 产业学院出题范围',outline()+
+ '<p>按《机械原理考试范围》组卷，每套 21 题，满分 100 分。练习按今年各题型分值计分，原答案截图中的旧分值只供对照。</p>'+
+ '<div class="note"><h3>选择题 · 10 题</h3><p>基本概念和基本知识。保留 23 道单选和 2 道多选。范围未指定单选或多选，模考默认抽单选，可勾选加入多选。</p></div>'+
+ '<div class="note"><h3>简答题 · 10 选 4</h3><div class="shortList">'+by('type','简答').map((q,i)=>b('short:'+i,(i+1)+'. '+esc(q.stem),'listing')).join('')+'</div></div>'+
+ '<div class="note"><h3>计算和作图 · 每个考点 1 题</h3>'+groups.map(g=>b('topic:'+g,by('group',g)[0].type+'　'+g+'（'+by('group',g).length+' 题）','listing')).join('')+'</div>'+
+ '<div class="note"><h3>资料说明</h3><p>从 6 套历年卷选取 60 道题，部分小问按范围节选或重新归类，另收录范围文件列出的 10 道简答。简答答案取自《2026 产业学院机械原理 · 简答题参考答案》，保留了重点、举例和表格。</p><p>历年卷之间的重复题已合并。2024 产业学院试卷与随卷答案的年份及卷别不一致，已在相应题目中注明图形差异或重新计算的地方。</p><p>答题记录保存在本机，练习和模考共用错题本，按最近评分更新。</p></div>',true)
+}
+function handle(cmd){
+ if(expired()&&!stale){submit(true);return}
+ let [act,arg]=cmd.split(':'),v=Number(arg),a,q;
+ let pop=$('pop');
+ if(pop.open&&!['enlarge','zoom','importOK','export','import','startExam'].includes(act))closePop();
+ if(page==='quiz'){q=current();a=editing(q.id)}
+ if(page==='quiz'&&sitting()&&['home','all','exam','star','wrong','leave'].includes(act))return modal('暂时离开考试？','<p>答卷保留在本机。'+(rt.until?'倒计时会继续，到时自动交卷。':'可随时回来继续。')+'</p>'+row(b('away','暂时离开','border')+b('close','继续答题','main')));
+ switch(act){
+ case 'short':begin(by('type','简答'),'范围简答',v);break;
+ case 'home':home();break;
+ case 'reload':location.reload();break;
+ case 'all':case 'wrong':case 'star':library(act);break;
+ case 'filterCh':library('all',{ch:arg});break;
+ case 'clear':library(scope);break;
+ case 'topic':begin(by('group',arg),arg);break;
+ case 'group':begin(by('type',arg),arg+'题专项');break;
+ case 'ch':begin(by('ch',arg),chapters[arg][0]);break;
+ case 'notes':notes();break;
+ case 'set':begin(by('paper',arg),papers[arg][0]+' · 精选');break;
+ case 'start':{let left=bank.filter(q=>!done(q));begin(left.length?left:bank,left.length?'未做题目':'范围练习');break}
+ case 'ten':begin(mix(bank).slice(0,10),'随机 10 题');break;
+ case 'resume':resume();break;
+ case 'pick':case 'goList':begin(found,scopeNames[scope],v||0);break;
+ case 'starQ':if(st.stars[arg])delete st.stars[arg];else st.stars[arg]=true;save();if(page==='list')results();else quiz(true);break;
+ case 'jump':if(rt.ids[v]){rt.i=v;if(mode==='practice')rt.finished=false;save();quiz()}break;
+ case 'option':if(review()||graded(a))return;
+   if(multi(q))a.pick=a.pick?.includes(arg)?a.pick.replace(arg,''):[...(a.pick||''),arg].sort().join('');
+   else a.pick=sitting()&&a.pick===arg?'':arg;
+   if(mode==='practice'&&!multi(q)){a.score=gradeAuto(q,a);record(q,a)}
+   save();quiz(true);break;
+ case 'check':if(!sitting()&&a.pick){a.score=gradeAuto(q,a);record(q,a);save();quiz(true)}break;
+ case 'reveal':a.open=true;save();quiz(true);document.querySelector('.answer')?.scrollIntoView({block:'start'});break;
+ case 'grade':if(sitting()||auto(q))return;
+   a.score=v;record(q,a);save();quiz(true);toast(v===q.points?'已掌握':'已记入错题本');break;
+ case 'sheet':modal('答题导航',side());break;
+ case 'flag':a.flag=!a.flag;save();quiz(true);break;
+ case 'leave':if(review())report();else if(from==='home')home();else library(from,rt.filter);break;
+ case 'finish':finish();break;
+ case 'again':begin(rt.ids.map(id=>qs[id]),rt.title);break;
+ case 'redo':begin(rt.ids.filter(id=>graded(ansFor(id))&&ansFor(id).score<qs[id].points).map(id=>qs[id]),'错题重练');break;
+ case 'pending':{
+  let j=rt.ids.findIndex((id,i)=>i>rt.i&&page==='quiz'&&!graded(ansFor(id)));
+  if(j===-1)j=rt.ids.findIndex(id=>!graded(ansFor(id)));
+  if(j!==-1)handle('jump:'+j);break}
+ case 'exam':exam();break;
+ case 'mock':setup();break;
+ case 'startExam':startExam(arg);break;
+ case 'away':mode='';home();break;
+ case 'resumeExam':resumeExam();break;
+ case 'hand':modal('确认交卷？','<p>已答 '+count(rt)+' 题，未答 '+(rt.ids.length-count(rt))+' 题，标记 '+Object.values(rt.work).filter(a=>a.flag).length+' 题。</p><p>交卷后无法修改作答。未选的客观题记 0 分，所有主观题均可对照纸面自评。</p>'+row(b('submit','确认交卷','main')+b('close','返回检查','border')));break;
+ case 'submit':submit();break;
+ case 'history':rt=st.history[v];report();break;
+ case 'report':report();break;
+ case 'zoom':modal('查看大图','<div class="zoom" id="zoom"><img alt="放大图" src="'+imageList[v]+'"></div>'+b('enlarge','切换原图大小','soft full'),true);break;
+ case 'enlarge':$('zoom').classList.toggle('actual');break;
+ case 'settings':settings();break;
+ case 'about':about();break;
+ case 'export':{
+  let href=URL.createObjectURL(new Blob([JSON.stringify(st)],{type:'application/json'})),link=document.createElement('a');
+  link.href=href;link.download='机械原理-复习进度-'+new Date().toISOString().slice(0,10)+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(href),1500);break}
+ case 'import':$('upload').click();break;
+ case 'importOK':if(pendingData){st=pendingData;pendingData=null;save();closePop();home();tick()}break;
+ }
+}
+document.addEventListener('click',e=>{let el=e.target.closest('[data-do]');if(el)handle(el.dataset.do);else if(e.target===$('pop')){let r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closePop()}});
+document.addEventListener('input',e=>{
+ if(e.target.id==='query'){filter.text=e.target.value;results()}
+ if(e.target.id==='draft'){if(expired())return submit(true);let a=editing(current().id);a.text=e.target.value;saveDraft(a);refreshSheet()}
+});
+document.addEventListener('change',e=>{
+ let f=e.target.dataset.filter;
+ if(f){filter[f]=e.target.value;results()}
+ if(e.target.id==='goal'){st.goal=e.target.value;save();if(page==='home')home()}
+ if(e.target.id==='paperDone'){if(expired())return submit(true);let a=editing(current().id);a.paper=e.target.checked;saveDraft(a);refreshSheet()}
+});
+home();if(location.hash==='#shorts')handle('group:简答');else if(location.hash==='#exam')exam();else if(yrs.includes(location.hash.slice(1)))library('all',{paper:location.hash.slice(1)});tick();setInterval(tick,1000);document.addEventListener('visibilitychange',tick);
+
+
+</script>
+</body>
+</html>
