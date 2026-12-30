@@ -2875,6 +2875,24 @@ dialog{border:none;box-shadow:0 25px 90px #042a3033;padding:25px 28px;border-rad
 .rv-filters select{width:100%}
 @media(max-width:820px){.rv-tabs{gap:8px}.rv-tabs button{flex-direction:column;align-items:start;padding:12px}.rv-tabs b{font-size:1.3rem}.rv-actions .sp{display:none}.rv-actions{justify-content:space-between}.rv-hint{font-size:.92rem}.rv-extra small{width:100%}}
 @media(max-width:560px){.rv-tabs{grid-template-columns:1fr 1fr}.rv-tabs button{flex-direction:row;align-items:center;padding:12px}.rv-item .rv-stem{font-size:1rem}.rv-itemtop>div{gap:6px}.rv-title{gap:7px}.rv-title h1{font-size:1.32rem}.rv-title .main{padding-inline:10px}.rv-editor{padding:10px}.rv-box{padding:12px}.rv-itemtop,.rv-actions small{font-size:.87rem}.rv-filters label input{font-size:1rem}.rv-extra{gap:6px 11px}.rv-home{gap:6px 9px}.rv-home .sp{display:none}.rv-home .link{font-size:.89rem}.rv-logs>div{gap:6px}}
+
+#gh-sync{margin:16px 0 20px;padding:16px;border:1px solid #d7e6e2;background:#f3f9f7;border-radius:14px;overflow-wrap:anywhere}
+#gh-sync .gh-title{font-size:16px;font-weight:700;color:var(--green)}
+#gh-sync p,#gh-sync small,#gh-sync summary{font-size:14px;line-height:1.6}
+#gh-sync p{margin:7px 0 10px}
+#gh-sync [data-sync=status]{color:var(--green);font-weight:600}
+#gh-sync [data-tone=error],#bar [data-tone=error]{color:var(--red)}
+#gh-sync [data-tone=wait],#bar [data-tone=wait]{color:var(--gold)}
+#gh-sync summary{cursor:pointer;color:#355d59}
+#gh-sync details{margin-top:10px}
+.gh-code{display:block;text-align:center;font:700 21px/1.7 monospace;letter-spacing:3px;color:var(--green);background:white;margin-bottom:10px;border-radius:8px;user-select:all}
+.gh-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.gh-controls a{display:inline-flex;align-items:center;text-decoration:none;border-radius:10px;font-size:15px;min-height:42px;padding:10px 14px}
+#gh-sync .link{font-size:14px;padding:6px 0}
+#gh-sync textarea{width:100%;min-height:65px;font-size:15px;margin:6px 0}
+#gh-date:not(:empty){display:block;margin-top:7px;color:var(--gray)}
+#gh-sync .gh-names{overflow-y:auto;max-height:112px}
+@media(max-width:440px){#gh-sync{padding:12px}#gh-sync button{min-height:40px}}
 </style>
 </head>
 <body>
@@ -6012,7 +6030,7 @@ function remember(id,r,ok){
    const s=c(), t=s.test;if(!t||stale)return;
    closePop();t.end=Math.min(t.until,Date.now());t.timeout=timeout;
    t.points=t.ids.reduce((sum,id)=>sum+check(id,t.work[id]).points,0);t.pass=t.points>=15;
-   s.history.unshift(t);s.history.length=Math.min(10,s.history.length);delete s.test;save();testView(0);
+   s.history.unshift(t);delete s.test;save();testView(0);
  }
  function tick(){
    const test=st.chapter2?.test;if(!test||stale)return;
@@ -7009,7 +7027,7 @@ function explain(id,r){
   const s=state(),t=s.test;if(!t||stale)return;
   closePop();t.end=Math.min(t.until,Date.now());t.timeout=timeout;
   t.points=t.ids.reduce((sum,id)=>sum+result(id,t.work[id]).points,0);t.pass=t.points>=15;
-  s.history.unshift(t);s.history.length=Math.min(10,s.history.length);delete s.test;
+  s.history.unshift(t);delete s.test;
   save();exam(0);
  }
  function tick(){
@@ -7912,7 +7930,7 @@ function makePracticeChapter({number,label,title,pages,symbol,units,answer,pools
   const s=state(),t=s.test;if(!t||stale)return;
   closePop();t.end=Math.min(t.until,Date.now());t.timeout=timeout;
   t.points=t.ids.reduce((sum,id)=>sum+score(id,t.work[id]).points,0);t.pass=t.points>=18;
-  s.history.unshift(t);s.history.length=Math.min(10,s.history.length);delete s.test;save();exam(0)
+  s.history.unshift(t);delete s.test;save();exam(0)
  }
  function tick(){
   const t=st[key]?.test;if(!t||stale)return;
@@ -16174,6 +16192,691 @@ document.addEventListener('change',e=>{
  }
 });
 
+const ghConnect=(()=>{
+ const origin='https://jiyuan-review-nchu-26x.glovedtoast33.chatgpt.site',pages='https://stormcctv.github.io';
+ const enc=new TextEncoder(),dec=new TextDecoder('utf-8',{fatal:true});
+ const bytes=s=>Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),x=>x.charCodeAt(0));
+ const base64=a=>{let s='';for(let i=0;i<a.length;i+=16384)s+=String.fromCharCode(...a.subarray(i,i+16384));return btoa(s)};
+ const web64=a=>base64(new Uint8Array(a)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+ const delay=t=>new Promise(ok=>setTimeout(ok,t));
+ async function grant(where,body,signal){
+  let r;
+  try{r=await fetch('/api/github/'+where,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store',redirect:'error',signal})}
+  catch{throw Error('授权连接中断，请检查网络并重新登录原站。')}
+  if(!r.ok)throw Error('原站登录已失效或 GitHub 暂时不可用，请刷新后重试。');
+  return r.json()
+ }
+ async function login(display,signal){
+  const d=await grant('device',{},signal);
+  if(!/^[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(d.user_code)||!d.device_code)throw Error('未能获取 GitHub 设备码，请稍后重试。');
+  const until=Date.now()+Math.min(900,d.expires_in||900)*1000;
+  let seconds=Math.max(5,d.interval||5);
+  if(!signal.aborted)display(d.user_code);
+  while(!signal.aborted&&Date.now()<until){
+   await delay(seconds*1000);
+   if(signal.aborted||Date.now()>=until)break;
+   const v=await grant('token',{device_code:d.device_code},signal);
+   if(v.access_token)return v;
+   if(v.error==='slow_down')seconds=Math.max(seconds+5,v.interval||0);
+   else if(v.error==='access_denied')throw Error('你已取消 GitHub 授权，本机记录不变。');
+   else if(v.error!=='authorization_pending')break
+  }
+  throw Error('设备码已失效，请重新登录。')
+ }
+ function approve(code){
+  return '<p>仅在 GitHub 官方页面输入以下设备码，并确认应用为 <b>Jiyuan Study Sync</b>。授权后回到此页。</p><strong class="gh-code">'+code+'</strong><div class="gh-controls"><a class="main" data-sync="approve" target="_blank" rel="noopener noreferrer" href="https://github.com/login/device">前往 GitHub 授权 ↗</a></div>'
+ }
+ // An ephemeral public key travels in a fragment. Only this tab can open the returned envelope.
+ const rsa={name:'RSA-OAEP',hash:'SHA-256'};
+ async function pin(raw){
+  const h=await crypto.subtle.digest('SHA-256',raw);
+  return String(new DataView(h).getUint32(0)%1000000).padStart(6,'0')
+ }
+ async function create(){
+  const k=await crypto.subtle.generateKey({...rsa,modulusLength:2048,publicExponent:new Uint8Array([1,0,1])},false,['encrypt','decrypt']);
+  const data=await crypto.subtle.exportKey('spki',k.publicKey);
+  const until=Date.now()+1200000;
+  return {url:origin+'/connect#'+web64(data),pin:await pin(data),async open(box){
+   if(Date.now()>until||!/^JR1\.[A-Za-z0-9_-]{342}\.[A-Za-z0-9_-]{42,4096}$/.test(box))throw Error();
+   const [,raw,cipher]=box.split('.'),body=bytes(cipher);
+   const material=await crypto.subtle.decrypt(rsa,k.privateKey,bytes(raw));
+   const aes=await crypto.subtle.importKey('raw',material,'AES-GCM',false,['decrypt']);
+   return JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:body.slice(0,12)},aes,body.slice(12))))
+  }}
+ }
+ async function send(publicBytes,auth){
+  const pub=await crypto.subtle.importKey('spki',publicBytes,rsa,false,['encrypt']);
+  const material=crypto.getRandomValues(new Uint8Array(32)),iv=crypto.getRandomValues(new Uint8Array(12));
+  const aes=await crypto.subtle.importKey('raw',material,'AES-GCM',false,['encrypt']);
+  const ciphertext=await crypto.subtle.encrypt({name:'AES-GCM',iv},aes,enc.encode(JSON.stringify(auth)));
+  const box='JR1.'+web64(await crypto.subtle.encrypt(rsa,pub,material))+'.'+web64(new Uint8Array([...iv,...new Uint8Array(ciphertext)]));
+  // file: has no addressable origin. The recipient has to possess the private key.
+  try{window.opener?.postMessage({type:'jiyuan-paired',box},'*')}catch{}
+  return box
+ }
+ return {origin,pages,approve,create,send,bytes,base64,pin,login,grant}
+})();
+
+// v1 snapshots only. Keep this function independent of storage, network, the UI and wall time.
+// Swap local and remote to choose the other side of unresolved fields. An unchanged
+// ancestor never overrides a deliberate edit by the other device.
+function mergeProgress(base,local,remote){
+ const conflicts=new Set(),copy=x=>JSON.parse(JSON.stringify(x));
+ const keys=(...maps)=>[...new Set(maps.flatMap(x=>Object.keys(x||{})))].sort();
+ const read=(m,k)=>m&&Object.hasOwn(m,k)?m[k]:undefined;
+ const omit=(m,...skip)=>Object.fromEntries(Object.entries(m||{}).filter(([k])=>!skip.includes(k)));
+ const pick=(m,...ks)=>Object.fromEntries(ks.filter(k=>read(m,k)!==undefined).map(k=>[k,m[k]]));
+ const map=(b,l,r,fn)=>Object.fromEntries(keys(l,r).map(k=>[k,fn(read(b,k),read(l,k),read(r,k),k)]).filter(([,v])=>v!==undefined));
+ function equal(a,b){
+  if(a===b)return true;
+  if(!a||!b||typeof a!=='object'||typeof b!=='object'||Array.isArray(a)!==Array.isArray(b))return false;
+  const ks=Object.keys(a);
+  return ks.length===Object.keys(b).length&&ks.every(k=>Object.hasOwn(b,k)&&equal(a[k],b[k]))
+ }
+ // Empty control values are created just by opening lessons and viewing questions.
+ const blank=x=>x==null||x===false||x===''||typeof x==='object'&&Object.values(x).every(blank);
+ const decide=(b,l,r,both)=>equal(l,r)||equal(r,b)?l:equal(l,b)?r:both();
+ const clash=(msg,l)=>{conflicts.add(msg);return l};
+ function field(b,l,r,msg){
+  return decide(b,l,r,()=>{
+   if(blank(b)){if(blank(l)&&blank(r))return newer(l,r);if(blank(l))return r;if(blank(r))return l}
+   return clash(msg,l)
+  })
+ }
+ function normalize(raw){
+  const s=copy(raw||{});
+  s.history??=[];s.log??={};s.goal??='';
+  // Migrate legacy or log-only marks before combining histories, as in reviseInit().
+  const old=s.relearn==null;s.relearn??={};
+  for(const [id,a] of Object.entries(s.log)){
+   if(s.relearn[id]?.tries?.length)continue;
+   const exam=s.history.find(t=>t.work[id]?.score!=null);
+   if(a.score==null||exam&&(!old||exam.work[id].score===a.score))continue;
+   const t=Number.isSafeInteger(a.time)&&a.time>=0&&a.time<8e15?a.time:0;
+   s.relearn[id]={...s.relearn[id],tries:[[t,a.score,'']]};
+   if(s.round?.work[id]?.score===a.score)s.round.work[id].at=t
+  }
+  return s
+ }
+ const B=normalize(base),L=normalize(local),R=normalize(remote);
+ // The browser revision is local to each tab. It is only a hint for simultaneous
+ // navigation changes, never a reason to overwrite answers or scores.
+ const newer=(l,r)=>{
+  const t=(parseInt(L.rev,10)||0)-(parseInt(R.rev,10)||0);
+  if(t)return t>0?l:r;
+  if(typeof l==='number'&&typeof r==='number')return Math.max(l,r);
+  return JSON.stringify(l)>JSON.stringify(r)?l:r
+ };
+ const cursor=(b,l,r)=>decide(b,l,r,()=>l==null?r:r==null?l:newer(l,r));
+ const truth=(b,l,r)=>!!decide(!!b,!!l,!!r,()=>l||r);
+ function answered(b,l,r,msg){
+  if(!l||!r)return l||r;
+  return decide(b,l,r,()=>{
+   if(l.at!=null&&r.at!=null&&l.at!==r.at)return l.at>r.at?l:r;
+   if(blank(b)){if(blank(l)&&blank(r))return newer(l,r);if(blank(l))return r;if(blank(r))return l}
+   return clash(msg,l)
+  })
+ }
+ function answer(b,l,r,msg){
+  if(!l||!r)return l||r;
+  const content=x=>x&&omit(x,'ms','flag');
+  const parts=[b,l,r].map(content);
+  // A grade and its rubric belong to the same answer. Timing changes alone
+  // should never block a handoff or count the same interval twice.
+  const work=decide(...parts,()=>{
+   if(equal(omit(parts[1],'score','rubric','open'),omit(parts[2],'score','rubric','open'))){
+    if(parts[1].score!=null&&parts[2].score==null)return parts[1];
+    if(parts[2].score!=null&&parts[1].score==null)return parts[2]
+   }
+   return answered(...parts,msg)
+  });
+  const result={...work};
+  if(l.ms!=null||r.ms!=null)result.ms=Math.max(l.ms||0,r.ms||0);
+  if(l.flag!=null||r.flag!=null)result.flag=truth(b?.flag,l.flag,r.flag);
+  return result
+ }
+ const examKey=t=>t&&JSON.stringify([t.start??t.until,t.ids]);
+ function combineExam(b,l,r,label,chapter){
+  if(!l||!r)return l||r;
+  return decide(b,l,r,()=>{
+   if(chapter&&l.end!=null&&r.end!=null){
+    // Scores and pass/fail are derived from a particular submitted paper.
+    if(!equal(l.work,r.work)||l.points!==r.points||!!l.pass!==!!r.pass)return clash(label+'检测答卷',l);
+    return l.end===r.end?newer(l,r):l.end>r.end?l:r
+   }
+   const out={...cursor(b,l,r)};
+   out.work=map(b?.work,l.work,r.work,(bb,ll,rr,id)=>(chapter?answered:answer)(bb,ll,rr,label+' · '+id));
+   if(!chapter)out.i=cursor(b?.i,l.i,r.i);
+   return out
+  })
+ }
+ function history(b,l,r,label,chapter=false){
+  const asMap=arr=>Object.fromEntries((arr||[]).map(t=>[examKey(t),t]));
+  const all=map(asMap(b),asMap(l),asMap(r),(bb,ll,rr)=>combineExam(bb,ll,rr,label,chapter));
+  return Object.values(all).sort((a,d)=>d.end-a.end)
+ }
+ function practice(b,l,r){
+  if(!l||!r)return l||r||null;
+  const key=t=>t&&JSON.stringify([t.ids,t.title,!!t.drill,!!t.lab]);
+  return decide(b,l,r,()=>{
+   if(key(l)!==key(r)){
+    // Each device may have launched a different practice list. Most answers
+    // live in log/draft/tries, but an unfinished drawing or drill may only
+    // exist inside this list.
+    const unsaved=t=>Object.values(t.work).some(a=>a.score==null&&(a.sketch?.lines?.length||a.pick||t.drill&&(a.text||a.paper)));
+    if(unsaved(l)||unsaved(r))return clash('未完成的练习答卷',l);
+    if(!!l.finished!==!!r.finished)return l.finished?r:l;
+    return newer(l,r)
+   }
+   const old=key(b)===key(l)?b:null;
+   const out={...cursor(old,l,r)};
+   out.i=cursor(old?.i,l.i,r.i);
+   out.work=map(old?.work,l.work,r.work,(bb,ll,rr,id)=>answer(bb,ll,rr,'练习 · '+id));
+   return out
+  })
+ }
+ function record(b,l,r,id){
+  if(!l||!r)return l||r;
+  const tries=x=>Object.fromEntries((x?.tries||[]).map(t=>[t[0],t]));
+  const events=map(tries(b),tries(l),tries(r),(bb,ll,rr)=>{
+   if(!ll||!rr)return ll||rr;
+   if(ll[1]===rr[1]&&(!ll[2]||!rr[2]))return ll[2]?ll:rr;
+   return field(bb,ll,rr,'复测评分 · '+id)
+  });
+  return {tries:Object.values(events).sort((a,d)=>a[0]-d[0]),
+   note:field(b?.note,l?.note,r?.note,'错题笔记 · '+id),
+   cause:field(b?.cause,l?.cause,r?.cause,'错因 · '+id)}
+ }
+ function marks(s){
+  // Mirror reviseBuild(). Regrading an older paper must not erase a later try.
+  const result=map(B.log,L.log,R.log,(b,l,r,id)=>{
+   if(!l||!r)return l||r;
+   if((l.time??0)!==(r.time??0))return (l.time??0)>(r.time??0)?l:r;
+   if(l.score===r.score)return l;
+   return decide(b,l,r,()=>{
+    if(!s.relearn[id]?.tries.some(t=>t[0]===(l.time??0))&&!s.history.some(t=>t.end===l.time&&t.work[id]?.score!=null))conflicts.add('题目评分 · '+id);
+    return l
+   })
+  });
+  const add=(id,time,score)=>{
+   if(score!=null&&(!Object.hasOwn(result,id)||time>=(result[id].time??0)))result[id]={time,score}
+  };
+  for(const [id,d] of Object.entries(s.relearn))for(const [time,score] of d.tries)add(id,time,score);
+  for(const t of s.history)for(const [id,a] of Object.entries(t.work))add(id,t.end,a.score);
+  return result
+ }
+ function training(b,l,r){
+  if(!l||!r)return l||r;
+  const work=map(b?.work,l.work,r.work,(bb,ll,rr,id)=>{
+   if(!ll||!rr)return ll||rr;
+   const items=[bb,ll,rr].map(x=>x&&omit(x,'notes'));
+   return {...answered(...items,'专项作答 · '+id),notes:field(bb?.notes,ll.notes,rr.notes,'专项笔记 · '+id)}
+  });
+  const short={mode:cursor(b?.short.mode,l.short.mode,r.short.mode)};
+  if(l.short.responses||r.short.responses){
+   short.responses=map(b?.short.responses,l.short.responses,r.short.responses,(bb,ll,rr,id)=>{
+    if(!ll||!rr)return ll||rr;
+    // Keyword blanks are independent of the handwritten-answer exercise.
+    const split=fn=>[bb,ll,rr].map(x=>x&&fn(x,'words','checked','shown'));
+    return {...answered(...split(omit),'简答默写 · 第 '+(+id+1)+' 题'),...answered(...split(pick),'简答填空 · 第 '+(+id+1)+' 题')}
+   })
+  }
+  return {work,short,last:map(b?.last,l.last,r.last,cursor)}
+ }
+ function chapter(b,l,r,label){
+  if(!l||!r)return omit(l||r,'test');
+  const extra=x=>omit(x,'pos','index','visits','work','history','test','checks');
+  const out=map(extra(b),extra(l),extra(r),(bb,ll,rr)=>field(bb,ll,rr,label+'笔记'));
+  if(l.checks||r.checks)out.checks=[0,1,2].map(i=>truth(b?.checks?.[i],l.checks?.[i],r.checks?.[i]));
+  const pos=x=>x?.visits?.[x.pos]?x.pos:undefined;
+  out.pos=cursor(pos(b),pos(l),pos(r))??cursor(b?.pos,l.pos,r.pos);
+  out.index=map(b?.index,l.index,r.index,cursor);
+  out.visits=map(b?.visits,l.visits,r.visits,(_,ll,rr)=>!!(ll||rr));
+  out.work=map(b?.work,l.work,r.work,(bb,ll,rr,id)=>answered(bb,ll,rr,label+'练习 · '+id));
+  out.history=history(b?.history,l.history,r.history,label,true);
+  return out
+ }
+ const chapters=keys(L,R).filter(k=>/^chapter(?:[2346789]|1[012])$/.test(k)&&!!(L[k]||R[k]));
+ const active=s=>{
+  if(s.exam)return {key:'exam',paper:s.exam};
+  for(const key of chapters)if(s[key]?.test)return {key,paper:s[key].test};
+  return null
+ };
+ function timed(s){
+  // A saved snapshot may still show the paper submitted on another device.
+  // Never restart that clock or duplicate its entries in history.
+  const b=active(B),l=active(L),r=active(R);
+  const same=(x,y)=>x&&y&&x.key===y.key&&examKey(x.paper)===examKey(y.paper);
+  const submitted=(x,snapshot=s)=>x&&(x.key==='exam'?snapshot:snapshot[x.key])?.history.find(t=>examKey(t)===examKey(x.paper));
+  function stale(x,localSide){
+   const t=submitted(x);
+   if(!t)return x;
+   const response=a=>pick(a,'pick','text','paper','a','calc','lines','sketch');
+   const diverged=Object.entries(x.paper.work).some(([id,a])=>{
+    const v=response(a);
+    return !equal(v,response(t.work[id]))&&(same(b,x)?!equal(v,response(b.paper.work[id])):!blank(v))
+   });
+   if(diverged){
+    // When this device still has the exact previously submitted paper, honor
+    // a conflict already resolved on another device instead of prompting again.
+    const restored=equal(submitted(x,B),t)&&!submitted(x,localSide?L:R);
+    if(!restored)conflicts.add('已交卷和未交卷的答案不同');
+    if(localSide||restored){
+     const owner=x.key==='exam'?s:s[x.key];
+     owner.history=owner.history.filter(item=>item!==t);
+     // If explicitly continuing the unfinished local paper, its counterpart's
+     // discarded grades must not remain visible in the progress tally.
+     const dropped=(localSide?R:L).log;
+     if(x.key==='exam')for(const [id,a] of Object.entries(t.work)){
+      if(a.score!=null&&dropped[id]?.time===t.end&&dropped[id].score===a.score)delete dropped[id]
+     }
+     return x
+    }
+   }
+   return null
+  }
+  const a=stale(l,true),d=stale(r,false);
+  if(!a||!d)return a||d;
+  if(!same(a,d))return decide(b,a,d,()=>clash('两台设备正在进行不同的模考或章节检测',a));
+  const paper=combineExam(same(b,a)?b.paper:null,a.paper,d.paper,a.key==='exam'?'模考作答':'章节检测',a.key!=='exam');
+  return {key:a.key,paper}
+ }
+ const s={v:1,log:{},stars:map(B.stars,L.stars,R.stars,(b,l,r)=>truth(b,l,r)||undefined),
+  draft:map(B.draft,L.draft,R.draft,(b,l,r,id)=>field(b,l,r,'草稿 · '+id)),
+  round:practice(B.round,L.round,R.round),exam:null,history:history(B.history,L.history,R.history,'模考'),
+  goal:field(B.goal,L.goal,R.goal,'考试日期'),relearn:map(B.relearn,L.relearn,R.relearn,record),
+  lastChapter:cursor(B.lastChapter,L.lastChapter,R.lastChapter),training:training(B.training,L.training,R.training)};
+ for(const key of chapters)s[key]=chapter(B[key],L[key],R[key],'第 '+key.slice(7)+' 章');
+ const test=timed(s);
+ if(test?.key==='exam')s.exam=test.paper;
+ else if(test){s[test.key].test=test.paper;s.lastChapter=+test.key.slice(7)}
+ s.log=marks(s);
+ return {state:copy(s),conflicts:[...conflicts]}
+}
+
+const studySync=(()=>{
+ const gh=ghConnect,repo='mechanical-principles-progress',file='/contents/progress.json',native=location.origin===gh.origin;
+ const namespace='jiyuan.2026.sync.'+(location.protocol==='file:'?location.pathname:location.pathname.replace(/index\.html$/,''));
+ const enc=new TextEncoder(),dec=new TextDecoder('utf-8',{fatal:true});
+ const clone=x=>JSON.parse(JSON.stringify(x)),now=()=>Date.now();
+ const equal=(l,r)=>l===r||!!l&&!!r&&typeof l==='object'&&typeof r==='object'&&Array.isArray(l)===Array.isArray(r)&&Object.keys(l).length===Object.keys(r).length&&Object.keys(l).every(k=>Object.hasOwn(r,k)&&equal(l[k],r[k]));
+ function snapshot(src){const a=clone(src);delete a.rev;return a}
+ function valid(value){
+  const check=(x,n)=>{
+   if(n>45)throw Error();
+   if(x&&typeof x==='object')for(const k of Object.keys(x)){
+    if(['__proto__','prototype','constructor','access_token','refresh_token','device_code'].includes(k))throw Error();
+    check(x[k],n+1)
+   }
+  };
+  check(value,0);
+  return validate(value)
+ }
+ let auth=null,owner=null,db=null,authFlow=null,phase='',note='',level='',pending=false,active=false,sequence=0,task,queued=false,writing=false,backup=false,previous=false,issue=null,latest=0,lastWrite=0,stopped=false,link=null,popup=null,ready=false;
+ const error=msg=>Object.assign(Error(msg),{safe:true});
+ const stop=m=>{throw error(m)};
+ const tag=()=>level==='error'?'同步提示':level==='wait'?'待同步':auth?(active?'同步中':'已连接'):'本机进度';
+ function set(msg,tone=''){
+  level=tone;note=msg;
+  const button=document.querySelector('#bar .save');
+  if(button&&writable&&!stale){
+   button.innerHTML=icon('save',17)+esc(tag());button.title=msg;button.dataset.tone=tone
+  }
+  const status=document.querySelector('#gh-sync [data-sync=status]');
+  if(status){status.textContent=msg;status.dataset.tone=tone}
+  const date=$('gh-date');if(date&&latest)date.textContent='上次完成于 '+new Date(latest).toLocaleString('zh-CN',{hour12:false});
+ }
+ function button(id,text,cls='border compact',extra=''){return `<button type="button" data-sync="${id}" class="${cls}" ${extra}>${text}</button>`}
+ function html(){
+  let body='';
+  if(phase==='device')body=gh.approve(link)+button('cancel','取消登录','link');
+  else if(phase==='pair')body=`<p>点击下方按钮，登录原站的 ChatGPT 账号，输入这里的配对码，再完成 GitHub 授权。请保留本页。如果登录后未显示配对页，再点一次「打开原站配对」。</p><strong class="gh-code">${link.pin}</strong>
+  <div class="gh-controls">${button('pair','打开原站配对 ↗','main')+button('cancel','取消','link')}</div>
+  <details><summary>配对后没有自动返回？</summary><p>将原站显示的加密回执粘贴到这里。回执只在本次配对中有效。</p><textarea id="gh-receipt" rows="2" aria-label="加密回执"></textarea>${button('receipt','完成配对')}</details>`;
+  else if(phase==='login')body=button('cancel','取消','link');
+  else if(issue)body=`<p>两个设备同时改动了以下内容。请选择这些冲突项以哪端为准，其他记录仍会合并。两份原始记录已在本机留存。</p><p class="gh-names">${issue.names.map(esc).join('、')}</p><div class="gh-controls">${button('local','冲突项用本机','main compact')+button('remote','冲突项用云端')}</div>`;
+  else if(!auth)body=`<p>首次连接会先保存本机副本，再合并各端的答题、错题、收藏、模考与章节记录。每个浏览器、网址或离线文件需单独授权。</p><div class="gh-controls">${button('login','用 GitHub 登录','main',ready&&writable&&!stale?'':'disabled')}</div>`;
+  else body=`<div class="gh-controls">${button('now','立即同步','main compact')+button('off','断开本机','link')}</div>`;
+  if(needsRenew&&auth)body='<div class="gh-controls">'+button('renew','打开原站续期 ↗','main compact')+button('repair','重新配对','link')+'</div>'+body;
+  if(auth&&issue)body+=button('off','断开本机','link');
+  return `<div class="gh-title">GitHub 私有同步${owner&&auth?'<small> · '+esc(owner.login)+'</small>':''}</div><p role="status" data-sync="status" data-tone="${level}">${esc(note||'仅保存在本机，尚未连接。')}</p>${body}<small id="gh-date">${latest&&auth?'上次完成于 '+new Date(latest).toLocaleString('zh-CN',{hour12:false}):''}</small>
+  <details class="gh-info"><summary>隐私、离线使用与备份</summary><p>仅连接本人私有仓库 ${repo}。练习答案与手写笔迹会随进度保存到 GitHub，提交历史保留旧版。设备凭据单独保存在当前浏览器，请仅在自己的设备上连接。</p><p>离线时继续本地保存。页面打开且联网时自动同步，换设备前请确认显示「已同步」。断开仅移除此处授权，撤销所有设备请在 GitHub 的应用设置中操作。</p></details>
+  <div class="gh-controls">${backup?button('backup','下载首次同步前的备份','link'):''}${previous?button('before','合并前本机','link')+button('other','合并前云端','link'):''}</div>`
+ }
+ function render(){let el=$('gh-sync');if(el)el.innerHTML=html();set(note,level)}
+ function connectDB(){
+  return new Promise((yes,no)=>{
+   const r=indexedDB.open(namespace,1);
+   r.onupgradeneeded=()=>r.result.createObjectStore('safe');
+   r.onerror=r.onblocked=()=>no(error('浏览器阻止了设备存储，仍可导出本机备份。'));
+   r.onsuccess=()=>yes(r.result)
+  })
+ }
+ function transaction(k,write=false,value=null){
+  return new Promise((yes,no)=>{
+   const tx=db.transaction('safe',write?'readwrite':'readonly'),store=tx.objectStore('safe');
+   const q=write?(value===null?store.delete(k):store.put(value,k)):store.get(k);
+   tx.oncomplete=()=>yes(q.result);
+   tx.onabort=()=>no(error('设备存储空间不足，未覆盖原进度。请先导出本机备份。'))
+  })
+ }
+ const read=k=>transaction(k),write=(k,v)=>transaction(k,true,v);
+ async function vault(data,stamp){
+  const key=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const box=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(data)));
+  guard(stamp);await write('credential',{key,iv,box,owner});guard(stamp);auth=data
+ }
+ function guard(stamp){
+  if(stamp!==sequence||!writable||stale)stop('本页已暂停同步，请先导出本机备份，再重新加载。')
+ }
+ async function api(token,path,init={}){
+  let response;
+  const control=new AbortController(),timeout=setTimeout(()=>control.abort(),22000);
+  try{
+   response=await fetch('https://api.github.com'+path,{method:init.body?'PUT':'GET',headers:{
+    Accept:init.raw?'application/vnd.github.raw+json':init.missing?'application/vnd.github.object+json':'application/vnd.github+json',
+    Authorization:'Bearer '+token,
+    ...(init.body?{'Content-Type':'application/json'}:{})
+   },body:init.body?JSON.stringify(init.body):undefined,cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:control.signal});
+   if(response.status===401)throw Object.assign(error('GitHub 授权已失效，请重新登录。'),{expired:true});
+   if(response.status===404&&init.missing)return null;
+   if([409,422].includes(response.status)&&init.body)return {retry:true};
+   if([403,404,429].includes(response.status))stop('请检查 GitHub 私有库授权和请求限额，稍后重试。');
+   if(!response.ok)stop('GitHub 暂时未能完成同步，本机记录已保留。');
+   return init.raw?await response.text():await response.json()
+  }finally{clearTimeout(timeout)}
+ }
+ async function identity(token,stamp){
+  if(typeof token!=='string'||!/^ghu_[a-zA-Z0-9_]{20,300}$/.test(token))stop('未收到有效的 GitHub 应用授权，请重新登录。');
+  const user=await api(token,'/user');
+  if(!/^[a-z0-9-]{1,39}$/i.test(user.login)||!Number.isSafeInteger(user.id))stop('无法确认 GitHub 账号。');
+  const root='/repos/'+user.login+'/'+repo,info=await api(token,root);
+  guard(stamp);
+  if(info.private!==true||info.visibility!=='private'||info.owner?.id!==user.id||info.owner?.login!==user.login||info.name!==repo||!Number.isSafeInteger(info.id)||info.default_branch!=='main')
+   stop('未确认是本人名下的私有进度仓库，已停止传输。');
+  if(owner&&(owner.id!==user.id||owner.repoId!==info.id))stop('账号或仓库已更换，为保护原记录已停止同步。');
+  return {login:user.login,id:user.id,repoId:info.id,root}
+ }
+ function explain(e){return e.safe?e.message:'网络或存储暂不可用，已保留本机记录。联网后将重试。'}
+ async function accept(data,stamp){
+  if(data.refresh_token&&data.expires_in)data.expiry=now()+1000*data.expires_in;
+  const user=await identity(data.access_token,stamp);
+  const prior=await read('owner');
+  if(prior&&(prior.id!==user.id||prior.repoId!==user.repoId))stop('此浏览器已绑定过其他私有库。为保护记录，不能自动上传。');
+  guard(stamp);owner=user;
+  if(!backup){
+   const original=JSON.parse(localStorage.getItem(key)||'null')||st;
+   valid(original);await write('initial',clone(original));backup=true
+  }
+  guard(stamp);await write('owner',user);
+  await vault(data,stamp);phase='';authFlow=null;link=null;stopped=false;
+  set('已连接，正在核对进度…');render();schedule(0)
+ }
+ function failedLogin(e,stamp){
+  if(stamp!==sequence)return;
+  phase='';link=null;authFlow=null;set(explain(e),'error');render()
+ }
+ async function login(){
+  if(!ready||auth||phase||active)return;
+  const stamp=++sequence;
+  phase='login';set('正在准备授权…');render();
+  try{
+   if(!native){
+    if(location.protocol!=='file:'&&(location.origin!==gh.pages||!/^\/mechanical-principles-review\/(index\.html)?$/.test(location.pathname)))stop('请在复习原站、GitHub Pages 正式网址或离线文件上连接。');
+    const request=await gh.create();guard(stamp);link=request;phase='pair';set('通过私有原站配对 · 本次有效 20 分钟');render();return
+   }
+   authFlow=new AbortController();
+   const data=await gh.login(code=>{phase='device';link=code;set('等待 GitHub 授权…');render()},authFlow.signal);
+   guard(stamp);await accept(data,stamp)
+  }catch(e){failedLogin(e,stamp)}
+ }
+ async function receive(box){
+  if(phase!=='pair'||!link)return;
+  const stamp=sequence;
+  let data;
+  try{data=await link.open(box)}catch{set('回执无效或已过期，请核对配对页面。','error');return}
+  if(stamp!==sequence||phase!=='pair')return;
+  phase='login';popup?.postMessage({type:'jiyuan-ack'},gh.origin);set('授权已收到，正在检查私有仓库…');render();
+  try{await accept(data,stamp)}catch(e){failedLogin(e,stamp)}
+ }
+ window.addEventListener('message',e=>{
+  if(e.origin===gh.origin&&e.source&&e.source===popup&&e.data?.type==='jiyuan-paired')receive(e.data.box)
+ });
+
+ function canApply(){
+  return !studying()&&(!st.exam||page==='hold')&&(['home','hold','exam'].includes(page)||page==='list'&&!document.activeElement?.matches('input,textarea'))&&(!$('pop').open||!!$('gh-sync'))
+ }
+ function apply(s,stamp){
+  guard(stamp);const old=st;
+  try{writing=true;st=clone(s);reviseInit();save();guard(stamp)}
+  catch(e){st=old;reviseInit();throw e}
+  finally{writing=false}
+  const y=window.scrollY;
+  if(st.exam)mockHold();else if(studying())studying().open();else if(page==='list')library(scope,filter);else if(page==='exam')exam();else home();
+  if($('pop').open&&$('gh-sync'))settings();
+  window.scrollTo(0,y)
+ }
+ async function fetchCloud(token,path,base){
+  const meta=await api(token,path,{missing:true});
+  if(!meta){
+   if(base)stop('找不到原进度文件，请检查仓库权限。为防止误覆盖，未上传。');
+   return {state:null,sha:null}
+  }
+  if(meta.type!=='file'||!/^([0-9a-f]{40}|[0-9a-f]{64})$/.test(meta.sha)||meta.size>12000000)stop('云端文件类型或大小异常，已暂停同步。');
+  try{
+   const json=meta.encoding==='base64'&&meta.content?dec.decode(gh.bytes(meta.content)):await api(token,path,{raw:true});
+   const data=JSON.parse(json);
+   if(data.schema!==1)throw Error();
+   return {state:snapshot(valid(data.state)),sha:meta.sha}
+  }catch(e){if(e.safe)throw e;stop('云端进度格式不符，已保留两端原件。请检查文件后再试。')}
+ }
+ let needsRenew=false,renewWindow=null;
+ function throughOwner(token,stamp){
+  const opened=renewWindow;renewWindow=null;
+  return new Promise((resolve,reject)=>{
+   let frame,source,channel,sent=false,finished=false,timeout;
+   function finish(result){
+    if(finished)return;finished=true;
+    clearTimeout(timeout);window.removeEventListener('message',start);
+    frame?.remove();channel?.port1.close();
+    if(!result||result.retry){
+     needsRenew=true;
+     reject(error('无法连接私有原站更新授权。请打开原站续期，或重新配对。进度仍在本机。'))
+    }else resolve(result)
+   }
+   function start(evt){
+    if(evt.origin!==gh.origin||evt.source!==source||evt.data?.type!=='jiyuan-renew-ready'||channel)return;
+    channel=new MessageChannel();
+    channel.port1.onmessage=msg=>{
+     if(msg.data?.ready&&!sent&&stamp===sequence&&auth?.refresh_token===token){
+      sent=true;channel.port1.postMessage({refresh_token:token});return
+     }
+     if(sent)finish(msg.data)
+    };
+    source.postMessage({type:'jiyuan-renew'},gh.origin,[channel.port2])
+   }
+   window.addEventListener('message',start);
+   timeout=setTimeout(()=>finish(null),opened?90000:12000);
+   if(opened){source=opened;try{opened.location.replace(gh.origin+'/renew')}catch{finish(null)}}
+   else{
+    frame=document.createElement('iframe');frame.hidden=true;frame.title='更新 GitHub 授权';
+    frame.referrerPolicy='no-referrer';frame.src=gh.origin+'/renew';
+    document.body.append(frame);source=frame.contentWindow
+   }
+  })
+ }
+ async function currentToken(stamp){
+  const saved=await read('credential');
+  guard(stamp);
+  if(!saved||owner.repoId!==saved.owner?.repoId)stop('其他窗口已更改授权，请刷新页面。');
+  // Re-read after taking the cross-tab lock. A different tab may already have rotated this token.
+  const plaintext=await crypto.subtle.decrypt({name:'AES-GCM',iv:saved.iv},saved.key,saved.box);
+  guard(stamp);
+  auth=JSON.parse(dec.decode(plaintext));
+  if(auth.refresh_token&&auth.expiry&&now()+180000>=auth.expiry){
+   const fresh=native?await gh.grant('refresh',{refresh_token:auth.refresh_token}):await throughOwner(auth.refresh_token,stamp);
+   guard(stamp);
+   if(!fresh.access_token||!fresh.refresh_token||!fresh.expires_in){
+    if(fresh.error==='bad_refresh_token'||fresh.error==='expired_token')throw Object.assign(error('GitHub 授权已过期，请重新登录。'),{expired:true});
+    stop('暂时无法更新授权，已保留本机进度，请稍后重试。')
+   }
+   fresh.expiry=now()+fresh.expires_in*1000;
+   await vault(fresh,stamp)
+  }else if(renewWindow){renewWindow.close();renewWindow=null}
+  needsRenew=false;return auth.access_token
+ }
+ async function run(stamp,choice){
+  const token=navigator.locks?.request?await navigator.locks.request(namespace+'.refresh',()=>currentToken(stamp)):await currentToken(stamp);
+  const who=await identity(token,stamp),path=who.root+file;
+  const base=await read('base');
+  for(let attempt=0;attempt<3;attempt++){
+   const remote=await fetchCloud(token,path,base);
+   guard(stamp);
+   const local=snapshot(st),rev=revision;
+   let result;
+   try{
+    valid(local);
+    const invert=choice==='remote'&&issue&&issue.rev===rev&&issue.sha===remote.sha;
+    if(!remote.state||equal(remote.state,base)||equal(local,remote.state))result={state:local,conflicts:[]};
+    else if(equal(local,base))result={state:remote.state,conflicts:[]};
+    else result=invert?mergeProgress(base,remote.state,local):mergeProgress(base,local,remote.state);
+    valid(result.state)
+   }catch{stop('合并校验未通过，已保留两端进度。可先导出本机备份。')}
+   const changed=!equal(local,result.state),send=!equal(remote.state,result.state);
+   if(remote.state&&(changed||result.conflicts.length)){
+    if(result.conflicts.length||!issue){
+     const pair={local,remote:remote.state};
+     await write('pair',pair);previous=true;
+     if(result.conflicts.length)await write('conflict',pair)
+    }
+    if(result.conflicts.length&&(!['local','remote'].includes(choice)||!issue||issue.rev!==rev||issue.sha!==remote.sha)){
+     issue={names:result.conflicts,rev,sha:remote.sha};set('有学习记录需要你选择。','error');render();return
+    }
+   }
+   guard(stamp);
+   if(rev!==revision){queued=true;return}
+   if(changed&&!canApply()){
+    pending=true;set('收到其他设备的记录。正在模考可先暂离，其他练习请回首页，届时自动合并。','wait');return
+   }
+   if(send){
+    const content=enc.encode(JSON.stringify({schema:1,state:result.state}));
+    if(content.length>12000000)stop('记录超过同步大小限制，请先导出本地备份。');
+    await identity(token,stamp);
+    if(rev!==revision){queued=true;return}
+    const entry=await api(token,path,{body:{message:'同步机械原理学习进度',content:gh.base64(content),branch:'main',...(remote.sha?{sha:remote.sha}:{})}});
+    guard(stamp);
+    if(entry.retry){await new Promise(r=>setTimeout(r,450+attempt*650));continue}
+    if(!entry.content?.sha)stop('未能确认写入结果，请重新同步。');
+    lastWrite=now()
+   }
+   guard(stamp);
+   if(rev!==revision||changed&&!canApply()){queued=true;return}
+   if(changed)apply(result.state,stamp);
+   await write('base',result.state);
+   guard(stamp);
+   issue=null;pending=false;latest=now();await write('time',latest);
+   if(queued||!equal(snapshot(st),result.state)){queued=true;return}
+   set('已同步 · 学习进度已保存到私有仓库。');
+   render();return
+  }
+  stop('其他设备正在提交记录，稍后将自动合并重试。')
+ }
+ async function flush(choice=''){
+  clearTimeout(task);
+  if(!auth||!writable||stale||stopped||issue&&!choice)return;
+  if(active){queued=true;return}
+  if(!navigator.onLine){set('离线中，已保存在本机，联网后自动同步。','wait');return}
+  active=true;queued=false;
+  const stamp=sequence;
+  set('正在同步…');
+  try{await run(stamp,choice)}
+  catch(e){
+   if(stamp===sequence){
+    if(e.expired){auth=null;issue=null;await write('credential',null).catch(()=>{})}
+    set(explain(e),'error');render()
+   }
+  }finally{
+   active=false;
+   if(stamp===sequence){set(note,level);if(queued)schedule(1000)}
+  }
+ }
+ function schedule(delay=600){
+  if(!auth||issue||stale||stopped||writing)return;
+  clearTimeout(task);
+  task=setTimeout(()=>flush(),delay)
+ }
+ function changed(){
+  if(!auth||writing||stopped)return;
+  if(issue){set('两端有记录需要你选择，请打开进度面板。','error');return}
+  set(navigator.onLine?'本机已保存，等待同步…':'离线中，已保存在本机，联网后自动同步。','wait');
+  schedule(Math.max(1800,lastWrite+8200-now()))
+ }
+ async function off(){
+  if(!confirm('断开此处的自动同步？本机学习记录和私有库里的进度都会保留。'))return;
+  ++sequence;stopped=true;auth=null;issue=null;pending=false;clearTimeout(task);
+  await write('credential',null);
+  localStorage.setItem(namespace+'.off',String(now()));
+  set('已断开同步。学习记录仍在本机。');render()
+ }
+ async function download(k){
+  const pair=k==='backup'?null:(await read('conflict'))||(await read('pair'));
+  const s=pair?(k==='before'?pair.local:pair.remote):await read('initial');
+  if(!s)stop('找不到此备份。');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(s)],{type:'application/json'}));
+  a.download='机械原理-'+({backup:'首次同步前',before:'合并前本机',other:'合并前云端'}[k])+'.json';
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),15000)
+ }
+ async function act(id){
+  if(id==='login')return login();
+  if(id==='off')return off();
+  if(id==='cancel'){++sequence;authFlow?.abort();phase='';link=null;popup=null;set('已取消，本机进度不变。');render()}
+  if(id==='pair'&&link?.url){popup=window.open(link.url,'_blank');if(!popup)set('请允许弹出配对窗口，或在系统浏览器中打开复习页。','error')}
+  if(id==='receipt')return receive($('gh-receipt').value.trim());
+  if(id==='renew'&&!active&&auth&&needsRenew){
+   renewWindow=window.open('about:blank','_blank');
+   if(!renewWindow)stop('请允许打开原站窗口后重试。');
+   return flush(issue?'renew':'')
+  }
+  if(id==='repair'&&!active&&auth&&needsRenew){
+   if(!confirm('重新配对会移除当前授权，保留本机和云端全部记录。继续吗？'))return;
+   ++sequence;auth=null;issue=null;needsRenew=false;await write('credential',null);return login()
+  }
+  if(id==='now')return flush();
+  if(id==='local'||id==='remote')return flush(id);
+  if(['backup','before','other'].includes(id))return download(id)
+ }
+ async function boot(){
+  try{
+   if(!writable||!globalThis.crypto?.subtle||!globalThis.indexedDB)stop('当前浏览器不支持安全保存授权，请使用系统浏览器。原有本机功能可继续使用。');
+   db=await connectDB();
+   const [saved,first,pair,when]=await Promise.all(['credential','initial','pair','time'].map(read));
+   backup=!!first;previous=!!pair;latest=when||0;ready=true;
+   if(saved){
+    const plaintext=await crypto.subtle.decrypt({name:'AES-GCM',iv:saved.iv},saved.key,saved.box);
+    auth=JSON.parse(dec.decode(plaintext));owner=saved.owner;set('正在核对云端进度…');schedule(100)
+   }
+   render()
+  }catch(e){set(e.safe?e.message:'无法读取设备授权，请重新登录。本机进度不变。','error');render()}
+ }
+ document.addEventListener('click',e=>{
+  const btn=e.target.closest('button[data-sync]');if(btn)act(btn.dataset.sync).catch(e=>set(explain(e),'error'))
+ });
+ window.addEventListener('storage',e=>{if(e.key===namespace+'.off'){++sequence;stopped=true;auth=null;issue=null;set('本机已断开同步。');render()}});
+ window.addEventListener('online',()=>schedule(150));
+ window.addEventListener('focus',()=>schedule(450));
+ window.addEventListener('offline',()=>{if(auth)set('离线中，已保存在本机，联网后自动同步。','wait')});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)schedule(250);else if(level==='wait'&&!pending)schedule(0)});
+ setInterval(()=>{if(!document.hidden)schedule(0)},60000);
+ return {boot,html,tag,changed,screen(){if(pending&&['home','hold'].includes(page)&&!writing)schedule(150);set(note,level)},async beforeImport(){
+  if(auth){if(!confirm('导入会替换本机进度并暂停本机同步，以免影响其他设备。确认继续？'))return false;
+   ++sequence;stopped=true;auth=null;issue=null;await write('credential',null);localStorage.setItem(namespace+'.off',String(now()));set('已暂停同步，重新登录后将合并。')}
+  if(db)await write('base',null);
+  return true
+ }}
+})();
+
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), plain=s=>esc(s).replaceAll('\n','<br>'), key='mechanism.nchu.scope2026.v1', qs=Object.fromEntries(bank.map(q=>[q.id,q])), yrs=['2025','2024','2021','2017A','2017B','2012'], letters="ABCDEFG";
 const studyCourses={2:course2,3:course3,4:course4,6:course6,7:course7,8:course8,9:course9,10:course10,11:course11,12:course12},courseList=Object.values(studyCourses);
 const chapterNames={2:'第二章 · 结构分析',3:'第三章 · 运动分析',4:'第四章 · 静力分析',6:'第六章 · 机械平衡',7:'第七章 · 速度波动',8:'第八章 · 四杆机构',9:'第九章 · 凸轮机构',10:'第十章 · 齿轮机构',11:'第十一章 · 齿轮系',12:'第十二章 · 间歇机构'};
@@ -16225,9 +16928,16 @@ function conflict(){stale=true;$('warning').innerHTML='其他标签页已更新�
 function save(){
  if(!writable||stale)return;
  try{let last=JSON.parse(localStorage.getItem(key)||'null'); if((last?.rev||null)!==revision){conflict();return}
- st.rev=Date.now()+'-'+Math.random();localStorage.setItem(key,JSON.stringify(st));revision=st.rev}catch{fail()}
+ st.rev=Date.now()+'-'+Math.random();localStorage.setItem(key,JSON.stringify(st));revision=st.rev;studySync.changed()}catch{fail()}
 }
-load();window.addEventListener('storage',e=>{if(e.key===key||!e.key)conflict()});
+load();window.addEventListener('storage',e=>{
+ if(e.key!==key&&e.key!==null)return;
+ try{
+  // Navigation can deliver a delayed storage event from pagehide after the new page has loaded.
+  const live=JSON.parse(localStorage.getItem(key)||'null');
+  if((live?.rev||null)!==revision||!revision&&(live||e.oldValue))conflict()
+ }catch{conflict()}
+});
 function toast(s){clearTimeout(tipTimer);$('toast').textContent=s;$('toast').className='show';tipTimer=setTimeout(()=>$('toast').className='',2400)}
 function modal(title,s,wide=false){
  if(currentLab)currentLab.pause();walk?.pause();
@@ -16238,7 +16948,7 @@ const closePop=()=>$('pop').close();
 function header(){
  let tabs=[['home','练习首页','home'],['course','系统学习','book'],['all','全部题库','books'],['exam','限时模考','timer'],['wrong','错题本','wrong'],['star','收藏夹','star']];
  let select=page==='report'||page==='hold'?'exam':page==='list'?scope:page==='quiz'?(mode==='practice'?from:'exam'):page;
- $('bar').innerHTML=b('home','<span class="logo">'+icon('gear',23)+'</span>考前复习','brand')+'<nav>'+tabs.map(([a,t,k])=>b(a,icon(k,18)+t+(a==='wrong'&&bank.some(needsWork)?'<em>'+bank.filter(needsWork).length+'</em>':''),a===select?'active':'')).join('')+'</nav>'+b('settings',icon('save',17)+(writable&&!stale?'本机进度':'进度备份'),'save');
+ $('bar').innerHTML=b('home','<span class="logo">'+icon('gear',23)+'</span>考前复习','brand')+'<nav>'+tabs.map(([a,t,k])=>b(a,icon(k,18)+t+(a==='wrong'&&bank.some(needsWork)?'<em>'+bank.filter(needsWork).length+'</em>':''),a===select?'active':'')).join('')+'</nav>'+b('settings',icon('save',17)+(writable&&!stale?studySync.tag():'进度备份'),'save');
 }
 function show(name,s,stay=false){
  mockPause();
@@ -16253,7 +16963,7 @@ function show(name,s,stay=false){
   if(name==='course'&&!studying())s='<div class="course-bar"><span>'+icon('book',18)+'系统学习</span>'+Object.keys(chapterNames).map(i=>b('course:'+i,chapterNames[i],'','aria-pressed="'+(num===Number(i))+'"')).join('')+'</div>'+s;
  }
  if(name==='exam'||name==='report'||name==='hold'||name==='list'&&scope==='wrong'||name==='quiz'&&sitting())try{history.replaceState(null,'',name==='list'?'#wrong':'#exam')}catch{}
- page=name;header();$('main').innerHTML=s;
+ page=name;header();studySync.screen();$('main').innerHTML=s;
  $('foot').innerHTML='<span>机械原理 · 2026 产业学院期末复习</span>'+(st.exam?'<span>交卷后开放解析</span>':b('about','题库说明','link'));
  if(!stay)window.scrollTo(0,0);
 }
@@ -16461,7 +17171,7 @@ function submit(timeout=false){
 function report(){mockReport()}
 
 function settings(){
- modal('本机进度','<p>已练 '+tally(bank)+' / '+bank.length+' 题，收藏 '+bank.filter(star).length+' 题，模考 '+st.history.length+' 次。</p><p>备份包含全部章节、专项训练、整卷模考、作图笔迹和错题复测记录。</p><p>记录保存在当前浏览器。网址、离线文件和其他设备各自保存，可以导出后在另一端导入。</p><label class="line">考试日期（可选）<input id="goal" type="date" value="'+esc(st.goal)+'"></label><p class="muted">设置后，首页显示距离考试的天数。</p>'+row(b('export','导出备份','main')+(st.exam?'':b('import','导入备份','border'))))
+ modal('学习进度','<p>已练 '+tally(bank)+' / '+bank.length+' 题，收藏 '+bank.filter(star).length+' 题，模考 '+st.history.length+' 次。</p><p>备份包含全部章节、专项训练、整卷模考、作图笔迹和错题复测记录。</p><section id="gh-sync">'+studySync.html()+'</section><label class="line">考试日期（可选）<input id="goal" type="date" value="'+esc(st.goal)+'"></label><p class="muted">设置后，首页显示距离考试的天数。</p>'+row(b('export','导出备份','main')+(st.exam?'':b('import','导入备份','border'))))
 }
 function validate(s){
  let check=x=>x&&typeof x==='object'&&!Array.isArray(x);
@@ -16601,7 +17311,7 @@ function handle(cmd){
   let href=URL.createObjectURL(new Blob([JSON.stringify(st)],{type:'application/json'})),link=document.createElement('a');
   link.href=href;link.download='机械原理-复习进度-'+new Date().toISOString().slice(0,10)+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(href),1500);break}
  case 'import':$('upload').click();break;
- case 'importOK':if(pendingData){st=pendingData;pendingData=null;reviseInit();save();closePop();if(studying())studying().open();else home();tick()}break;
+ case 'importOK':if(pendingData){const data=pendingData;studySync.beforeImport().then(ok=>{if(!ok||pendingData!==data)return;st=data;pendingData=null;reviseInit();save();closePop();if(studying())studying().open();else home();tick()}).catch(()=>toast('无法暂停同步，导入已取消。'))}break;
  }
 }
 document.addEventListener('click',e=>{const line=e.target.closest('[data-c3line]');if(line){course3.edit(line);return}let el=e.target.closest('[data-do]');if(el)handle(el.dataset.do);else if(e.target===$('pop')){let r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closePop()}});
@@ -16631,7 +17341,7 @@ function chapterLink(){
 reviseInit();
 window.addEventListener('hashchange',chapterLink);
 if(st.exam)mockHold();else if(studying())studying().open();else if(chapterLink()){}else if(location.hash==='#learn')handle('course');else if(location.hash==='#solutions')openSolutions();else if(location.hash.startsWith('#solve-'))readSolution(location.hash.slice(7));else if(location.hash==='#lab')labHub();else if(location.hash==='#shorts')handle('group:简答');else if(location.hash==='#choices')library('all',{type:'选择'});else if(yrs.includes(location.hash.slice(1)))library('all',{paper:location.hash.slice(1)});else home();
-tick();setInterval(tick,1000);
+tick();setInterval(tick,1000);studySync.boot();
 document.addEventListener('visibilitychange',()=>{mockVisibility();tick()});
 window.addEventListener('pagehide',()=>{if(st.exam&&!stale){mockPause();save()}});
 window.addEventListener('pageshow',()=>{tick();mockFocusOn()});
