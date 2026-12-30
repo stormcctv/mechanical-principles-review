@@ -150,6 +150,206 @@ dialog{border:none;box-shadow:0 25px 90px #042a3033;padding:25px 28px;border-rad
 @media(max-width:740px){.learnPair,.solIndex{grid-template-columns:minmax(0,1fr)}.learnPair .solStrip{margin-top:0}.learnPair .labStrip>.teal{display:inline-block}.solItem{align-items:center;flex-direction:row;padding:13px 14px;gap:10px}.solGroup h3{padding:13px 14px}.solNav{display:none}.solBar{margin-bottom:16px}.solSelect button{padding:7px 12px}.proofEq{font-size:1rem;padding:10px 11px}.walkControls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}.walkControls .sp{display:none}.walkControls select{grid-column:1/2;width:100%;padding-left:9px}.walkControls button{padding:6px 2px;font-size:.9rem}.walkControls [data-step=zoom]{grid-column:3/4}.walkCounter{flex-wrap:wrap;gap:3px}.walkCounter select{min-width:100%;font-size:.94rem}.walkBoard,.proofMap{padding:9px;margin-inline:-7px}.proofTable{font-size:.87rem;margin-inline:-6px;width:calc(100% + 12px)}.proofTable th,.proofTable td{font-size:.865rem;padding:7px 2px}.mapKeys button{padding:6px 8px}.proofCheck,.proofEnd{padding:12px}.proofTop h3,.answer .proofTop h3:not(.head h3){font-size:1.08rem}.proof h4{font-size:1rem}}
 @media(max-width:390px){.solItem{align-items:flex-start;flex-direction:column;gap:3px}.learnPair .labStrip>.teal{display:none}.learnPair .labBadge{height:31px;width:31px}.learnPair .labOpenText small{line-height:1.55}.solSelect button{padding:7px 10px}}
 
+
+.c2m{container-type:inline-size;border:1px solid #d8e6e3;background:#fff;border-radius:15px;overflow:hidden;color:#193a3d;font-size:.91rem;line-height:1.55}
+.c2m .c2m-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#f1f6f5;border-bottom:1px solid #d9e5e4;padding:5px}
+.c2m-tabs button{min-height:40px;font-weight:600;color:#476463;border-radius:9px}
+.c2m-tabs button[aria-pressed=true],.c2m-run{background:#086b5d;color:white}
+.c2m-tabs button[aria-pressed=false]:hover,.c2m-reset:hover{background:#e2f1ed}
+.c2m-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(276px,1fr)}
+.c2m-board{background-color:#f8fbf9;background-image:linear-gradient(90deg,#58878410 1px,transparent 1px),linear-gradient(#58878410 1px,transparent 1px);background-size:20px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:7px 0}
+.c2m .c2m-stage{display:block;width:100%;max-width:100%;height:245px;user-select:none;-webkit-user-select:none}
+.c2m-stage [data-pivot]{cursor:grab;touch-action:none}
+.c2m-stage [data-pivot]:active{cursor:grabbing}
+.c2m-stage [data-pivot]:hover circle:first-child{stroke-width:3;stroke-dasharray:none}
+.c2m-key{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px}
+.c2m-key button{font-size:.8rem;min-height:34px;font-weight:600;color:#365055;gap:5px;padding:2px 7px;border-radius:7px}
+.c2m-key button:before{content:"";display:inline-block;width:16px;height:5px;border-radius:9px;background:var(--rod)}
+.c2m-key button:hover{background:#e7efec}
+.c2m-key button[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px var(--rod);background:#fff}
+.c2m-panel{display:flex;flex-direction:column;justify-content:space-between;gap:12px;border-left:1px solid #dce7e4;padding:17px}
+.c2m-counts>div{display:flex;align-items:center;justify-content:space-between;font-size:.81rem;color:#557070}
+.c2m-counts span b{color:#163c42;font-size:.99rem}
+.c2m-counts strong{margin-top:8px;display:flex;justify-content:center;align-items:center;gap:6px;border-radius:9px;padding:6px;background:#eaf6f1;color:#0a6156;font-size:1rem}
+.c2m-counts strong b{font-size:1.3rem}
+.c2m-angle{display:block}
+.c2m-angle[hidden]{display:none}
+.c2m-angle span{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;font-weight:600}
+.c2m-angle output{color:#a95b0c}
+.c2m-angle input{display:block;width:100%;height:28px;cursor:pointer;margin:0;accent-color:#c56d0a}
+.c2m-angle input:disabled{cursor:default}
+.c2m-angle+.c2m-angle output{color:#077a64}
+.c2m-angle+.c2m-angle input{accent-color:#07806e}
+.c2m-info{font-size:.77rem;color:#5b7276;line-height:1.5}
+.c2m-tools{display:grid;grid-template-columns:1.22fr .96fr 1fr;gap:7px}
+.c2m-tools button,.c2m-tools select{font-size:.86rem;font-weight:600;gap:5px;border-radius:9px;height:40px}
+.c2m-tools select,.c2m-reset{border:1px solid #ccdcda;color:#284d4b;padding:0 3px;text-align:center}
+.c2m-run:enabled:hover{background:#06564b}
+.c2m-tip{padding:11px 16px;font-size:.86rem;line-height:1.7;color:#365055;border-top:1px solid #dce7e4}
+.c2m-tip b{color:#086b5d;margin-right:.7em}
+@container (max-width:605px){
+  .c2m-grid{grid-template-columns:1fr}
+  .c2m-panel{border-left:none;border-top:1px solid #dce7e4;padding:12px 15px;gap:9px}
+  .c2m .c2m-stage{height:clamp(204px,66cqw,270px)}
+  .c2m-key{gap:2px}
+  .c2m-counts{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 12px}
+  .c2m-counts>div{flex:1 0 210px}
+  .c2m-counts strong{flex:1 0 175px;margin-top:0;padding:3px}
+  .c2m-angle input{height:31px}
+}
+@container (max-width:330px){
+  .c2m-tabs button{font-size:.8rem}
+  .c2m-panel{padding:11px 10px}
+  .c2m-tip{padding:10px 11px}
+  .c2m-key button{gap:4px;padding:2px 4px;font-size:.78rem}
+  .c2m-key button:before{width:11px}
+}
+
+/* §2.3 — local controls and drawing sheet, responsive to the actual lesson column */
+.c2s{container-type:inline-size;color:var(--ink);line-height:1.6;font-size:.94rem}
+.c2s-tabs,.c2s-choice{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:4px;background:#eaf1ef;border-radius:12px}
+.c2s button{font-weight:600;font-size:.9rem;border-radius:9px;min-width:0;min-height:39px;line-height:1.3;padding:4px;color:#486260}
+.c2s button:hover{background:#f8fffc}
+.c2s-tabs button[aria-pressed=true]{background:var(--green);color:white;box-shadow:0 2px 4px #0b423c21}
+.c2s-layout{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(254px,1fr);gap:16px;align-items:stretch;padding-block:14px}
+.c2s-plate{position:relative;display:grid;align-content:center;border:1px solid #dbe9e4;border-radius:12px;overflow:hidden;background-color:#f8fcfa;background-image:radial-gradient(#dceae6 .8px,transparent .95px);background-size:16px 16px}
+.c2s-plate>svg{display:block;width:100%;height:auto;max-height:300px;user-select:none}
+.c2s .c2s-plate button{position:absolute;top:4px;right:4px;width:36px;height:36px;min-height:36px;background:#ffffffc2;border:1px solid #dde9e5;color:var(--green)}
+.c2s .c2s-plate button:hover{background:var(--mint)}
+.c2s-side,.c2s-tools{display:flex;flex-direction:column;justify-content:center;gap:10px;min-width:0}
+.c2s-choice{gap:2px;padding:3px}
+.c2s-choice button[aria-pressed=true]{background:white;box-shadow:0 2px 5px #11352f1a;color:var(--green)}
+.c2s-question{font-size:.93rem;font-weight:650}
+.c2s-result{display:grid;gap:4px;background:#ecf7f3;padding:10px 13px;border-radius:10px;color:#365b56;font-size:.89rem}
+.c2s-result b{font-size:1.08rem;letter-spacing:.02em;color:#075b50}
+.c2s-explain{font-size:.92rem;color:#3a5155;background:#fff8eb;border-left:3px solid #e9a654;border-radius:3px 10px 10px 3px;padding:11px 14px}
+.c2s-explain b{color:#955417}
+.c2s-running{display:flex;gap:12px;align-items:center}
+.c2s-range{display:grid;flex:1;min-width:0;font-size:.89rem;font-weight:550}
+.c2s-range span{display:flex;justify-content:space-between;align-items:center}
+.c2s-range output{color:var(--green);font-weight:650}
+.c2s-range input[type=range]{accent-color:var(--green);margin:0;width:100%;height:28px;cursor:pointer;touch-action:pan-y;min-width:0}
+.c2s button.c2s-play{font-size:.86rem;color:var(--green);border:1px solid #c0dbd2;width:5.25rem;background:#f7fdfb}
+.c2s button.c2s-play[aria-pressed=true]{background:var(--green);color:white}
+@container (max-width:599px){
+  .c2s-layout{grid-template-columns:minmax(0,1fr);gap:12px;padding-block:10px}
+  .c2s-plate>svg{max-height:245px}
+  .c2s-tools,.c2s-side{gap:7px}
+  .c2s-question{font-size:.89rem}
+}
+@container (max-width:335px){
+  .c2s-tabs{gap:2px;padding:3px}
+  .c2s-tabs button{font-size:.82rem;padding-inline:1px}
+  .c2s-result b{font-size:1rem}
+  .c2s-explain{font-size:.87rem;padding:9px 10px}
+  .c2s-running{gap:8px}
+}
+
+.c2e{container-type:inline-size;font-size:.91rem;line-height:1.65;color:var(--ink)}
+.c2e button{min-height:40px;padding:5px 8px;border-radius:8px;font-size:.88rem;font-weight:600;color:#3c605d}
+.c2e button:hover{background:#e7f5f1}
+.c2e-pair,.c2e-switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#edf3f2;border-radius:11px;padding:4px}
+.c2e-pair button[aria-pressed=true],.c2e button[data-btn="play"][aria-pressed=true]{background:var(--green);color:white}
+.c2e-switch button[aria-pressed=true]{color:var(--green);background:#fff;box-shadow:0 1px 4px #0c453813}
+.c2e-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(274px,1fr);gap:16px;margin:13px 0}
+.c2e-view{background:#f8fcfa radial-gradient(#deebe5 .8px,transparent .95px) 0 0/16px 16px;border:1px solid #dce9e5;border-radius:12px;display:grid;align-content:center;gap:6px;padding:5px 0 9px}
+.c2e-view svg{width:100%;height:auto;max-height:258px;display:block;user-select:none}
+.c2e-tags{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:.79rem}
+.c2e-tags span{color:var(--stroke);display:inline-flex;align-items:center;gap:5px}
+.c2e-tags span:before{content:"";display:block;height:5px;width:14px;background:currentColor;border-radius:4px}
+.c2e-side{display:grid;align-content:center;gap:12px}
+.c2e-controls{display:flex;gap:8px;align-items:center;min-width:0}
+.c2e-controls label{display:grid;min-width:0;flex:1;font-size:.83rem}
+.c2e-controls label span{display:flex;gap:2px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.c2e-controls output{color:var(--green);font-weight:650}
+.c2e-controls input[type=range]{width:100%;min-width:0;margin:0;height:28px;accent-color:var(--green);cursor:pointer;touch-action:pan-y}
+.c2e-controls button{border:1px solid #c6dbd4;padding:6px 9px;min-width:46px}
+.c2e-out{padding:11px 13px;border-radius:10px;background:#eaf7f2;color:#2f5555}
+.c2e-out b{color:#075d51;font-size:.98rem}
+.c2e-out p{font-size:.89rem;margin:5px 0}
+.c2e-out strong{font-size:.89rem;color:#086758}
+.c2e-hint{padding:10px 13px;border-radius:9px;background:#fff8eb;color:#465256}
+.c2e-hint b{display:block;color:#965413;margin-bottom:2px}
+.c2e-more{border:none;border-top:1px solid var(--line);padding:0;margin:15px 0 0;color:#385051}
+.c2e-more summary{cursor:pointer;color:var(--green);padding:10px 0 4px;font-weight:650;line-height:1.55}
+.c2e-more ol{padding-left:1.5rem;margin:6px 0 0}
+.c2e-more li+li{margin-top:4px}
+@container(max-width:599px){
+  .c2e-body{grid-template-columns:minmax(0,1fr);gap:10px;margin-block:10px}
+  .c2e-view svg{max-height:225px}
+  .c2e-side{gap:8px}
+}
+@container(max-width:335px){
+  .c2e button{padding-inline:5px;font-size:.83rem}
+  .c2e-controls{gap:6px}
+  .c2e-controls label{font-size:.79rem}
+  .c2e-tags{gap:10px}
+  .c2e-out b,.c2e-hint,.c2e-more{font-size:.87rem}
+  .c2e-out{padding:9px 11px}
+}
+
+/* Chapter workspace shares the original exam site's palette. */
+.c2-strip{width:100%;display:flex;text-align:left;justify-content:flex-start;gap:17px;margin:18px 0 0;padding:16px 21px;background:linear-gradient(106deg,#ecf8f4,#fff 80%);border-color:#c8e5dc}
+.c2-strip>.main{border-radius:9px}.c2-strip:hover{border-color:#178877}.c2-strip-title{display:flex;gap:15px;align-items:center}.c2-strip-title strong{color:#07594f;font-size:1.16rem}.c2-badge{display:grid;place-items:center;color:white;background:#126e60;border-radius:12px;width:44px;height:44px;flex:none}.c2-strip-status{color:#516b70;font-size:.91rem}.c2-strip-prog{margin-left:auto;white-space:nowrap;font-size:.87rem;color:#28565a;display:flex;gap:11px;align-items:center}.c2-strip-prog .track{width:100px}
+.c2-layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:24px;align-items:start}
+#c2nav{overflow:hidden;position:sticky;top:16px}
+.c2-cover{background:radial-gradient(ellipse at 99% 0,#1f8277,transparent 64%),#074e4a;color:white;padding:23px 22px}
+.c2-cover>div{font-size:.875rem;color:#c2efe1}.c2-cover h2{font-size:1.35rem;margin:3px 0 21px}.c2-cover .track{margin-top:7px;background:#ffffff38}.c2-cover .track i{background:#97ead3}
+.c2-road{padding:10px;display:grid;gap:3px}
+.c2-lesson{justify-content:start;gap:14px;color:#2c454c;font-weight:600;text-align:left;padding:10px 12px;line-height:1.5}
+.c2-lesson small{font-size:.82rem;margin-top:1px;color:#617378}.c2-index{display:grid;place-items:center;border-radius:50%;width:28px;height:28px;background:#f0f4f6;font-size:.86rem;color:#557078}
+.c2-lesson:hover{background:#f4f8f7}.c2-lesson.is-done .c2-index,.c2-lesson[aria-current]{background:#e4f4ee;color:#066252}.c2-lesson[aria-current] .c2-index{color:white;background:#087062}
+.c2-recall{border-top:1px solid var(--line);display:flex;justify-content:center;padding:15px}
+.c2-main,.c2-test{min-width:0;padding:26px 32px 24px;overflow-wrap:anywhere}
+.c2-top,.c2-flex,.c2-toolbar,.c2-transport,.c2-buttons,.c2-bottom,.c2-parts,.c2-exambar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.c2-top,.c2-flex,.c2-toolbar,.c2-exambar{justify-content:space-between}
+.c2-top,.c2-kicker{color:var(--green);font-size:.9rem;font-weight:600}
+.c2-kind{display:inline-flex;color:#925107;background:#fff3db;border-radius:7px;padding:3px 11px;font-size:.83rem}
+.c2-main h1{margin-top:7px;font-size:clamp(1.38rem,2.2vw,1.85rem);letter-spacing:.01em}.c2-lead{color:#4a636a;margin:8px 0 20px}
+.c2-mobile{display:none}
+.c2-board{background-color:#f5faf9;background-image:radial-gradient(#bcd8d6 0.75px,transparent .9px);background-size:15px 15px;border:1px solid #d6e6e5;border-radius:14px;overflow:hidden}
+.c2-toolbar{padding:14px 16px 0;gap:9px}.c2-readout{font-size:.93rem;color:#4a6970}.c2-readout b{font-size:1.08rem;color:#0a645b}
+.c2-tabs{display:inline-flex;background:#e4eeed;border-radius:10px;padding:4px;gap:3px;flex-wrap:wrap}.c2-tabs button{padding:6px 14px;color:#3b6063;border-radius:7px;font-size:.9rem;font-weight:600}.c2-tabs button[aria-pressed=true]{color:#006554;background:white;box-shadow:0 1px 4px #18393f20}
+.c2-canvas{display:block;width:100%;max-height:330px;user-select:none;-webkit-user-select:none}
+.c2-transport{border-top:1px solid #d5e6e4;background:#fff;padding:13px 16px}.c2-transport button:first-child{min-width:85px}.c2-transport label{font-size:.9rem;min-width:77px;color:#445f65}.c2-transport output{font-weight:700;color:var(--ink)}.c2-transport input{flex:1;min-width:78px;max-width:100%;cursor:pointer;touch-action:pan-y}.c2-transport .border{min-width:62px}
+.c2-board input[type=range]{accent-color:#087565;height:24px;padding:0;margin:0}
+.c2-parts{margin:14px 0 8px;gap:9px}.c2-parts button{border:1px solid #dbe6e7;border-radius:9px;color:#2c484d;background:white;padding:7px 13px;font-size:.94rem;flex:1;white-space:nowrap}
+.c2-parts i{width:10px;height:10px;border-radius:3px;background:var(--tone)}
+.c2-parts button:hover,.c2-parts button[aria-pressed=true]{border-color:var(--tone);color:var(--tone);background:color-mix(in srgb,var(--tone) 5%,white)}
+.c2-caption{padding:11px 15px;background:#f1f7f6;color:#355c5d;border-radius:9px;margin:12px 0;font-size:.96rem}
+.c2-joints{display:grid;align-items:center;gap:12px;grid-template-columns:1.65fr 1fr;padding:12px 20px}.c2-joints svg{width:100%}.c2-joints label{display:block;font-size:.93rem}.c2-joints output{float:right;color:var(--green)}.c2-joints input{width:100%}.c2-joints label:has(:disabled){opacity:.45}.c2-joints+.c2-toolbar{border-top:1px solid #d5e6e4;background:white;padding:13px 18px}
+.c2-reading{margin:24px 0;line-height:1.82}.c2-main h3,.c2-test h3{font-size:1.1rem}.c2-reading ol{padding-left:1.5em}.c2-reading li{margin:6px 0}.c2-reading summary,.c2-list summary{color:var(--green);font-weight:600;cursor:pointer}.c2-reading details{border-left:3px solid #89c6b7;padding:5px 0 5px 14px}
+.c2-equation{margin:13px 0;text-align:center;padding:12px 6px;border-radius:10px;color:#075851;background:#e9f5f0;font-size:1.17rem;font-weight:650}
+#c2task{scroll-margin-top:15px}#c2task>h3{margin-top:17px}#c2task>.c2-flex{padding-top:18px;border-top:1px solid var(--line)}
+.c2-switch{padding:7px 12px;font-size:.9rem;border-radius:9px;background:#f2f6f7;color:#3b5359;font-weight:500}.c2-switch[aria-pressed=true]{background:var(--green);color:white}.c2-switch:hover:not([aria-pressed=true]){background:#e1f3ef}
+.c2-buttons{gap:9px;margin:9px 0}.c2-buttons .link{padding:6px 9px}.c2-question{padding-top:13px;margin:8px 0}.c2-question .c2-flex small{font-size:.86rem}.c2-question h3{font-weight:550;line-height:1.75;margin:8px 0 16px}
+.c2-problem{width:100%;max-width:520px;margin:auto;display:block;background:#f4f8f8;border-radius:12px}.c2-opts{display:grid;gap:10px;margin:16px 0}
+.c2-opt,.c2-ident>div{display:flex;align-items:center;gap:9px;cursor:pointer}
+.c2-opt input{width:18px;height:18px;flex:none;accent-color:#077364;margin:0}.c2-opts .c2-opt{border-radius:10px;border:1px solid var(--line);padding:11px 14px}.c2-opts .c2-opt:has(:checked){border-color:#78bbaa;background:#edf9f4}
+.c2-question input[type=text],.c2-question textarea{border-radius:9px;padding:10px 12px;border:1px solid #becfd2;width:100%;display:block;margin-top:6px;font-size:1rem;background:white}.c2-question textarea{resize:vertical;margin-bottom:16px;min-height:82px}.c2-question input:disabled,.c2-question textarea:disabled{background:#f4f7f8;color:#345559;opacity:1}
+.c2-values,.c2-ident{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:15px 0;font-size:.95rem}.c2-ident{grid-template-columns:repeat(3,1fr);gap:8px}.c2-ident>div{padding:10px;background:#f3f7f7;flex-wrap:wrap;justify-content:center;font-size:.91rem}.c2-paper{font-size:.94rem}
+.c2-feedback,.c2-hint,.c2-examhead{background:#fff7e9;color:#724219;border-radius:12px;padding:15px 18px;margin:16px 0;line-height:1.7}.c2-feedback p,.c2-hint p{margin:5px 0}
+.c2-feedback.pass,.c2-examhead{background:#edf8f4;color:#164f48}.c2-examhead h2{margin-top:7px}.c2-examhead .main{margin-right:15px}
+.c2-bottom{border-top:1px solid var(--line);margin-top:24px;padding-top:18px}
+.c2-history{width:100%;display:flex;text-align:left;justify-content:space-between;padding:10px 2px;border-bottom:1px solid var(--line);border-radius:0}.c2-history small{white-space:nowrap}.c2-list,.c2-follow{margin:17px auto}
+.c2-test{max-width:870px;margin:auto}.c2-exambar{position:sticky;top:0;z-index:5;background:white;padding:12px 0;border-bottom:1px solid var(--line)}.c2-exambar b{font-size:1.2rem;color:#9d5210}.c2-test .c2-question+.c2-question{border-top:1px solid var(--line);margin-top:24px}
+@media(min-width:791px) and (max-width:960px){.bar nav{gap:12px}.bar nav button svg{display:none}.bar nav button{white-space:nowrap}}
+@media(max-width:1050px){.c2-strip-status{display:none}.c2-layout{grid-template-columns:232px minmax(0,1fr);gap:16px}.c2-main{padding:21px}.c2-lesson{gap:10px;padding:10px 6px}}
+@media(max-width:860px){#c2nav,.c2-kind{display:none}.c2-mobile{display:inline-flex}.c2-layout{display:block}.c2-strip-prog .track{display:none}}
+@media(max-height:740px){#c2nav{position:static}}
+@media(max-width:700px){.c2-strip{padding:13px;gap:12px}.c2-strip-title{display:grid;gap:0;text-align:left;font-size:.89rem}.c2-strip-prog{display:none}.c2-strip .main{margin-left:auto}.c2-main,.c2-test{padding:17px}.c2-tabs button{padding:6px 10px}.c2-joints{grid-template-columns:1fr}.c2-joints svg{max-height:215px}.c2-ident{grid-template-columns:1fr}.c2-ident>div{justify-content:space-around}.c2-values{grid-template-columns:repeat(2,1fr)}.c2-exambar h2{font-size:1rem}.c2-main h3,.c2-test h3{font-size:1rem}}
+@media(max-width:560px){
+ .c2-strip-title strong{font-size:1rem}.c2-strip-title span{font-size:.84rem}.c2-badge{display:none}.c2-strip .main,.c2-main .main,.c2-main .border{padding:8px 12px;white-space:nowrap}
+ .c2-transport{padding:10px 12px;gap:8px;justify-content:space-between}.c2-transport input{order:3;flex-basis:100%}.c2-transport button:first-child{min-width:60px}.c2-transport label{min-width:65px}.c2-toolbar{padding:10px 9px 0}.c2-tabs{gap:2px;padding:3px}.c2-tabs button{font-size:.85rem;padding:6px 8px}.c2-readout,.c2-readout b{font-size:.83rem}.c2-parts{gap:5px}.c2-parts button{font-size:.87rem;padding:8px 5px;gap:4px}.c2-parts i{width:8px;height:8px}.c2-main .c2-top{font-size:.86rem;gap:6px}
+ .c2-main .c2-transport button{padding:6px 9px;min-width:0}.c2-main .c2-transport button:first-child svg{display:none}
+ .c2-bottom,.c2-exambar{gap:7px}.c2-bottom .main,.c2-bottom .border{font-size:.9rem}.c2-exambar b{font-size:1rem}
+ .bar nav{gap:0}.bar nav button{white-space:nowrap;font-size:clamp(.75rem,3.45vw,.9rem)}.bar nav em{display:none}
+}
+@media(max-width:370px){.c2-main,.c2-test{padding:12px}.c2-top .link{gap:2px;font-size:.83rem}.c2-readout{display:none}.c2-strip .main{font-size:.83rem}.c2-main .c2-switch{font-size:.84rem}.c2-main .c2-transport{padding:9px 7px}}
+.c2-mobile-head{justify-content:space-between;align-items:center;font-size:.9rem;padding-bottom:10px;margin-bottom:12px;color:#23484b;border-bottom:1px solid var(--line)}
+.c2-mobile-head span{font-size:.86rem;color:#4b6a6c}
+@media(max-width:860px){.c2-main .c2-mobile-head{display:flex}}
+@media(max-width:360px){.c2-main .c2-mobile-head{font-size:.84rem}.c2-mobile-head span{font-size:.8rem}}
 </style>
 </head>
 <body>
@@ -2333,6 +2533,978 @@ function mountSolution(q){
 document.addEventListener('visibilitychange',()=>{if(document.hidden)walk?.pause()});
 
 
+// Slider-crank with horizontal guide. AB = r, BC = l, yC = yA.
+// Pick the root with C to the right of B, hence AC = r cos(t) + sqrt(l²-r² sin²(t)).
+function ch2SliderPose(deg) {
+  const t = Math.PI*deg/180, dx=60*Math.cos(t), dy=60*Math.sin(t);
+  return {bx:dx,by:dy,cx:dx+Math.sqrt(200**2-dy**2)};
+}
+function mountCh2Primer(el) {
+  const parts=[
+    ['机架','#536b78','支座和导轨虽然分开画，彼此没有相对运动，属于同一个机架。数活动构件时要排除它。'],
+    ['曲柄','#008173','曲柄 AB 绕固定点 A 转动。给它一个转角，看看滑块 C 的位置能否确定。'],
+    ['连杆','#3565ac','连杆 BC 两端分别绕 B、C 相对转动。它既移动又改变方向，两孔中心距始终为 200 mm。'],
+    ['滑块','#b76815','滑块沿水平导轨往复运动。C 处有一个转动副，滑块与机架之间还有一个移动副。']
+  ];
+  let deg=54, simple=false, select=-1, speed=1, frame=0, time=0, dragging=false;
+  el.innerHTML=`<div class="c2-board">
+    <div class="c2-toolbar"><div class="c2-tabs"><button data-sim="solid" aria-pressed="true">机构模型</button><button data-sim="sketch" aria-pressed="false">运动简图</button></div><span class="c2-readout">AC <b data-length></b> mm</span></div>
+    <svg viewBox="0 0 680 298" class="c2-canvas" aria-label="曲柄滑块机构。拖动 B 点或使用下方转角滑杆">
+    <defs>
+     <pattern id="c2hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(43)"><path d="M0 0V8" stroke="#728b91" stroke-width="2.6"/></pattern>
+     <linearGradient id="c2shaft" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#a7b9c0"/><stop offset=".48" stop-color="#edf6f6"/><stop offset="1" stop-color="#84979f"/></linearGradient>
+     <linearGradient id="c2piston" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ffdb97"/><stop offset=".26" stop-color="#f5b861"/><stop offset="1" stop-color="#cf762a"/></linearGradient>
+     <radialGradient id="c2pin"><stop stop-color="white"/><stop offset=".67" stop-color="#dbe8e8"/><stop offset=".77" stop-color="#8fa3ac"/><stop offset=".94" stop-color="#eff6f6"/><stop offset="1" stop-color="#344858"/></radialGradient>
+    </defs><g data-scene></g></svg>
+    <div class="c2-transport"><button class="main compact" data-sim="play">${icon('play',15,true)}播放</button><label>转角 <output></output></label><input type="range" aria-label="曲柄转角" min="0" max="360" value="54" step="0.1"><button class="border compact" aria-label="切换转速" data-sim="speed">1×</button><button class="link" data-sim="reset">复位</button></div></div>
+    <div class="c2-parts">${parts.map(([name,col],i)=>`<button data-part="${i}" style="--tone:${col}" aria-pressed="false"><i></i>${name}</button>`).join('')}</div>
+    <div class="c2-caption" aria-live="polite"></div>`;
+  const find=s=>el.querySelector(s), svg=find('svg.c2-canvas'), scene=find('[data-scene]'), slider=find('input'),play=find('[data-sim=play]');
+  const circle=(x,y,r,f,c,w=2)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${c}" stroke-width="${w}"/>`;
+  const label=(x,y,s)=>`<text x="${x}" y="${y}" font-size="22" text-anchor="middle" font-weight="700" fill="#183a44" stroke="#f4f9f8" stroke-width="5" paint-order="stroke">${s}</text>`;
+  const pin=(x,y)=>simple?circle(x,y,7,'#fff','#1d404a',3):circle(x,y,12,'url(#c2pin)','#364f5c')+circle(x,y,4,'#466372','#d5e1e6',1.5);
+  function draw(){
+    const p=ch2SliderPose(deg), ax=156, y=146, bx=ax+1.5*p.bx, by=y-1.5*p.by,c=ax+1.5*p.cx;
+    const group=(i,s)=>`<g data-part="${i}" opacity="${select===-1||select===i?1:0.29}" style="cursor:pointer">${s}</g>`;
+    const link=(x1,y1,x2,y2,n)=>{
+      const d=Math.hypot(x2-x1,y2-y1),angle=Math.atan2(y2-y1,x2-x1)*180/Math.PI;
+      const color=parts[n][1], outline=n===1?'#00594e':'#234674';
+      const body=simple?`<path d="M0 0H${d}" stroke="${color}" stroke-linecap="round" stroke-width="6"/>`:
+      `<path d="M0 0H${d}" stroke="${outline}" stroke-width="32"/><path d="M0 0H${d}" stroke="${color}" stroke-width="28"/>
+       <path d="M12 -10H${d-12}" stroke="#ffffff69" stroke-width="3"/>
+       <rect x="22" y="-6" width="${d-44}" height="13" rx="6.5" fill="${outline}" stroke="#ffffff52"/>
+       ${circle(0,0,21,color,outline)}${circle(d,0,21,color,outline)}`;
+      return group(n,`<g transform="translate(${x1} ${y1}) rotate(${angle})">${body}</g>`);
+    };
+    const rail=simple?`<path d="M308 124H618M308 168H618M127 174H185M156 146L137 174H175Z" fill="none" stroke="#4f6875" stroke-width="3"/><path d="M308 111h310v12H308zM308 169h310v12H308zM127 175h58v12H127z" fill="url(#c2hatch)"/>`:
+    `<path d="M118 201L130 139 Q156 102 182 139L194 201Z" fill="#93abb2" stroke="#4e6671" stroke-width="3"/><rect x="103" y="199" width="106" height="14" rx="4" fill="url(#c2shaft)" stroke="#5a7580" stroke-width="2"/><path d="M103 214H209V226H103Z" fill="url(#c2hatch)"/>
+    ${[100,177].map(h=>`<rect x="303" y="${h}" width="316" height="15" rx="3" fill="url(#c2shaft)" stroke="#5a7580" stroke-width="2"/>${[315,607].map(x=>circle(x,h+7.5,3,'#4a626d','#50646e')).join('')}`).join('')}
+    <path d="M303 192H619V203H303Z" fill="url(#c2hatch)"/>`;
+    scene.innerHTML=`<path d="M31 146H649" stroke="#81999f" stroke-width="1.5" stroke-dasharray="13 5 2 5"/>${circle(ax,y,90,'none','#9abfba',1.6).replace('<circle','<circle stroke-dasharray="5 6"')}
+    ${group(0,rail)}
+    ${group(3,simple?`<rect x="${c-32}" y="124" width="64" height="44" fill="#fff4d9" stroke="#b76713" stroke-width="4"/>`:`<rect x="${c-43}" y="115" width="86" height="62" rx="7" fill="url(#c2piston)" stroke="#945522" stroke-width="2.4"/><path d="M${c+29} 116v60m-6 -60v60" stroke="#98501f" stroke-width="3"/>`)}
+    ${link(ax,y,bx,by,1)}${link(bx,by,c,y,2)}${pin(ax,y)}${pin(bx,by)}${pin(c,y)}
+    ${label(ax-31,140,'A')}${label(bx+(by>y? -32:0),by+(by<=y?-27:18),'B')}${label(c,y+64,'C')}
+    <path d="M156 250V278 M${c} 222V278 M156 268H${c}" fill="none" stroke="#6f9394" stroke-width="1.6"/>
+    <path d="M156 268l12 -4v8Z M${c} 268l-12 -4v8Z" fill="#6f9394"/>
+    <circle data-crank cx="${bx}" cy="${by}" r="27" stroke="#087464" stroke-width="2" stroke-dasharray="4 5" fill="transparent" style="cursor:grab;touch-action:none"/>`;
+    slider.value=deg;find('output').textContent=Math.round(deg)+'°';find('[data-length]').textContent=p.cx.toFixed(1);
+  }
+  function description(){
+    el.querySelectorAll('button[data-part]').forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.dataset.part===select)));
+    find('.c2-caption').textContent=select>=0?parts[select][2]:simple?'简图保留 A、B、C 的相对位置和导路方向。圆圈表示转动副，矩形与平行线表示滑块和导轨。':'拖动 B 点，或点播放。再点选一个构件，观察它和相邻构件之间怎样运动。';
+  }
+  function pause(){cancelAnimationFrame(frame);frame=0;play.innerHTML=icon('play',15,true)+'播放'}
+  function loop(t){deg=(deg+Math.min(64,t-time)*.05*speed)%360;time=t;draw();frame=requestAnimationFrame(loop)}
+  function setMode(value){simple=value;for(const btn of el.querySelectorAll('[data-sim=solid],[data-sim=sketch]'))btn.setAttribute('aria-pressed',String((btn.dataset.sim==='sketch')===simple));select=-1}
+  const ac=new AbortController(), listen=(e,k,fn)=>e.addEventListener(k,fn,{signal:ac.signal});
+  listen(slider,'input',()=>{pause();deg=+slider.value;draw()});
+  listen(el,'click',e=>{
+    const part=e.target.closest('[data-part]'),cmd=e.target.closest('[data-sim]')?.dataset.sim;
+    if(part){const i=Number(part.dataset.part);select=select===i?-1:i}
+    else if(cmd==='solid'||cmd==='sketch')setMode(cmd==='sketch');
+    else if(cmd==='reset'){pause();speed=1;deg=54;setMode(false);find('[data-sim=speed]').textContent='1×'}
+    else if(cmd==='speed'){speed=({1:2,2:0.5,0.5:1})[speed];find('[data-sim=speed]').textContent=speed+'×'}
+    else if(cmd==='play'){if(frame)pause();else{play.textContent='暂停';time=performance.now();frame=requestAnimationFrame(loop)}}
+    else return;
+    draw();description();
+  });
+  listen(svg,'pointerdown',e=>{if(!e.target.hasAttribute('data-crank'))return;pause();dragging=true;svg.setPointerCapture(e.pointerId)});
+  listen(svg,'pointermove',e=>{
+    if(!dragging||!svg.hasPointerCapture(e.pointerId))return;
+    const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+    deg=(Math.atan2(146-p.y,p.x-156)*180/Math.PI+360)%360;draw();
+  });
+  listen(svg,'lostpointercapture',()=>dragging=false);
+  listen(document,'visibilitychange',()=>{if(document.hidden)pause()});
+  draw();description();return ()=>{pause();ac.abort()};
+}
+// A free planar body has x, y and theta. Smooth line contact removes only y.
+function mountCh2Pairs(el){
+  const types=[
+    ['自由构件',[1,1,1],'在平面内定位一块刚体，需要指定一个点的横、纵坐标，再指定刚体的方向。'],
+    ['转动副',[0,0,1],'转轴固定圆心的位置，构件只能相对转动。轴与轴孔是面接触，图上虽画成圆圈，仍属于低副。'],
+    ['移动副',[1,0,0],'导路固定了滑块的高度与方向，只允许沿导路滑动。两个独立限制，构成一个低副。'],
+    ['高副',[1,0,1],'圆盘与水平面保持光滑线接触，圆心高度固定。允许相对滑动时，平移与自转可以独立改变。']
+  ];
+  let k=0;
+  function paint(){
+    const [x,y,t]=Array.from(el.querySelectorAll('input'),r=>+r.value);
+    el.querySelectorAll('output').forEach((o,i)=>o.textContent=[x,y,t][i]+(i===2?'°':' mm'));
+    el.querySelector('svg').innerHTML=`<defs><pattern id="c2fixed" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#82989a" stroke-width="3"/></pattern></defs>
+    <path d="M28 120H474 M250 15V223" stroke="#91aaac" stroke-width="1.5" stroke-dasharray="8 6"/>
+    ${k===1?'<path d="M250 120L213 198H287Z" fill="#ccdbe0" stroke="#4d6672" stroke-width="3"/><path d="M192 198H308v18H192Z" fill="url(#c2fixed)"/>':''}
+    ${k===2||k===3?'<path d="M40 176H460v16H40Z" fill="url(#c2fixed)"/><path stroke="#415563" stroke-width="4" d="M40 176H460"/>':''}
+    ${k===2?'<path d="M40 48H460v16H40Z" fill="url(#c2fixed)"/><path stroke="#415563" stroke-width="4" d="M40 64H460"/>':''}
+    <g transform="translate(${250+x} ${120-y}) rotate(${-t})" stroke="#086b5d" stroke-width="4" fill="#b2e5d6">
+    ${k===2?'<rect x="-68" y="-54" width="136" height="108" rx="2"/>':'<circle r="54"/>'}
+    <path d="M0 0H48"/><circle r="8" fill="white"/><circle cx="38" r="5" fill="#d9842e" stroke="#a45714" stroke-width="2"/></g>
+    ${k===3?`<circle cx="${250+x}" cy="175" r="6" fill="#cc6c10"/>`:''}`;
+  }
+  function render(){
+    const [name,allowed,why]=types[k],free=allowed.reduce((a,v)=>a+v,0);
+    el.innerHTML=`<div class="c2-board"><div class="c2-toolbar"><div class="c2-tabs">${types.map(([s],i)=>`<button data-pair="${i}" aria-pressed="${k===i}">${s}</button>`).join('')}</div></div>
+      <div class="c2-joints"><svg viewBox="0 0 500 240" role="img" aria-label="${name}"></svg><div>
+      ${['水平 x','竖直 y','转角 θ'].map((title,i)=>`<label>${title}<output></output><input aria-label="${title}" type="range" min="-${[132,50,180][i]}" max="${[132,50,180][i]}" value="${allowed[i]*[35,18,36][i]}" ${disabled(!allowed[i])}></label>`).join('')}</div></div>
+      <div class="c2-toolbar"><b>${name}</b><span>保留 <b>${free}</b> 个自由度　引入 <b>${3-free}</b> 个约束</span></div></div>
+      <div class="c2-caption" aria-live="polite">${why}</div>`;
+    paint();
+  }
+  el.onclick=e=>{const a=e.target.closest('[data-pair]');if(a){k=+a.dataset.pair;render()}};
+  el.oninput=paint;render();return ()=>{el.onclick=el.oninput=null};
+}
+
+// A = (0,0), D = (a,0). Calculations use a right-handed frame; invert y only in SVG.
+// For the closed chain, project BC onto BD. Its normal component is positive
+// on the assembly branch shown. |b-c| < a-r <= BD <= a+r < b+c keeps h > 0.
+function mountCh2Motion(el, onExplore) {
+  const a=242, r=74, b=207, c=124, rad=Math.PI/180, start=68;
+  const A=[0,0], D=[a,0];
+  function pose(theta, beta) {
+    const B=[r*Math.cos(theta*rad),r*Math.sin(theta*rad)];
+    if(beta!==undefined) return {B,C:[B[0]+b*Math.cos(beta*rad),B[1]+b*Math.sin(beta*rad)],beta};
+    const d=Math.hypot(a-B[0],B[1]), u=(a-B[0])/d, v=-B[1]/d;
+    const p=(b*b-c*c+d*d)/(2*d), h=Math.sqrt(b*b-p*p);
+    const C=[B[0]+p*u-h*v,B[1]+p*v+h*u];
+    return {B,C,beta:Math.atan2(C[1]-B[1],C[0]-B[0])/rad};
+  }
+  // The two extrema of |AC| occur when AB and BC align, so |AC| = b ± r.
+  function limit(length) {
+    const x=(length*length-a*a-c*c)/(2*a);
+    return [a+x,Math.sqrt(c*c-x*x)];
+  }
+  const endpoints=[limit(b+r),limit(b-r)];
+  const cases=[
+    {n:4,l:6,title:'刚架',detail:'加装 AC 后形成两个三角形。A、C 各有三个构件共轴，各计两个转动副。再算上 B 和 D，共六个低副。'},
+    {n:3,l:4,title:'四杆机构',detail:'A、D 固定，C 只能沿蓝色虚线摆动。在图示装配方式下，给定 AB 的转角就能确定其余杆的位置。'},
+    {n:2,l:2,title:'开链',detail:'保持 AB 不动，拖动 C。给定一个角还不能确定末端位置。播放时仅改变 AB 的转角，BC 的方向保持不变。'}
+  ];
+  const node=document.createElement('div');
+  node.className='c2m';
+  const glyph=s=>`<svg width="15" height="15" aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="${s}"/></svg>`;
+  const slider=(key,label,min,max)=>`<label class="c2m-angle">
+    <span>${label} <output></output></span>
+    <input type="range" min="${min}" max="${max}" step="0.1" aria-label="${label}（度）" data-angle="${key}">
+  </label>`;
+  node.innerHTML=`
+    <div class="c2m-tabs" role="group" aria-label="结构配置">
+      <button type="button" data-f="2">拆下 CD</button>
+      <button type="button" data-f="1">完整四杆</button>
+      <button type="button" data-f="0">加装 AC</button>
+    </div>
+    <div class="c2m-grid">
+      <div class="c2m-board">
+        <svg class="c2m-stage" role="img" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div class="c2m-key" role="group" aria-label="点选高亮构件"></div>
+      </div>
+      <div class="c2m-panel">
+        <div class="c2m-counts" aria-live="polite"></div>
+        <div class="c2m-tune">
+          ${slider('theta','AB 转角',0,360)}
+          ${slider('beta','BC 方向角',-10,60)}
+          <div class="c2m-info"></div>
+        </div>
+        <div class="c2m-tools">
+          <button type="button" class="c2m-run"></button>
+          <select aria-label="演示速度"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+          <button type="button" class="c2m-reset">${glyph('M3 3h2v2a8 8 0 1 1-2.8 7h2.1a6 6 0 1 0 1.4-5H9v2H3Z')}复位</button>
+        </div>
+      </div>
+    </div>
+    <div class="c2m-tip"></div>`;
+  el.replaceChildren(node);
+  const get=s=>node.querySelector(s), stage=get('.c2m-stage'), key=get('.c2m-key');
+  const thetaInput=get('[data-angle=theta]'), betaInput=get('[data-angle=beta]');
+  const run=get('.c2m-run'), speed=get('select');
+  const colors={AB:'#c56d0a',BC:'#07806e',CD:'#3669b1',AC:'#b34e58',base:'#456168'};
+  let f=1,theta=start,beta=pose(start).beta,focus='',drag=null,raf=0,previous=null;
+  const explored=new Set();
+  function explore(){
+    if(!explored.has(f)){explored.add(f);onExplore?.(String(f));}
+  }
+  function circle([x,y],R,props){
+    return `<circle cx="${x}" cy="${-y}" r="${R}" ${props}/>`;
+  }
+  function support([x]){
+    return `<g transform="translate(${x} 0)" fill="#e3eeeb" stroke="${colors.base}" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M-22 27L0 -8L22 27Z"/><path d="M-29 27H29m-48 0-8 9m21-9-8 9m21-9-8 9m21-9-8 9"/></g>`;
+  }
+  function rod(name,[x,y],[X,Y]){
+    const d=`M${x} ${-y} L${X} ${-Y}`;
+    return `<g stroke-linecap="round" fill="none" data-member="${name}">
+      <path d="${d}" stroke="${colors[name]}" stroke-width="17"/>
+      <path d="${d}" stroke="#fff" stroke-opacity=".42" stroke-width="2.2" stroke-dasharray="10 6"/></g>`;
+  }
+  function pin(name,pt,active){
+    return `<g ${active?'data-pivot="'+name+'"':''}>
+      ${active?circle(pt,23,'fill="transparent" stroke="#087865" stroke-width="2" stroke-dasharray="3 4"'):''}
+      ${circle(pt,16,'fill="#fff" stroke="#24434b" stroke-width="3"')}
+      <text x="${pt[0]}" y="${-pt[1]+7}" text-anchor="middle" font-size="20" font-weight="700" fill="#193b43">${name}</text>
+    </g>`;
+  }
+  function draw(){
+    const {B,C,beta:bc}=pose(theta,f===2?beta:undefined);
+    // With BC at a fixed angle, B and C trace two circles of equal radius.
+    // Frame both circles with a constant margin while the crank turns.
+    if(f===2){
+      const x=C[0]-B[0],y=C[1]-B[1];
+      stage.setAttribute('viewBox',[-108,-108-Math.max(0,y),216+x,216+Math.abs(y)].join(' '));
+    }
+    let paths='';
+    if(f>0){
+      const track='stroke-width="2" stroke-dasharray="6 5" fill="none"';
+      paths=circle(A,r,track+' stroke="#d79c55"');
+      const [P,Q]=endpoints;
+      paths+=f===2?circle([C[0]-B[0],C[1]-B[1]],r,track+' stroke="#57a493"'):
+        `<path ${track} stroke="#5082bd" d="M${P[0]} ${-P[1]} A${c} ${c} 0 0 0 ${Q[0]} ${-Q[1]}"/>`;
+    }
+    stage.innerHTML=paths+
+      '<g data-member="base">'+support(A)+(f===2?'':support(D)+'<path d="M22 27H220" stroke="#6a8688" stroke-width="2.5"/>')+'</g>'+
+      (f===0?rod('AC',A,C):'')+(f===2?'':rod('CD',C,D))+rod('BC',B,C)+rod('AB',A,B)+
+      pin('A',A,false)+pin('B',B,f!==0)+pin('C',C,f===2)+(f===2?'':pin('D',D,false));
+    if(focus) stage.querySelectorAll('[data-member]').forEach(g=>{if(g.dataset.member!==focus)g.setAttribute('opacity','0.2')});
+    thetaInput.value=theta;
+    betaInput.value=bc;
+    for(const [input,value] of [[thetaInput,theta],[betaInput,bc]]) {
+      const txt=Number(value.toFixed(1))+'°';
+      input.parentElement.querySelector('output').textContent=txt;
+      input.setAttribute('aria-valuetext',txt);
+    }
+  }
+  function playLabel(){
+    run.innerHTML=!f?'已锁定':raf?glyph('M4 3h4v14H4zM12 3h4v14h-4z')+'暂停':glyph('M4 2L18 10L4 18Z')+'播放';
+  }
+  function pause(){
+    cancelAnimationFrame(raf);raf=0;previous=null;
+    playLabel();
+  }
+  function frame(t){
+    if(!node.isConnected){pause();return;}
+    if(previous!=null) theta=(theta+Math.min(t-previous,80)*.05*Number(speed.value))%360;
+    previous=t;
+    draw();
+    raf=requestAnimationFrame(frame);
+  }
+  function configure(next){
+    pause();
+    drag=null;focus='';
+    if(next===2) beta=pose(theta).beta;
+    if(next===0) theta=start;
+    f=next;
+    const {n,l,title,detail}=cases[f];
+    node.querySelectorAll('[data-f]').forEach(tab=>tab.setAttribute('aria-pressed',String(Number(tab.dataset.f)===f)));
+    stage.setAttribute('viewBox','-110 -162 410 274');
+    stage.setAttribute('aria-label',title+'。'+detail);
+    get('.c2m-counts').innerHTML=`<div><span>活动件 n <b>${n}</b></span><span>低副 Pₗ <b>${l}</b></span><span>高副 Pₕ <b>0</b></span></div>
+      <strong>F = 3 × ${n} − 2 × ${l} − 0 = <b>${3*n-2*l}</b></strong>`;
+    get('.c2m-tip').innerHTML='<b>'+title+'</b>'+detail;
+    thetaInput.disabled=run.disabled=speed.disabled=f===0;
+    betaInput.parentElement.hidden=f!==2;
+    get('.c2m-info').textContent=['AC 长度固定，转角锁定。点图例高亮各杆。','拖动 B 调整转角，从水平向右起逆时针计。点图例可高亮构件。','两角均从水平向右起逆时针计。BC 仅演示部分角度。'][f];
+    key.innerHTML=[['base','机架'],['AB','AB'],['BC','BC'],...(f===2?[]:[['CD','CD']]),...(f===0?[['AC','AC']]:[])].map(([k,t])=>
+      `<button type="button" title="高亮${t}" style="--rod:${colors[k]}" aria-pressed="false" data-rod="${k}">${t}</button>`).join('');
+    playLabel();draw();
+  }
+  node.querySelectorAll('[data-f]').forEach(tab=>tab.onclick=()=>{
+    if(f!==Number(tab.dataset.f)){configure(Number(tab.dataset.f));explore();}
+  });
+  key.onclick=e=>{
+    const btn=e.target.closest('[data-rod]');
+    if(!btn)return;
+    focus=focus===btn.dataset.rod?'':btn.dataset.rod;
+    key.querySelectorAll('button').forEach(item=>item.setAttribute('aria-pressed',String(item.dataset.rod===focus)));
+    draw();explore();
+  };
+  run.onclick=()=>{
+    if(raf) pause();
+    else {raf=requestAnimationFrame(frame);playLabel();explore();}
+  };
+  get('.c2m-reset').onclick=()=>{
+    speed.value='1';theta=start;configure(1);
+  };
+  for(const input of [thetaInput,betaInput]) input.oninput=()=>{
+    pause();
+    if(input===thetaInput)theta=Number(input.value);else beta=Number(input.value);
+    draw();explore();
+  };
+  stage.onpointerdown=e=>{
+    const pin=e.target.closest('[data-pivot]');
+    if(!pin||drag||e.button!==0)return;
+    pause();
+    // C changes the viewBox, so use the initial scale for the full gesture.
+    drag={id:e.pointerId,name:pin.dataset.pivot,toModel:stage.getScreenCTM().inverse()};
+    stage.setPointerCapture(e.pointerId);
+    explore();
+  };
+  stage.onpointermove=e=>{
+    if(!drag||e.pointerId!==drag.id)return;
+    const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(drag.toModel);
+    const [x,y]=drag.name==='B'?A:pose(theta,beta).B;
+    if(Math.hypot(-pt.y-y,pt.x-x)<4)return;
+    const angle=Math.atan2(-pt.y-y,pt.x-x)/rad;
+    if(drag.name==='B')theta=(angle+360)%360;
+    else beta=Math.max(-10,Math.min(60,angle));
+    draw();
+  };
+  stage.onpointerup=stage.onpointercancel=stage.onlostpointercapture=e=>{
+    if(e.pointerId===drag?.id)drag=null;
+  };
+  const hide=()=>{if(document.hidden)pause()};
+  document.addEventListener('visibilitychange',hide);
+  configure(1);
+  return ()=>{pause();document.removeEventListener('visibilitychange',hide);node.remove()};
+}
+
+// Three independent, offline experiments for §2.3. All coordinates are local to the SVG.
+function mountCh2Special(el, onExplore) {
+  const topics = {hinge:'复合铰链',roller:'局部自由度',virtual:'虚约束'};
+  const defaults = {
+    hinge:{m:3},
+    roller:{cam:35,spin:20,merged:0},
+    virtual:{angle:67,extra:1}
+  };
+  const state = JSON.parse(JSON.stringify(defaults));
+  let topic='hinge', frame=0, previous=0, direction=1;
+  const explored = new Set();
+  const teal='#08776a', ink='#234650', blue='#366caa', amber='#bb630e', guide='#829b9c';
+  const rad=Math.PI/180;
+  const pt=([x,y])=>x+','+y;
+  const line=([x,y],[u,v],color=ink,w=2,dash='') =>
+    '<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+color+'" stroke-width="'+w+'" stroke-linecap="round"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>';
+  const disc=([x,y],r,stroke=ink,fill='#fff',w=2)=>
+    '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="'+stroke+'" stroke-width="'+w+'" fill="'+fill+'"/>';
+  const label=([x,y],s,c=ink,size=18,anchor='middle')=>
+    '<text x="'+x+'" y="'+y+'" font-size="'+size+'" font-weight="600" fill="'+c+'" text-anchor="'+anchor+'" dominant-baseline="central">'+s+'</text>';
+  const pin=(p,c=ink)=>disc(p,7,c,'white',2.4)+disc(p,2,c,c,1);
+  const bar=(p,q,c=teal,fill='#a3e1d2',width=17)=>
+    line(p,q,c,width)+line(p,q,fill,width-4);
+  const fixed=([x,y])=>'<path d="M'+x+' '+y+'l-14 22h28Z" fill="#e2ecea" stroke="'+ink+'" stroke-width="2" stroke-linejoin="round"/>'
+    +line([x-19,y+22],[x+19,y+22])+[-12,-4,4,12].map(i=>line([x+i,y+23],[x+i-6,y+29],ink,1.5)).join('');
+  const lead=points=>'<polyline points="'+points.map(pt).join(' ')+'" stroke="'+guide+'" stroke-width="1.6" stroke-linejoin="round" fill="none"/>';
+  const pair=(a,b,chosen)=>'<div class="c2s-choice">'+[a,b].map((name,i)=>
+    '<button type="button" data-change="'+i+'" aria-pressed="'+(chosen===i)+'">'+name+'</button>').join('')+'</div>';
+  const slider=(name,caption,min,max,val)=>'<label class="c2s-range"><span>'+caption+'<output data-read="'+name+'">'+val+'°</output></span>'
+    +'<input type="range" min="'+min+'" max="'+max+'" value="'+val+'" data-field="'+name+'"></label>';
+  const play=()=>'<button type="button" class="c2s-play" data-action="play" aria-pressed="false"></button>';
+  el.innerHTML='<div class="c2s"><div class="c2s-tabs" role="group" aria-label="选择特殊情况">'+
+    Object.entries(topics).map(([id,title])=>'<button type="button" data-topic="'+id+'">'+title+'</button>').join('')+
+    '</div><div class="c2s-layout"><div class="c2s-plate"><svg viewBox="0 0 420 256" role="img"></svg>'
+    +'<button type="button" data-action="reset" aria-label="重置当前实验" title="重置当前实验"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 .7 6"/></svg></button></div>'
+    +'<div class="c2s-side"><div class="c2s-tools"></div><div class="c2s-result"></div></div></div>'
+    +'<div class="c2s-explain" aria-live="polite"></div></div>';
+  const root=el.firstElementChild, find=sel=>root.querySelector(sel);
+  const diagram=find('.c2s-plate > svg'), tools=find('.c2s-tools'), result=find('.c2s-result'), explain=find('.c2s-explain');
+
+  // Pick body 1 as ground. Each of the m−1 other bodies is pinned to it and may turn
+  // independently. Adding all pairwise connections would duplicate the common centre.
+  function hinge({m}) {
+    const o=[210,153];
+    let img=fixed(o)+label([210,209],'1 号机架',ink,17);
+    let pairs=[];
+    for(let i=2;i<=m;i++){
+      const spread= m===3?43:64;
+      const a=(m===2?90:90+spread-2*spread*(i-2)/(m-2))*rad;
+      const along=r=>[o[0]+r*Math.cos(a),o[1]-r*Math.sin(a)];
+      const p=along(102);
+      img+=bar(o,p,teal,'#b2e9dd',20)+disc(p,3.6,teal,'#fff',1.8)
+        +label(along(127),i,teal,21);
+      pairs.push('<span style="white-space:nowrap">1–'+i+'</span>');
+    }
+    img+=disc(o,13,amber,'#fff3d9',2.5)+pin(o,amber)
+      +lead([[225,155],[273,175],[303,175]])+label([311,175],'公共轴 O',amber,17,'start');
+    return [img,'同一轴上共有 '+m+' 个构件，计 '+(m-1)+' 个转动副。',
+      '<b>'+m+' − 1 = '+(m-1)+' 个转动副</b><span>连接　'+pairs.join('、')+'</span>',
+      (m===2?'<b>普通铰链</b>　只有两件共轴，再加一根杆试试。':'<b>复合铰链</b>　把 1 号当参照，其余 '+(m-1)+' 根杆各与它组成一个转动副。')
+        +'数同轴构件时要包括机架，数活动构件 n 时再扣除机架。'];
+  }
+
+  // Eccentric circular cam, permanent external contact with free tangential slip.
+  // C = cam centre, B = roller centre on vertical guide. |BC| = R+r.
+  // The upper root determines B.y. Spin only changes the material mark, never B or K.
+  function roller({cam,spin,merged}) {
+    const R=45,r=19,e=16, o=[207,177], a=cam*rad;
+    const C=[o[0]+e*Math.cos(a),o[1]-e*Math.sin(a)];
+    const B=[o[0], C[1]-Math.sqrt((R+r)**2-(C[0]-o[0])**2)];
+    const K=C.map((c,i)=>c+(B[i]-c)*R/(R+r));
+    const lift=o[1]-(R+r)+e-B[1];
+    const c=merged?teal:amber;
+    let img=disc(C,R,blue,'#e2effd',2.6)+line(C,o,blue,1.8)
+      +disc(C,2.6,blue,blue)+pin(o,ink)
+      +lead([[C[0]-R,C[1]],[128,C[1]],[102,188]])+label([94,188],'凸轮',blue,18,'end')
+      +line([207,6],[207,246],guide,1.1,'7 4 2 4')
+      +bar([207,B[1]-89],B,teal,'#afe2d7',15)
+      +'<path d="M198 43v30m18-30v30M198 45l-8 8m8 1l-8 8m8 1l-8 8m26-26 8 8m-8 1 8 8m-8 1 8 8" stroke="'+ink+'" stroke-width="2" fill="none"/>'
+      +lead([[226,58],[268,58]])+label([276,58],'导向',ink,17,'start')
+      +disc(B,r,c,merged?'#b9eee0':'#fff1d5',2.5);
+    if(!merged){
+      const p=[B[0]+13*Math.cos(spin*rad),B[1]-13*Math.sin(spin*rad)];
+      img+=line(B,p,amber,2)+disc(p,3.5,amber,amber)+pin(B,amber);
+    } else img+=disc(B,2.6,teal,teal);
+    img+=lead([[B[0]+r+1,B[1]],[272,B[1]]])+label([279,B[1]],merged?'已并入推杆':'滚子',c,18,'start')
+      +lead([K,[268,K[1]],[285,B[1]+37],[300,B[1]+37]])+disc(K,4.8,'#fff',amber,1.4)+label([307,B[1]+37],'接触高副',amber,18,'start')
+      +label([19,34],'推杆位移',teal,17,'start')+label([19,59],lift.toFixed(1)+' mm',teal,20,'start');
+    return [img,'偏心圆凸轮推动滚子。推杆位移 '+lift.toFixed(1)+' 毫米。'+(merged?'滚子已并入推杆。':'滚子可绕自身轴线旋转。'),
+      merged?'<b>3 × 2 − 2 × 2 − 1 = 1</b><span>合并后少一个构件、一个转动副。接触高副仍计 1 个。</span>'
+        :'<b>3 × 3 − 2 × 3 − 1 = 2</b><span>含滚子自转。扣除局部自由度后，F = 2 − 1 = 1。</span>',
+      '<b>保持凸轮不动，单独转动滚子。</b> 这里假定始终接触、允许切向滑动。滚子自转只改变标记方向，不改变推杆位移。合并仅用于计数。'];
+  }
+
+  // On the uncrossed parallelogram branch B−A = C−D = v. Midpoints satisfy
+  // F−E = ((B+C)−(A+D))/2 = v, so a third arm EF of the same length is redundant.
+  // The angle range avoids collinear singularities. n+1, P_l+2, one redundant constraint.
+  function virtual({angle,extra}) {
+    const L=110, a=angle*rad, v=[L*Math.cos(a),-L*Math.sin(a)];
+    const A=[110,192],D=[310,192],E=[210,192];
+    const [B,C,F]=[A,D,E].map(([x,y])=>[x+v[0],y+v[1]]);
+    const above=([x,y],s,c)=>label([x,y-27],s,c);
+    const below=([x,y],s,c)=>label([x,y+45],s,c);
+    let img=line(A,D,ink,3)+fixed(A)+fixed(D)+bar(A,B)+bar(D,C)
+      +bar(B,C,blue,'#c8e2fb')+pin(A)+pin(D)+pin(B)+pin(C)
+      +above(B,'B')+above(C,'C')+below(A,'A')+below(D,'D')
+      +above(F,'F',amber)+below(E,'E',amber);
+    img+=extra?fixed(E)+bar(E,F,amber,'#ffe0af',16)+pin(F,amber)+pin(E,amber)
+      :line(E,F,amber,2.4,'6 5')+disc(E,4,amber)+disc(F,4,amber);
+    img+=label([210,22],'EF = AB = CD = 110 mm',teal,17);
+    return [img,'平行四边形 ABCD，E、F 是 AD、BC 的中点。'+(extra?'加装 EF。':'虚线标出两中点间距。'),
+      extra?'<b>3 × 4 − 2 × 6 = 0？</b><span>直接套公式多扣了一个约束。补回后 F = 0 + 1 = 1。</span>'
+        :'<b>3 × 3 − 2 × 4 = 1</b><span>去掉 EF 和两端的转动副，平行四边形仍有 1 个自由度。</span>',
+      '<b>摆动两侧的杆，比较装拆前后。</b> E、F 分别是 AD、BC 的中点。平行四边形保证两中点的间距始终等于 AB 的长度，加装等长杆 EF 只重复了这一条件。'];
+  }
+
+  const renderers={hinge,roller,virtual};
+  function draw() {
+    const s=state[topic];
+    const [svg,desc,formula,note]=renderers[topic](s);
+    diagram.innerHTML=svg;
+    diagram.setAttribute('aria-label',desc);
+    if(result.innerHTML!==formula) result.innerHTML=formula;
+    if(explain.innerHTML!==note) explain.innerHTML=note;
+    for(const range of tools.querySelectorAll('[data-field]')) {
+      const key=range.dataset.field;
+      const value=Math.round(s[key]);
+      if(+range.value!==value)range.value=value;
+      find('[data-read="'+key+'"]').value=value+'°';
+    }
+  }
+  function playLabel() {
+    const btn=find('.c2s-play');
+    if(!btn)return;
+    btn.setAttribute('aria-pressed',String(!!frame));
+    btn.textContent=frame?'暂停':topic==='roller'?'转动滚子':'摆动连杆';
+  }
+  function stop() {
+    if(frame)cancelAnimationFrame(frame);
+    frame=previous=0;
+    playLabel();
+  }
+  function tick(t) {
+    if(!root.isConnected || document.hidden){stop();return}
+    const dt=previous?Math.min(t-previous,60)/1000:0;previous=t;
+    const s=state[topic];
+    if(topic==='roller')s.spin=(s.spin+120*dt)%360;
+    else {
+      s.angle+=direction*29*dt;
+      if(s.angle>=124 || s.angle<=56){direction=s.angle>=124?-1:1;s.angle=Math.max(56,Math.min(s.angle,124))}
+    }
+    draw();
+    frame=requestAnimationFrame(tick);
+  }
+  function refresh() {
+    root.querySelectorAll('[data-topic]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.topic===topic)));
+    const s=state[topic];
+    if(topic==='hinge')tools.innerHTML='<div class="c2s-question">同轴铰接的构件数 m</div><div class="c2s-choice" role="group" aria-label="同轴铰接的构件数">'+
+      [2,3,4,5,6].map(i=>'<button type="button" data-change="'+i+'" aria-pressed="'+(s.m===i)+'">'+i+'</button>').join('')+'</div>';
+    if(topic==='roller') tools.innerHTML=pair('保留滚子','合并计数',s.merged)
+      +slider('cam','凸轮转角',0,360,s.cam)
+      +(s.merged?'':'<div class="c2s-running">'+slider('spin','滚子自转',0,360,s.spin)+play()+'</div>');
+    if(topic==='virtual') tools.innerHTML=pair('移除 EF','装上 EF',s.extra)
+      +'<div class="c2s-running">'+slider('angle','AB 倾角',56,124,s.angle)+play()+'</div>';
+    playLabel();draw();
+  }
+  function report(){
+    if(!explored.has(topic)){explored.add(topic);onExplore?.(topic)}
+  }
+  function click(e) {
+    const btn=e.target.closest('button');if(!btn)return;
+    if(btn.dataset.topic){
+      stop();topic=btn.dataset.topic;refresh();return;
+    }
+    if(btn.dataset.action==='reset'){
+      stop();direction=1;state[topic]={...defaults[topic]};refresh();return;
+    }
+    if(btn.dataset.action==='play'){
+      if(frame)stop();else{frame=requestAnimationFrame(tick);playLabel()}
+    }else if(btn.hasAttribute('data-change')){
+      const key={hinge:'m',roller:'merged',virtual:'extra'}[topic];
+      const val=+btn.dataset.change;
+      if(state[topic][key]===val)return;
+      if(topic==='roller')stop();
+      state[topic][key]=val;
+      const focused=btn.matches(':focus-visible');
+      refresh();
+      if(focused)find('[data-change="'+val+'"]').focus({preventScroll:true});
+    }else return;
+    report();
+  }
+  function input(e){
+    const name=e.target.dataset.field;
+    if(!name)return;
+    if(name!=='cam')stop();
+    state[topic][name]=+e.target.value;
+    draw();report();
+  }
+  root.addEventListener('click',click);
+  root.addEventListener('input',input);
+  refresh();
+  return ()=>{stop();root.removeEventListener('click',click);root.removeEventListener('input',input);root.remove()};
+}
+
+// §2.4–2.6. Distances are in millimetres. A positive angle is CCW in a y-up frame.
+function mountCh2Extend(el,onExplore) {
+  const teal='#086e62',orange='#b05b0b',blue='#366aa0',ink='#2b4850';
+  const lengths=[52,142,114,178], initial=48, deg=Math.PI/180;
+  let angle=initial, tab='group', attached=true, invert=false, raf=0, last=0;
+  const reports=new Set();
+  function report(name){
+    if(reports.has(name)) return;
+    reports.add(name); onExplore?.(name);
+  }
+
+  // A=(0,0), D=(d,0). Intersect circles (B,b) and (D,c), keeping the same assembly
+  // branch. |b−c|=28 < |BD| ∈ [126,230] < b+c=256, hence no branch singularity.
+  function joints(theta) {
+    const [a,b,c,d]=lengths, u=theta*deg;
+    const A=[0,0], B=[a*Math.cos(u),a*Math.sin(u)], D=[d,0];
+    const x=d-B[0],y=-B[1],r=Math.hypot(x,y);
+    const s=(b*b-c*c+r*r)/(2*r),h=Math.sqrt(b*b-s*s);
+    const C=[B[0]+(s*x-h*y)/r, B[1]+(s*y+h*x)/r];
+    return [A,B,C,D];
+  }
+
+  // A single rigid change of reference fixes AB. Never modify an individual length.
+  function project(theta,holdAB,split) {
+    const u=holdAB?-theta*deg:0,c=Math.cos(u),s=Math.sin(u);
+    const k=holdAB ? 0.61 : split ? 0.72 : 1.14;
+    const ox=holdAB?210:split?58:120,oy=holdAB?134:split?140:169;
+    return joints(theta).map(([x,y])=>[ox+k*(c*x-s*y),oy-k*(s*x+c*y)]);
+  }
+  const line=([x,y],[u,v],color,width,dash='')=>
+    '<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round" stroke-dasharray="'+dash+'"/>';
+  const bar=(p,q,color,fill)=>line(p,q,color,15)+line(p,q,fill,10);
+  const text=([x,y],word,color=ink,size=17)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+color+'" font-weight="600" text-anchor="middle" dominant-baseline="central">'+word+'</text>';
+  const pin=(p,name,open=false)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="12" stroke="'+(open?orange:ink)+'" stroke-width="2" fill="'+(open?'#fff6df':'#fff')+'" '+(open?'stroke-dasharray="4 2"':'')+'/>'+text(p,name,open?orange:ink,16);
+  function support(p,q){
+    const [x,y]=p,w=q[0]-x;
+    let marks='';
+    for(let i=5;i<w;i+=9) marks+=line([x+i,y+9],[x+i-7,y+16],ink,1.6);
+    return line(p,q,ink,18)+line(p,q,'#b6c8ca',13)+marks;
+  }
+  const track=(p,r)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" stroke="#96b4b0" stroke-width="1.4" stroke-dasharray="4 5" fill="none"/>';
+  function figure() {
+    const reversed=tab==='frame' && invert, split=tab==='group' && !attached;
+    const [A,B,C,D]=project(angle,reversed,split);
+    if(split){
+      // The free dyad is an exploded view. Its outer pivots have not yet been attached.
+      const [,b,c,d]=joints(initial);
+      const moved=p=>[250+.72*(p[0]-b[0]),141-.72*(p[1]-b[1])];
+      const S=moved(b),T=moved(c),U=moved(d);
+      return line([212,36],[212,232],'#bfd2cb',1.4,'4 6')+
+        text([109,43],'机架与原动件',teal)+text([317,43],'拆下的杆组',orange)+
+        track(A,37.44)+support(A,D)+bar(A,B,teal,'#a4e3d6')+
+        pin(A,'A')+pin(B,'B',true)+pin(D,'D',true)+
+        bar(S,T,orange,'#ffd693')+bar(T,U,orange,'#ffd693')+
+        pin(S,'B',true)+pin(T,'C')+pin(U,'D',true)+
+        text([109,222],'左侧可单独运动',ink,16)+text([317,222],'B、D 为接入点',ink,16);
+    }
+    const path=reversed?track(A,178*.61)+track(B,142*.61):track(A,52*1.14);
+    const ground=reversed?support(A,B):support(A,D);
+    const drive=bar(A,reversed?D:B,teal,'#a4e3d6');
+    const other=tab==='group'?orange:blue,fill=tab==='group'?'#ffda99':'#beddf5';
+    return path+ground+bar(B,C,other,fill)+bar(C,D,other,fill)+drive+
+      pin(A,'A')+pin(B,'B')+pin(C,'C')+pin(D,'D');
+  }
+
+  el.innerHTML='<div class="c2e"><div class="c2e-pair" role="group" aria-label="拓展实验">'+
+    '<button type="button" data-part="group">2.4　拆装杆组</button><button type="button" data-part="frame">2.5　更换机架</button></div>'+
+    '<div class="c2e-body"><div class="c2e-view"><svg viewBox="0 0 420 268" role="img"></svg>'+
+    '<div class="c2e-tags"></div></div><div class="c2e-side"><div class="c2e-switch" role="group"></div>'+
+    '<div class="c2e-controls"><label><span>AB 相对 AD 的转角 <output></output></span><input type="range" min="0" max="360" step="1"></label>'+
+    '<button type="button" data-btn="play">播放</button><button type="button" data-btn="reset">复位</button></div>'+
+    '<div class="c2e-out" aria-live="polite"></div></div></div>'+
+    '<div class="c2e-hint"></div>'+
+    '<details class="c2e-more"><summary>＊2.6　机构选型与合理设计 · 第 43 页</summary>'+
+    '<ol><li><b>明确输出。</b> 例如要让雨刷往复摆动，先定摆角、速度和安装空间。</li>'+
+    '<li><b>列出方案。</b> 从满足运动要求的机构类型中选择候选方案，再确定各杆尺寸。连续转动带动往复摆动时，可先考虑曲柄摇杆机构。</li>'+
+    '<li><b>核查可行性。</b> 自由度与独立输入数应匹配。还要检查整周运动、传动角、干涉、加工及维护条件。</li></ol></details></div>';
+  const root=el.firstElementChild,get=s=>root.querySelector(s);
+  const svg=get('.c2e-view svg'), slider=get('input'), play=get('[data-btn="play"]');
+  const toggle=get('.c2e-switch'),more=get('details');
+  function plot(){
+    svg.innerHTML=figure();
+    const v=Math.round(angle);
+    if(+slider.value!==v) slider.value=v;
+    get('output').value=v+'°';
+  }
+  function sync(){
+    const group=tab==='group';
+    root.querySelectorAll('[data-part]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.part===tab)));
+    const names=group?['拆下杆组','接入杆组']:['固定 AD','固定 AB'];
+    toggle.setAttribute('aria-label',group?'拆装 BC 和 CD':'选择机架');
+    toggle.innerHTML=names.map((name,i)=>'<button type="button" data-option="'+i+'" aria-pressed="'+((group?attached:invert)===!!i)+'">'+name+'</button>').join('');
+    const tags=[['机架',ink],['原动件',teal],[group?'Ⅱ 级杆组':'其余杆件',group?orange:blue]];
+    get('.c2e-tags').innerHTML=tags.map(([t,c])=>'<span style="--stroke:'+c+'">'+t+'</span>').join('');
+    const caption=group?(attached?'四杆机构，AD 固定，AB 为原动件，杆组 BC、CD 从 B 和 D 接入。':'左侧为机架 AD 与原动件 AB，右侧拆下的两根杆在 C 相铰。')
+      :(invert?'固定 AB，AD 和 BC 均能整周转动。':'固定 AD，AB 整周转动，CD 往复摆动。');
+    svg.setAttribute('aria-label',caption);
+    get('.c2e-out').innerHTML=group?
+      (attached?'<b>接入后　F = 3 × 3 − 2 × 4 = 1</b><p>两杆 BC、CD 在 C 铰接，外端接入 B、D。增加 2 个活动构件、3 个转动副。</p>'
+        :'<b>拆下后　F = 3 × 1 − 2 × 1 = 1</b><p>只数左侧的 AB 和 A 处的转动副。B、D 已断开，右侧两杆单独展示。</p>')+
+        '<strong>接入时 ΔF = 3 × 2 − 2 × 3 = 0</strong>'
+      :'<b>'+(invert?'固定最短杆 AB · 双曲柄':'固定相邻杆 AD · 曲柄摇杆')+'</b><p>'+caption+'</p><strong>两种装法 F 均为 1</strong>';
+    get('.c2e-hint').innerHTML=group?
+      '<b>2.4　分析与综合 · 第 33 页</b> 从远离原动件的一端试拆，拆后剩余机构仍应有确定运动。BC、CD 接入后不增加自由度，又不能再分为更小的零自由度杆组，构成Ⅱ级基本杆组。本例只接入这一组，故为Ⅱ级机构。'
+      :'<b>2.5　更换机架 · 第 36 页</b> AB、BC、CD、AD 依次长 52、142、114、178 mm，满足 52 + 178 &lt; 142 + 114。保持长度和连接关系，换一根杆固定，就能改变输出运动。虚线表示活动铰点的整圆轨迹。';
+    plot();
+  }
+  function stop(){
+    if(raf)cancelAnimationFrame(raf);
+    raf=last=0; play.textContent='播放';play.setAttribute('aria-pressed','false');
+  }
+  function tick(now) {
+    if(!root.isConnected || document.hidden){stop();return}
+    if(last)angle=(angle+Math.min(60,now-last)*.052)%360;
+    last=now;
+    plot();raf=requestAnimationFrame(tick);
+  }
+  function click(e) {
+    const btn=e.target.closest('button');
+    if(!btn)return;
+    if(btn.dataset.part){
+      tab=btn.dataset.part;sync();return;
+    }
+    if(btn.hasAttribute('data-option')){
+      const value=!!Number(btn.dataset.option);
+      if((tab==='group'?attached:invert)===value)return;
+      if(tab==='group')attached=value;else invert=value;
+      const focused=btn.matches(':focus-visible');
+      sync();
+      if(focused)get('[data-option="'+Number(value)+'"]').focus({preventScroll:true});
+      report(tab);
+    }else if(btn.dataset.btn==='play') {
+      if(raf)stop();
+      else {
+        play.textContent='暂停';play.setAttribute('aria-pressed','true');
+        raf=requestAnimationFrame(tick);
+      }
+      report(tab);
+    }else if(btn.dataset.btn==='reset'){
+      stop();angle=initial;
+      if(tab==='group')attached=true;else invert=false;
+      sync();
+    }
+  }
+  function rotate(){stop();angle=Number(slider.value);plot();report(tab)}
+  function open(){if(more.open)report('design')}
+  root.addEventListener('click',click);
+  slider.addEventListener('input',rotate);
+  more.addEventListener('toggle',open);
+  stop();sync();
+  return ()=>{stop();root.removeEventListener('click',click);slider.removeEventListener('input',rotate);more.removeEventListener('toggle',open);root.remove()};
+}
+
+// Chapter progress shares the site's backup and conflict detection, but never overwrites a practice round.
+const course2=(()=>{
+ const past=['2025-19','2017A-10','2017B-9','2021-14','2012-32','2024-19'];
+ const path=[
+  ['构件与运动简图','2.1～2.2','13–24','从曲柄滑块看懂运动简图','观察 A、B、C 三个铰接点。曲柄转一圈，哪些部分一起运动，哪些部分相对运动？',['piece','2012-12']],
+  ['运动副与约束','2.2～2.3','13–32','一个运动副限制了什么？','先拖动三个滑杆，再换一种连接方式。灰色滑杆表示被限制的运动。',['2024-7','2021-10','2026-1']],
+  ['自由度实验台','2.3','25–32','装上一根杆，机构还能动吗？','给曲柄一个转角，试着预测末端的位置。拆下或加装一根杆，看看一个输入够不够。',['drive','2026-7']],
+  ['三种特殊情况','2.3','25–32','哪些约束不能重复计算？','调节铰接构件数，试转滚子，再拆装冗余杆。每次只改变一个条件，观察输出有没有改变。',['hinge','roller','virtual']],
+  ['杆组与机构变换','2.4～2.6','33–47','把复杂机构拆成简单杆组','拓展学习。先找机架和原动件，再从离原动件最远的地方尝试拆出自由度为零的杆组。',['group','frame']],
+  ['变式与历年真题','2.3','25–32','独立完成自由度计算','先做不同结构的变式，再逐张读原卷题图。先合并滚子、去掉虚约束，再统计运动副。',['chain','brace','five','mesh',...past]],
+  ['限时检测与复测','全章','13–47','闭卷检验与隔天复测','限时检测中不提供提示。做完后按知识点回看错因，隔天再试一次。',[]]
+ ];
+ const choice=(stem,opts,correct,why,hint)=>({stem,opts,correct,why,hint});
+ const defs={
+  piece:choice('一台压机的轴承座和导轨都用螺栓紧固在底座上。画简图时，这三部分应算几个构件？',['1 个','2 个','3 个'],'A','三者之间没有相对运动，组成同一机架。统计活动构件 n 时不计机架。','判断依据是它们之间是否发生相对运动。'),
+  drive:choice('在一般位置，一个自由度为 2 的平面机构只给定了一个独立原动件的运动。其余构件的运动如何？',['已经确定','仍有一个独立运动未确定','完全不能运动'],'B','需要两个相互独立且有效的输入。只给一个，仍缺一个条件。','想想拆下 CD 后，给定 AB 的角度能否唯一确定 BC 的方向。'),
+  hinge:choice('同一根销轴上铰接了四个可相对转动的构件，该处按几个转动副计算？',['1 个','3 个','4 个','6 个'],'B','任选一个构件作参考，其余三个都可分别绕它转动。四个构件共轴形成 4 − 1 = 3 个转动副。','先固定其中一件作参考，再数独立的相对转动。'),
+  roller:choice('滚子自转不影响推杆位移。合并滚子和推杆后，计数应怎样变化？',['只减少 1 个高副','n 和低副数各减 1，高副数不变','只减少 1 个低副'],'B','滚子及其自转副一起并入支架。凸轮仍推动推杆，轮廓接触这个约束要保留。','合并以后，凸轮轮廓与从动件的接触还在吗？'),
+  virtual:choice('平行四边形对边中点间增加一根等长冗余杆，两端均为转动副。计算有效自由度时怎样简化？',['只去掉两个铰','只去掉杆','去掉该杆及两端的转动副'],'C','两中点的距离在整个运动过程中已由原机构保证。去掉这一支链时，活动构件数减 1，低副数减 2。','去掉这根杆后，两端的铰是否还连接其他构件？'),
+  group:choice('在原动件和机架之间，再装入一个有两个活动构件、三个独立低副的基本杆组，自由度如何变化？',['减少 1','保持不变','增加 2'],'B','增加的自由度和约束相抵。ΔF = 3 × 2 − 2 × 3 = 0。','先算新增构件能提供多少自由度，再算新增低副带来多少约束。'),
+  frame:choice('同一条铰链四杆运动链，改用另一根杆作机架，哪一项一定保持不变？',['各杆相对地面的轨迹','原动件相对地面的转角范围','构件总数和运动副的连接关系'],'C','改换机架保留原有运动链的连接关系，但构件相对机架的运动形式可能改变。','观察换机架前后，哪两个构件在同一销轴处相连。'),
+  angle:choice('一块尚未连接任何其他构件的平面刚体，在平面内能独立改变多少个位置参数？',['1 个','2 个','3 个'],'C','两个坐标确定一个基准点，另需一个角度确定刚体的朝向。'),
+  contact:choice('光滑圆盘与平直导轨保持接触，允许打滑。这一接触单独引入几个独立约束？',['1 个','2 个','3 个'],'A','仅公法线方向的相对运动被约束，圆盘还可以沿导轨平移和独立自转。'),
+  pin5:choice('同一轴线上铰接五个可相对转动的构件，等效低副数为多少？',['3 个','4 个','5 个'],'B','m 个构件共轴铰接，计 m − 1 个转动副。'),
+  pair:choice('有两段严格共线的导轨，同一刚性滑杆沿它们移动，与同一机架之间应计几个独立的移动副？',['1 个','2 个','3 个'],'A','两段导轨限制同一组运动，第二段只提供重复导向。'),
+  chain:{stem:'开链机械臂的基座固定，A、B、C 处均为转动副。末端 D 自由，求自由度。',points:[[54,140],[144,37],[291,84],[420,41]],fixed:[0],nums:[3,3,0],why:'从 A 到 D 有三根活动杆，D 是自由端。每个铰保留一个独立转角。'},
+  brace:{stem:'两根杆在 B 处铰接，A、C 均固定在机架上，三点不共线。它能连续运动吗？',points:[[75,142],[222,36],[385,142]],fixed:[0,2],nums:[2,3,0],why:'两根活动杆与机架组成刚性三角形。三个转动副刚好消去六个自由度，不能连续运动。'},
+  five:{stem:'图示五杆机构的 A、E 固定在同一机架上，其余三个铰均可移动。求一般位置下的自由度。',points:[[64,144],[129,52],[241,86],[355,42],[412,144]],fixed:[0,4],nums:[4,5,0],why:'机架 AE 不计入 n，四根活动杆、五个转动副。通常需要两个独立的输入。'},
+  mesh:{stem:'两个圆柱齿轮分别通过转动副安装在同一机架上，彼此外啮合。忽略齿侧间隙，求自由度。',nums:[2,2,1],why:'两只齿轮是两个活动构件。两处轴承各提供一个转动副，两轮啮合提供一个高副。'},
+  two:{stem:'一条平面串联机械臂仅含两根活动杆。A 与机架铰接，B 为杆间铰，C 末端没有连接。求自由度。',points:[[83,143],[203,36],[371,86]],fixed:[0],nums:[2,2,0],why:'只有 A、B 两个转动副。两个关节的转角可以分别给定。'},
+  stiff:{stem:'四杆机构 ABCD 以 AD 为机架，加上对角杆 AC。A、C 为三件同轴，所有铰均可相对转动。求一般位置的自由度。',points:[[60,146],[141,42],[318,72],[414,146]],fixed:[0,3],extra:[0,2],nums:[4,6,0],why:'A、C 各计两个转动副，B、D 各计一个。AC 将四边形分为两个刚性三角形。'}
+ };
+ const identify={
+  '2025-19':[false,true,true,'检查 E 处滑块与斜杆的相对运动，再检查同一根竖直杆的导向。','P 自转是局部自由度，F、G 重复导向。B、C 各连两件，没有复合铰链。'],
+  '2017A-10':[false,true,true,'弹簧只用于保持接触，留意 7 与 8 是否刚性连接。','B 处滚子自转是局部自由度，I、J 重复导向。没有复合铰链。'],
+  '2017B-9':[true,true,true,'检查 D、E 的共轴件数和 FG 两端间距是否由原机构保证。','D、E 是复合铰链，滚子 2 自转是局部自由度，冗余杆 FG 和两端铰可去掉。'],
+  '2021-14':[true,true,false,'看清 B、C 同轴件数。保留上齿条或按原解简化均可。','B、C 是复合铰链，G 自转是局部自由度。上齿条支路净贡献为零，并非重复约束。'],
+  '2012-32':[false,true,true,'三角形刚性板只算一个构件。留意同一杆的两段导向。','C 自转是局部自由度，K、L 重复导向。B、D 若为双侧同法线接触，也只计独立约束。没有复合铰链。'],
+  '2024-19':[true,true,true,'按原题图判读，假定 I 处滚子与直槽两侧同时接触。','C 是复合铰链，F、I 自转是局部自由度，I 处两侧同法线接触重复。此题原配附解错图，按题图计数。']
+ };
+ const prompts=['活动构件 n','低副 Pₗ','高副 Pₕ','自由度 F'];
+ const special=['复合铰链','局部自由度','虚约束'];
+ const steps=[
+  '先从机架出发，按相对运动分出活动构件。滚子自转若与输出无关，先并入支架。再数转动副、移动副及轮廓接触。',
+  '把各构件独立时的自由度相加。低副各消去两个，高副各消去一个。最后检查原动件数。'
+ ];
+ const real=id=>past.includes(id);
+ const short=id=>id==='2026-1'||id==='2026-7';
+ const title=id=>real(id)?paperNo(qs[id]):short(id)?'简答 · '+qs[id].no:qs[id]?paperNo(qs[id]):({chain:'开链机械臂',brace:'两杆支撑',five:'五杆机构',mesh:'齿轮啮合',two:'双臂',stiff:'对角撑'})[id]||'随堂练习';
+ function data(id){
+   if(defs[id])return defs[id];
+   const q=qs[id];
+   if(real(id))return {stem:q.stem+(id==='2024-19'?'（I 处按滚子与直槽两侧同时接触处理。）':''),nums:coreLab(q).checks.slice(0,3).map(x=>x[2]),why:identify[id][4],hint:identify[id][3]};
+   if(short(id))return q;
+   return choice(q.stem,q.opts,q.ans,q.why,id==='2012-12'?'找固定铰和两个偏心圆心，判断哪些点之间的距离不变。':'平面刚体有三个独立运动，减去连接后还能做的独立运动数。');
+ }
+ function diagram(d){
+   if(!Array.isArray(d.points))return '';
+   let edges=d.points.slice(1).map((_,i)=>[i,i+1]);if(d.extra)edges.push(d.extra);
+   return `<svg class="c2-problem" viewBox="0 0 480 185" role="img" aria-label="机构简图，带斜线支座的圆铰固定在同一机架上">
+    ${edges.map(([i,j],k)=>`<line x1="${d.points[i][0]}" y1="${d.points[i][1]}" x2="${d.points[j][0]}" y2="${d.points[j][1]}" stroke="${['#078776','#396aad','#c97b23','#078776'][k]}" stroke-width="8" stroke-linecap="round"/>`).join('')}
+    ${d.points.map(([x,y],i)=>`<g transform="translate(${x} ${y})" fill="#fff" stroke="#234852" stroke-width="3">
+    ${d.fixed.includes(i)?'<path d="M0 0L-14 18H14Z M-23 18H23M-14 18l-9 10m21-10l-9 10m21-10l-9 10m21-10l-9 10"/>':''}
+    ${i===d.points.length-1&&!d.fixed.includes(i)?'<circle r="3" fill="#234852"/>':'<circle r="8"/>'}<text x="-9" y="-17" fill="#223a43" stroke="none" font-size="19" font-weight="700">${letters[i]}</text></g>`).join('')}</svg>`;
+ }
+const all=path.flatMap(p=>p[5]),lessonOf=id=>path.findIndex(p=>p[5].includes(id));
+ const c=()=>st.chapter2??={pos:0,work:{},index:{},visits:{},history:[]};
+ const rec=id=>c().work[id]??={a:[]};
+ function today(){return new Date().setHours(0,0,0,0)}
+ const due=id=>{const r=c().work[id];return r?.at&&r.at<today()&&r.rank!=='隔天通过'};
+ const mastered=id=>c().work[id]?.ok;
+ const complete=i=>i===6?c().history.some(t=>t.pass):path[i][5].every(mastered);
+ const countDone=()=>path.filter((_,i)=>complete(i)).length;
+ const selected=()=>path[c().pos][5][c().index[c().pos]||0];
+ const attempts=r=>r?.rank||((r?.h||r?.shown)?'已看提示':r?.a?.some(Boolean)?'作答中':'未作答');
+ const courseButton=(cmd,label,cls='link',extra='')=>b('c2:'+cmd,label,cls,extra);
+ const pick=(i)=>courseButton('lesson'+i,`<span class="c2-index">${complete(i)?icon('ok',15):i+1}</span><span>${path[i][0]}<small>${i===6?(c().history.length?'最近 '+c().history[0].points+' / 17 分':'12 分钟 · 4 题'):path[i][5].filter(mastered).length+' / '+path[i][5].length+' 题通过'}${i===4?' · 拓展':''}</small></span>`,'c2-lesson '+(complete(i)?'is-done':''),c().pos===i?'aria-current="step"':'');
+ let clean=null,blindLesson=false;
+ function stop(){clean?.();clean=null}
+ function nav(){
+  const el=$('c2nav');if(!el)return;
+  $('c2mobileCount').textContent=countDone()+' / 7 节';
+  el.innerHTML=`<div class="c2-cover"><div>系统学习　/　第二章</div><h2>机构的结构分析</h2><div class="row"><span>学习进度</span>${sp}<b>${countDone()} / ${path.length} 节</b></div>${track(countDone(),path.length)}</div>
+   <div class="c2-road">${path.map((_,i)=>pick(i)).join('')}</div>
+   <div class="c2-recall">${courseButton('lesson6',icon('timer',18)+' 隔天复测 · '+all.filter(due).length+' 题')}</div>`;
+ }
+ function strip(){
+  const s=c(),n=countDone(),d=all.filter(due).length;
+  return b('course',`<span class="c2-badge">${icon('book',25)}</span><span class="c2-strip-title"><strong>系统学习</strong><span>第二章 · 机构的结构分析</span></span>
+   <span class="c2-strip-status">${s.test?'限时检测中':d?d+' 题待复测':s.visits[s.pos]?path[s.pos][0]:'交互实验 · 真题训练 · 隔天复测'}</span>
+   <span class="c2-strip-prog">${n} / 7 节 ${track(n,7)}</span>
+   <span class="main compact">${s.test?'继续检测':s.visits[s.pos]?'继续学习':'开始学习'}</span>`,'c2-strip card');
+ }
+ const articles=[
+  `<h3>从实物到简图</h3><p><b>构件</b>是独立运动的单元。把彼此固连的零件看成一件，选定机架，再找输入和输出。本例由曲柄输入转动，滑块输出直线往复运动。</p>
+   <details><summary>拿出纸笔，试着画一遍</summary><ol><li>画水平导路，标出固定铰 A，注明这两处属于同一个机架。</li><li>按比例画 AB 和 BC 两杆。AB 长 60 mm，BC 长 200 mm，C 必须落在导路中心线上。</li><li>在 A、B、C 画圆铰，在 C 处画滑块。切到运动简图，检查有没有漏掉滑块与导路之间的移动副。</li></ol>
+   <p>几何复核时，沿导路的投影相加可得 AC = 60 cos θ + √(200² − 60² sin² θ) mm。两极位为 140 和 260 mm，行程为 120 mm。</p></details>`,
+  `<h3>从一个构件推到整个机构</h3><p>两个构件直接接触并允许一定相对运动，就构成<b>运动副</b>。按接触形式分，面接触是低副，点或线接触是高副。</p>
+   <ol><li>固定机架后，n 个互不连接的平面活动构件共有 <b>3n</b> 个自由度。</li><li>每个转动副或移动副只保留 1 个相对自由度，共减去 <b>2Pₗ</b>。</li><li>每个普通平面高副保持接触，引入 1 个约束，共减去 <b>Pₕ</b>。</li></ol>
+   <div class="c2-equation">F = 3n − 2Pₗ − Pₕ</div><p>这个式子按独立约束计数。计算有效自由度前，先处理重复约束和不影响输出的局部自由度。</p>`,
+  `<h3>用输入的数量复核</h3><p>在一般位置，要让机构有确定的运动，<b>F 必须大于零，独立原动件数必须等于 F</b>。输入不足时运动不确定，独立输入过多通常会互相冲突。</p><details><summary>为什么多装一根杆，自由度反而少了？</summary><p>加一根活动杆带来 3 个自由度，再接入两个独立转动副会消去 4 个。变化量 ΔF = 3 − 2 × 2 = −1。装上斜撑后，原四边形被分成两个刚性三角形。</p></details>`,
+  `<h3>考场计数顺序</h3><p>先标机架、圈出共轴连接，再合并不影响输出的滚子，最后去掉重复的约束。重新编号后再代公式。已合并滚子，就不能在公式末尾再次扣除它的自转。</p>`,
+  `<h3>回到自由度</h3><p>基本杆组自身相对外接构件的自由度为零，且不能再拆成更简单的零自由度杆组。分析时，拆下杆组后，剩余部分还应能按给定输入运动。</p>`
+ ];
+ function open(i=c().pos,at){
+   const s=c();
+   if(s.test)return testView();
+   if(!Number.isInteger(i)||!path[i])i=0;
+   s.pos=i;s.visits[i]=true;if(at!==undefined)s.index[i]=at;
+   save();imageList=[];
+   const [name,section,pg,heading,intro]=path[i];
+   const blind=blindLesson=i<6&&!!rec(selected()).prior&&rec(selected()).prior<today()&&!rec(selected()).at;
+   show('course',`<div class="c2-layout">
+    <div id="c2nav" class="card"></div>
+    <div class="c2-main card"><div class="c2-mobile c2-mobile-head"><b>第二章 · 机构的结构分析</b><span id="c2mobileCount"></span></div><div class="c2-top"><span>${i===6?'章节检测':'教材 '+section}　·　第 ${pg} 页</span>
+    ${courseButton('menu',icon('books',17)+'学习目录','link c2-mobile')}
+    <span class="c2-kind">${['基础','基础','实验','辨析','拓展','训练','考试'][i]}</span></div>
+    <h1>${blind?'隔天复测 · '+name:heading}</h1><p class="c2-lead">${blind?'先凭记忆独立作答。看提示后答对会记录为提示后完成。':intro}</p>
+    <div id="c2demo"></div>
+    ${!blind&&i<5?'<div class="c2-reading">'+articles[i]+'</div>':''}
+    <div id="c2task"></div></div></div>`);
+   nav();
+   const fn=[mountCh2Primer,mountCh2Pairs,mountCh2Motion,mountCh2Special,mountCh2Extend][i];
+   if(fn&&!blind)clean=fn($('c2demo'),()=>{});
+   refresh();
+ }
+ function refresh(scroll=''){
+   imageList=[];nav();const s=c(),i=s.pos;
+   if(i===6){$('c2task').innerHTML=summary();return}
+   const list=path[i][5],id=selected(),r=rec(id),j=list.indexOf(id);
+   const tabs=(a)=>a.map(k=>courseButton('task'+list.indexOf(k),(mastered(k)?icon('ok',15):'')+(i===5?title(k):short(k)?'简答 '+qs[k].no:'第 '+(list.indexOf(k)+1)+' 题'),'c2-switch',`aria-pressed="${k===id}"`)).join('');
+   const top=i===5?`<h3>变式训练</h3><div class="c2-buttons">${tabs(list.slice(0,4))}</div><h3>历年真题</h3><div class="c2-buttons">${tabs(past)}</div>`:
+   `<div class="c2-flex"><h3>随堂检测</h3><div class="c2-buttons">${tabs(list)}</div></div>`;
+   $('c2task').innerHTML=top+question(id,r)+
+    `<div class="c2-bottom">${i?courseButton('lesson'+(i-1),'上一节'):b('home','练习首页','link')}${sp}${j<list.length-1?courseButton('task'+(j+1),'下一题','border'):''}${courseButton('lesson'+(i+1),i===5?'章节检测':'下一节',j===list.length-1?'main':'link')}</div>`;
+   if($('proof'))mountSolution(qs[id]);
+   if(scroll)$(scroll)?.scrollIntoView({block:'nearest'});
+ }
+ function solutions(id,r){
+   const d=data(id);
+   if(short(id))return `<div class="c2-response">${qs[id].answerHtml}</div>`;
+   if(!d.nums)return `<p><b>答案 ${d.correct}　${esc(d.opts[letters.indexOf(d.correct)])}</b></p>${plain(d.why)}`;
+   const [n,l,h,f]=check(id,r).key;
+   return `<p>${d.why}</p><div class="c2-equation">F = 3 × ${n} − 2 × ${l} − ${h} = ${f}</div>${id==='2021-14'?'<p>保留上齿条时，(n, Pₗ, Pₕ) = (8, 10, 3)。去除该支路后为 (7, 9, 2)。两种计数均得 F = 1。</p>':''}`;
+ }
+ function check(id,r){
+   const d=data(id), a=r.a;
+   if(!d.nums){const ok=a[0]===d.correct;return {ok,points:ok?2:0,errors:ok?[]:['选项']}}
+   const keys=[d.nums];if(id==='2021-14')keys.push([7,9,2]);
+   const fields=keys.map(([n,l,h])=>[n,l,h,3*n-2*l-h,...(real(id)?identify[id].slice(0,3).map(Number):[])]);
+   const best=fields.map(key=>{
+     let points=0,errors=[];
+     key.forEach((k,i)=>{if(/^\d+$/.test(a[i]||'')&&+a[i]===k)points+=real(id)&&i<2?2:1;else errors.push([...prompts,...special][i])});
+     return {key,errors,points,ok:!errors.length}
+   });
+   return best.sort((l,r)=>r.points-l.points)[0];
+ }
+ function question(id,r,mode='learn',num=0){
+   const d=data(id), a=r.a, isTest=mode==='test',report=mode==='report', learning=mode==='learn';
+   const lock=report||r.shown||r.ok||r.checked;
+   const val=i=>esc(a[i]??'');
+   const radio=(i,j,label)=>`<label class="c2-opt"><input type="radio" name="c2-${id}-${i}" value="${j}" data-n="${i}" ${a[i]===String(j)?'checked':''} ${disabled(lock)}><span>${label}</span></label>`;
+   let body='';
+   if(short(id))body=`<textarea rows="3" maxlength="2000" placeholder="先闭卷写出关键词，再对照参考答案自评。" aria-label="简答题作答" data-n="0" ${disabled(lock)}>${val(0)}</textarea>`;
+   else if(d.nums){
+    body=`<div class="c2-values">${prompts.map((label,i)=>`<label>${label}<input inputmode="numeric" type="text" maxlength="3" autocomplete="off" placeholder="填整数" data-n="${i}" value="${val(i)}" ${disabled(lock)}></label>`).join('')}</div>`;
+    if(real(id))body+=`<div class="c2-ident">${special.map((t,i)=>`<div><b>${t}</b>${radio(i+4,1,'有')}${radio(i+4,0,'无')}</div>`).join('')}</div><label class="c2-paper">写出位置、计数理由及题目所求的其他条件（交卷后自评）<textarea data-n="7" rows="2" maxlength="2000" ${disabled(lock)}>${val(7)}</textarea></label>`;
+   }else body=`<div class="c2-opts">${d.opts.map((s,j)=>radio(0,letters[j],letters[j]+'　'+esc(s))).join('')}</div>`;
+   const h=r.h||0, hints=short(id)?[id==='2026-1'?'先说接触和相对运动，再按接触形式分类并举例。':'先说自由度的范围，再比较原动件数与自由度。']:d.nums?[d.hint||(id==='mesh'?'轴与机架之间形成转动副，轮齿之间是高副。':'从带斜线的固定支座开始数。自由端不算运动副。注意机架不计入 n。'),...steps]:[d.hint];
+   const result=short(id)?null:check(id,r);
+   const missing=r.checked&&!r.ok&&!r.shown;
+   const cost=real(id)?9:d.nums?4:2;
+   const label=report?result.points+' / '+cost+' 分':isTest?cost+' 分':attempts(r);
+   const feedback=(report||r.checked||r.shown)?`<div id="c2feedback-${id}" class="c2-feedback ${(result?.ok||r.ok)&&(!r.shown||short(id))?'pass':''}" role="status">
+    <b>${short(id)?r.rank||'对照要点自评':r.shown&&!r.ok?'参考解答':result.ok?'回答正确':'需要复查　'+result.errors.join('、')}</b>
+    ${missing&&d.nums?'<p>先找出错的计数，再重新代入公式。可以逐层查看提示。</p>':missing?'<p>再试一次，或展开解析核对思路。</p>':solutions(id,r)}
+    ${real(id)&&!missing?'<p>位置和理由请结合原图核对，系统只批改数字和有无判断。</p>':''}</div>`:'';
+   const actions= !learning?'':short(id)&&r.shown&&!r.checked?courseButton('self1','要点齐全','main')+courseButton('self0','还需复习','border'):
+    lock?courseButton('again',missing?'重新作答':'再做一次','border')+(missing?courseButton('answer','查看解析'):''):
+    courseButton('grade',short(id)?'对照答案自评':'提交批改','main')+(h<hints.length?courseButton('hint','提示 '+(h+1)+' / '+hints.length,'soft'):'')+(!short(id)?courseButton('answer','查看解析'):'');
+   return `<section class="c2-question" data-question="${id}"><div class="c2-flex"><span class="c2-kicker">${learning?title(id):'第 '+num+' 题'}${learning&&real(id)?' · '+solutionNames[id]:''}</span><small>${esc(label)}</small></div>
+    <h3>${esc(d.stem)}</h3>${diagram(d)}${qs[id]?.fig?.length?figures(qs[id].fig,'原卷题图'):''}
+    ${real(id)?'<small>统一按合并局部自由度、去掉冗余约束后的有效计数填写。</small>':''}
+    ${body}${h&&!isTest?`<div class="c2-hint">${hints.slice(0,h).map(x=>'<p>'+esc(x)+'</p>').join('')}</div>`:''}
+    ${feedback}<div class="c2-buttons" id="c2actions-${id}">${actions}</div>
+    ${real(id)&&(report||r.ok||r.shown)?longSolution(qs[id]):''}</section>`;
+ }
+function remember(id,r,ok){
+   const gap=r.prior&&r.prior<today(), helped=r.h||r.revealed||r.corrected;
+   r.checked=true;r.ok=ok;r.at=Date.now();
+   r.rank=!ok?'待订正':short(id)?(gap&&!helped?'隔天通过':'自评通过'):helped?(r.h?'提示后完成':'订正通过'):gap?'隔天通过':'独立答对';
+ }
+ function retry(id){
+   const r=rec(id),prior=r.at||r.prior;
+   c().work[id]={a:[],prior,corrected:!!prior&&r.at>=today(),revealed:!!r.shown&&r.at>=today()};
+ }
+ function summary(){
+   const s=c(),last=s.history[0],n=all.filter(mastered).length,repeat=all.filter(due),missed=all.filter(k=>s.work[k]?.at&&!mastered(k));
+   const group=(list,label)=>list.length?`<div class="c2-follow"><h3>${label} · ${list.length} 题</h3><div class="c2-buttons">${list.map(id=>courseButton('repeat'+id,qs[id]||data(id).nums?title(id):path[lessonOf(id)][0]+' · '+(path[lessonOf(id)][5].indexOf(id)+1),'soft compact')).join('')}</div></div>`:'';
+   return `<div class="c2-examhead"><div class="c2-kicker">章节自测　·　12 分钟</div><h2>2 道选择、1 道变式、1 道历年计算</h2>
+   <p>本次训练共 17 分，建议目标 15 分。每次从同类题中抽取，交卷后核对位置和步骤。此处为自主训练分值与时限。</p>
+   ${courseButton('start',last?'再测一套':'开始限时检测','main')}${last?courseButton('report0','查看上次答卷','link'):''}</div>
+   <h3>本章练习　${n} / ${all.length} 题通过</h3>
+   <p>独立答对 ${all.filter(k=>s.work[k]?.rank==='独立答对').length} 题　·　隔天通过 ${all.filter(k=>s.work[k]?.rank==='隔天通过').length} 题</p>
+   ${group(missed.filter(k=>!repeat.includes(k)),'今天待订正')}${group(repeat,'到期复测')}
+   <p class="muted">提交过或看过解析的题会从次日开始列入复测，直至隔天独立通过。简答题按要点自评。学习记录单独统计，随本机进度一起备份。</p>
+   <details class="c2-list"><summary>逐题查看掌握情况</summary>${all.map(k=>courseButton('locate'+k,`<span>${path[lessonOf(k)][0]} · ${qs[k]||data(k).nums?title(k):'第 '+(path[lessonOf(k)][5].indexOf(k)+1)+' 题'}</span><small>${esc(attempts(s.work[k]))}</small>`,'c2-history')).join('')}</details>
+   ${s.history.length?'<h3>最近检测</h3>'+s.history.map((t,i)=>courseButton('report'+i,'<span>'+new Date(t.end).toLocaleString('zh-CN')+'</span><b>'+t.points+' / 17 分</b>','c2-history')).join(''):''}`;
+ }
+ function start(){
+   const s=c();if(st.exam){toast('请先完成正在进行的整卷模考');return}
+   const pickOne=(list,i)=>mix(list.filter(id=>id!==s.history[0]?.ids[i]))[0];
+   const ids=[pickOne(['2012-5','2021-10','contact','angle'],0),pickOne(['pin5','pair','hinge','roller','virtual'],1),pickOne(['stiff','two','chain','five','brace'],2),pickOne(['2017A-10','2017B-9','2021-14','2025-19'],3)];
+   s.test={until:Date.now()+720000,ids,work:Object.fromEntries(ids.map(k=>[k,{a:[]}]))};save();testView();
+ }
+ function testView(index){
+   const review=index!=null,t=review?c().history[index]:c().test;if(!t)return;
+   imageList=[];
+   const action=review?courseButton('lesson6','返回学习记录','soft'):courseButton('hand','交卷','main compact');
+   const title=review?'检测结果　'+t.points+' / 17 分':'第二章 · 限时检测';
+   show('course',`<div class="c2-test card"><div class="c2-exambar"><h2>${title}</h2>${review?'':'<b id="c2clock"></b>'}${action}</div>
+    ${review?`<p>${t.timeout?'时间到，已自动交卷。':''}${t.pass?'已达到本次训练目标。':'建议回看标出的错误，再做一道结构不同的题。'} 计算题中 n 和低副数各 2 分，高副数、F 和三项判断各 1 分。位置与步骤自评。</p>`:''}
+    ${t.ids.map((id,i)=>question(id,t.work[id],review?'report':'test',i+1)).join('')}
+    <div class="c2-bottom">${review?courseButton('start','再测一套','main'):''}${sp}${action}</div></div>`);
+   if(review)mountSolution(qs[t.ids[3]]);else tick();
+ }
+ function finish(timeout=false){
+   const s=c(), t=s.test;if(!t||stale)return;
+   closePop();t.end=Math.min(t.until,Date.now());t.timeout=timeout;
+   t.points=t.ids.reduce((sum,id)=>sum+check(id,t.work[id]).points,0);t.pass=t.points>=15;
+   s.history.unshift(t);s.history.length=Math.min(10,s.history.length);delete s.test;save();testView(0);
+ }
+ function tick(){
+   const test=st.chapter2?.test;if(!test||stale)return;
+   if(Date.now()>=test.until)return finish(true);
+   if($('c2clock'))$('c2clock').textContent=duration(test.until-Date.now()).slice(3);
+ }
+ function write(el){
+   const k=el.dataset.n,id=el.closest('[data-question]')?.dataset.question;
+   if(k==null||!id||page!=='course'||stale)return;
+   const t=c().test;
+   if(t&&Date.now()>=t.until)return finish(true);
+   const r=t?t.work[id]:rec(id);if(!r||r.shown||r.checked)return;
+   r.a[+k]=el.value;save();
+ }
+ function handleAction(arg){
+   const s=c();
+   if(s.test&&Date.now()>=s.test.until)return finish(true);
+   if(arg==='menu')return modal('第二章 · 学习目录','<p>机构的结构分析　'+countDone()+' / 7 节通过</p>'+track(countDone(),7)+'<div class="c2-road">'+path.map((_,i)=>pick(i)).join('')+'</div>');
+   if(arg==='start')return start();
+   if(arg==='hand')return modal('确认交卷？','<p>未作答的项目不计分，交卷后可以查看逐项反馈。</p>'+row(courseButton('confirm','确认交卷','main')+b('close','继续作答','border')));
+   if(arg==='confirm')return finish();
+   if(arg.startsWith('report'))return testView(+arg.slice(6));
+   if(arg.startsWith('lesson'))return open(+arg.slice(6));
+   if(arg.startsWith('locate')||arg.startsWith('repeat')){
+     const id=arg.slice(6),i=lessonOf(id);
+     if(arg.startsWith('repeat'))retry(id);
+     open(i,path[i][5].indexOf(id));$('c2task').scrollIntoView();return
+   }
+   if(arg.startsWith('task')){
+     const i=s.pos,j=+arg.slice(4),r=rec(path[i][5][j]);
+     if((r.prior&&r.prior<today()&&!r.at)||blindLesson)open(i,j);
+     else{s.index[i]=j;save();refresh()}
+     $('c2task').scrollIntoView({block:'start'});return
+   }
+   const id=selected(),r=rec(id);
+   if(arg==='again'){const wasDue=due(id);retry(id);if(wasDue)return open(s.pos)}
+   if(arg==='hint')r.h=(r.h||0)+1;
+   if(arg==='answer'){r.shown=true;r.rank='已看解析';r.at=Date.now()}
+   if(arg.startsWith('self'))remember(id,r,arg==='self1');
+   if(arg==='grade'){
+     if(short(id)){if(!r.a[0]?.trim())return toast('请先写下你的答案');r.shown=true;r.at=Date.now()}
+     else{
+       const total=real(id)?7:data(id).nums?4:1;
+       for(let i=0;i<total;i++)if(!r.a[i]?.trim()||(data(id).nums&&!/^\d+$/.test(r.a[i]))){
+         document.querySelector(`[data-question="${id}"] [data-n="${i}"]`)?.focus();
+         return toast(data(id).nums?'请填完所有整数和判断项':'请先选择答案')
+       }
+       remember(id,r,check(id,r).ok);
+     }
+   }
+   save();refresh((arg==='again'?'c2actions-':arg==='hint'?'c2actions-':'c2feedback-')+id);
+ }
+ function valid(s){
+   if(s==null)return true;
+   const obj=x=>x&&typeof x==='object'&&!Array.isArray(x);
+   const good=r=>obj(r)&&Array.isArray(r.a)&&r.a.length<=8&&r.a.every(v=>v==null||typeof v==='string')&&(!r.h||Number.isInteger(r.h));
+   const test=t=>obj(t)&&Number.isFinite(t.until)&&Array.isArray(t.ids)&&t.ids.length===4&&real(t.ids[3])&&obj(t.work)&&t.ids.every(id=>(all.includes(id)||['2012-5','angle','contact','pin5','pair','stiff','two'].includes(id))&&!short(id)&&good(t.work[id]));
+   return obj(s)&&Number.isInteger(s.pos)&&!!path[s.pos]&&obj(s.visits)&&obj(s.index)&&Object.entries(s.index).every(([i,j])=>/^[0-5]$/.test(i)&&Number.isInteger(j)&&!!path[i][5][j])&&obj(s.work)&&Object.entries(s.work).every(([id,r])=>all.includes(id)&&good(r))&&Array.isArray(s.history)&&s.history.every(t=>test(t)&&Number.isFinite(t.end)&&Number.isInteger(t.points))&&(!s.test||test(s.test));
+ }
+ return {strip,open,stop,handleAction,tick,write,valid,active:()=>!!st.chapter2?.test};
+})();
+
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), plain=s=>esc(s).replaceAll('\n','<br>'), key='mechanism.nchu.scope2026.v1', qs=Object.fromEntries(bank.map(q=>[q.id,q])), yrs=['2025','2024','2021','2017A','2017B','2012'], letters="ABCDEFG";
 const icons={
  home:"M3 10l9-7 9 7v10H15v-7H9v7H3z",books:"M4 4h4v16H4z M10 4h3v16h-3z M15 5l3-1 4 15-3 1z",
@@ -2391,12 +3563,13 @@ function modal(title,s,wide=false){
 }
 const closePop=()=>$('pop').close();
 function header(){
- let tabs=[['home','练习首页','home'],['all','全部题库','books'],['exam','整卷模考','timer'],['wrong','错题本','wrong'],['star','收藏夹','star']];
+ let tabs=[['home','练习首页','home'],['course','系统学习','book'],['all','全部题库','books'],['exam','整卷模考','timer'],['wrong','错题本','wrong'],['star','收藏夹','star']];
  let select=page==='report'?'exam':page==='list'?scope:page==='quiz'?(mode==='practice'?from:'exam'):page;
  $('bar').innerHTML=b('home','<span class="logo">'+icon('gear',23)+'</span>考前复习','brand')+'<nav>'+tabs.map(([a,t,k])=>b(a,icon(k,18)+t+(a==='wrong'&&bank.some(wrong)?'<em>'+bank.filter(wrong).length+'</em>':''),a===select?'active':'')).join('')+'</nav>'+b('settings',icon('save',17)+(writable&&!stale?'本机进度':'进度备份'),'save');
 }
 function show(name,s,stay=false){
- if(currentLab)currentLab.remove();walk?.remove();
+ course2.stop();if(currentLab)currentLab.remove();walk?.remove();
+ if(name!==page){try{if(name==='course')history.replaceState(null,'','#chapter2');else if(page==='course'&&location.hash==='#chapter2')history.replaceState(null,'',location.pathname+location.search)}catch{}}
  page=name;header();$('main').innerHTML=s;
  $('foot').innerHTML='<span>机械原理 · 2026 产业学院期末复习</span>'+b('about','题库说明','link');
  if(!stay)window.scrollTo(0,0);
@@ -2411,7 +3584,7 @@ function home(){
  const gs=groups.map(g=>{let a=by('group',g),q=a[0];return b('topic:'+g,'<span class="tag '+types[q.type]+'">'+q.type+'</span><span>'+g+'</span>'+sp+track(tally(a),a.length)+'<small>'+tally(a)+' / '+a.length+'</small>','ch')}).join('');
  const ps=['2026',...yrs].map(y=>{const a=by('paper',y);return b('set:'+y,icon(y==='2026'?'book':'paper',18)+'<strong>'+papers[y][0]+'</strong>'+(y==='2024'?'<span class="tag warm">产业学院</span>':y==='2026'?'<span class="tag">10 选 4</span>':'')+sp+'<small>'+tally(a)+' / '+a.length+' 题</small>','ch source')}).join('');
  show('home',hero+running()+(cur?'<div class="resume">'+icon('book')+'上次练到 '+esc(st.round.title)+' · 第 '+(st.round.i+1)+' / '+st.round.ids.length+' 题'+sp+b('resume','继续练习','link')+'</div>':'')+
- studyStrip()+'<section class="block"><div class="head"><h2>题型专项</h2>'+b('about',icon('layers',17)+'2026 出题范围','link')+'</div><div class="tiles">'+sets+'</div></section>'+
+ course2.strip()+studyStrip()+'<section class="block"><div class="head"><h2>题型专项</h2>'+b('about',icon('layers',17)+'2026 出题范围','link')+'</div><div class="tiles">'+sets+'</div></section>'+
  '<div class="twocol"><section class="block"><div class="head"><h2>大题考点</h2>'+b('notes',icon('book',17)+'考点速查','link')+'</div><div class="card lines">'+gs+'</div></section>'+
  '<section class="block"><div class="head"><h2>按来源练习</h2>'+b('ten',icon('shuffle',16)+'随机 10 题','link')+'</div><div class="card lines">'+ps+'</div></section></div>');
 }
@@ -2583,6 +3756,7 @@ function resumeExam(){mode='exam';rt=st.exam;quiz()}
 function duration(ms){let seconds=Math.max(0,Math.ceil(ms/1000));return [Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(n=>String(n).padStart(2,'0')).join(':')}
 const expired=()=>st.exam?.until&&Date.now()>=st.exam.until,clockText=r=>r.until?'剩余 '+duration(r.until-Date.now()):'用时 '+duration(Date.now()-r.start);
 function tick(){
+ course2.tick();
  if(!st.exam||stale)return;
  if(expired())return submit(true);
  if($('clock'))$('clock').textContent=clockText(st.exam)
@@ -2607,11 +3781,11 @@ function report(){
  show('report','<div class="head"><h1>'+esc(rt.title)+' · 成绩单</h1>'+b('exam','模考记录','link')+'</div><div class="card summary"><small>'+(rt.timeout?'到时交卷':'已交卷')+' · 用时 '+duration(rt.end-rt.start)+'</small><h1>'+(n?'已评得分 ':'总分 ')+v+' / '+(100-left)+'</h1><p>'+(n?'还有 '+n+' 道主观题，共 '+left+' 分待评。可对照纸面作答给分，未作答的题请评 0 分。':'全部评分完成，未得满分的题可在错题本复练。')+'</p>'+row((n?b('pending','继续自评','main'):'')+b('jump:0','逐题回顾','soft'))+'</div><div class="block head"><h2>答卷明细</h2></div><div class="card lines">'+line+'</div>')
 }
 function settings(){
- modal('本机进度','<p>已练 '+tally(bank)+' / '+bank.length+' 题，收藏 '+bank.filter(star).length+' 题，模考 '+st.history.length+' 次。</p><p>记录保存在当前浏览器。网址、离线文件和其他设备各自保存，可以导出后在另一端导入。</p><label class="line">考试日期（可选）<input id="goal" type="date" value="'+esc(st.goal)+'"></label><p class="muted">设置后，首页显示距离考试的天数。</p>'+row(b('export','导出备份','main')+b('import','导入备份','border')))
+ modal('本机进度','<p>已练 '+tally(bank)+' / '+bank.length+' 题，收藏 '+bank.filter(star).length+' 题，模考 '+st.history.length+' 次。</p><p>备份包含第二章系统学习记录，训练不占用普通刷题进度。</p><p>记录保存在当前浏览器。网址、离线文件和其他设备各自保存，可以导出后在另一端导入。</p><label class="line">考试日期（可选）<input id="goal" type="date" value="'+esc(st.goal)+'"></label><p class="muted">设置后，首页显示距离考试的天数。</p>'+row(b('export','导出备份','main')+b('import','导入备份','border')))
 }
 function validate(s){
  let check=x=>x&&typeof x==='object'&&!Array.isArray(x);
- if(!check(s)||s.v!==1||!Array.isArray(s.history)||![s.log,s.stars,s.draft].every(check)||typeof s.goal!=='string')throw Error();
+ if(!check(s)||!course2.valid(s.chapter2)||s.chapter2?.test&&s.exam||s.v!==1||!Array.isArray(s.history)||![s.log,s.stars,s.draft].every(check)||typeof s.goal!=='string')throw Error();
  function work(obj){
   if(!check(obj))throw Error();
   for(let [id,a] of Object.entries(obj)){
@@ -2650,8 +3824,11 @@ function handle(cmd){
  let pop=$('pop');
  if(pop.open&&!['enlarge','zoom','importOK','export','import','startExam'].includes(act))closePop();
  if(page==='quiz'){q=current();a=editing(q.id)}
- if(page==='quiz'&&sitting()&&['home','all','exam','star','wrong','leave'].includes(act))return modal('暂时离开考试？','<p>答卷保留在本机。'+(rt.until?'倒计时会继续，到时自动交卷。':'可随时回来继续。')+'</p>'+row(b('away','暂时离开','border')+b('close','继续答题','main')));
+ if(page==='quiz'&&sitting()&&['home','course','all','exam','star','wrong','leave'].includes(act))return modal('暂时离开考试？','<p>答卷保留在本机。'+(rt.until?'倒计时会继续，到时自动交卷。':'可随时回来继续。')+'</p>'+row(b('away','暂时离开','border')+b('close','继续答题','main')));
+ if(course2.active()&&!['zoom','close','enlarge','reload','export'].includes(act)&&!(act==='c2'&&['hand','confirm'].includes(arg))){toast('检测进行中，请先交卷');return}
  switch(act){
+ case 'course':course2.open();break;
+ case 'c2':course2.handleAction(arg);break;
  case 'solutions':openSolutions();break;
  case 'solSelect':openSolutions(arg);break;
  case 'solBack':openSolutions(solSection,true);break;
@@ -2713,11 +3890,12 @@ function handle(cmd){
   let href=URL.createObjectURL(new Blob([JSON.stringify(st)],{type:'application/json'})),link=document.createElement('a');
   link.href=href;link.download='机械原理-复习进度-'+new Date().toISOString().slice(0,10)+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(href),1500);break}
  case 'import':$('upload').click();break;
- case 'importOK':if(pendingData){st=pendingData;pendingData=null;save();closePop();home();tick()}break;
+ case 'importOK':if(pendingData){st=pendingData;pendingData=null;save();closePop();if(course2.active())course2.open();else home();tick()}break;
  }
 }
 document.addEventListener('click',e=>{let el=e.target.closest('[data-do]');if(el)handle(el.dataset.do);else if(e.target===$('pop')){let r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closePop()}});
 document.addEventListener('input',e=>{
+ if(e.target.matches('[data-n]'))course2.write(e.target);
  if(e.target.id==='query'){filter.text=e.target.value;results()}
  if(e.target.id==='draft'){if(expired())return submit(true);let a=editing(current().id);a.text=e.target.value;saveDraft(a);refreshSheet()}
 });
@@ -2727,7 +3905,7 @@ document.addEventListener('change',e=>{
  if(e.target.id==='goal'){st.goal=e.target.value;save();if(page==='home')home()}
  if(e.target.id==='paperDone'){if(expired())return submit(true);let a=editing(current().id);a.paper=e.target.checked;saveDraft(a);refreshSheet()}
 });
-home();if(location.hash==='#solutions')openSolutions();else if(location.hash.startsWith('#solve-'))readSolution(location.hash.slice(7));else if(location.hash==='#lab')labHub();else if(location.hash==='#shorts')handle('group:简答');else if(location.hash==='#choices')library('all',{type:'选择'});else if(location.hash==='#exam')exam();else if(yrs.includes(location.hash.slice(1)))library('all',{paper:location.hash.slice(1)});tick();setInterval(tick,1000);document.addEventListener('visibilitychange',tick);
+home();if(course2.active()||location.hash==='#chapter2'||location.hash==='#learn')course2.open();else if(location.hash==='#solutions')openSolutions();else if(location.hash.startsWith('#solve-'))readSolution(location.hash.slice(7));else if(location.hash==='#lab')labHub();else if(location.hash==='#shorts')handle('group:简答');else if(location.hash==='#choices')library('all',{type:'选择'});else if(location.hash==='#exam')exam();else if(yrs.includes(location.hash.slice(1)))library('all',{paper:location.hash.slice(1)});tick();setInterval(tick,1000);document.addEventListener('visibilitychange',tick);
 
 
 </script>
